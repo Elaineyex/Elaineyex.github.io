@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Capex ROI 2026–2030：三堵墙 vs 分子乘积（合并版）</title>
+<style>
+:root{
+  --bg:#fcfcfb; --panel:#ffffff; --line:#e3e2dd;
+  --tx1:#0b0b0b; --tx2:#52514e; --tx3:#7b7a75;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --grid:#eeedea; --good:#0f7a4d; --bad:#b3261e; --warnbg:#fdf6e7;
+}
+:root[data-theme="dark"]{
+  --bg:#1a1a19; --panel:#232322; --line:#3a3a37;
+  --tx1:#ffffff; --tx2:#c3c2b7; --tx3:#94938b;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --grid:#2e2e2c; --good:#4bbd85; --bad:#e66767; --warnbg:#2b2718;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx1);
+ font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:32px 20px 96px}
+/* 侧栏是 fixed（脱离文档流），用 body 的 padding 让出位置，
+   正文再在剩余区域内 margin:auto 居中 */
+@media(min-width:1180px){body{padding-left:250px}}
+nav.toc{position:fixed;left:0;top:0;bottom:0;width:250px;overflow-y:auto;padding:22px 16px 60px;
+ border-right:1px solid var(--line);background:var(--panel);font-size:13px;display:none}
+@media(min-width:1180px){nav.toc{display:block}}
+nav.toc h5{margin:18px 0 6px;font-size:11px;letter-spacing:.08em;color:var(--tx3);text-transform:uppercase}
+nav.toc a{display:block;padding:4px 8px;color:var(--tx2);text-decoration:none;border-radius:6px;line-height:1.45}
+nav.toc a:hover{background:var(--grid);color:var(--tx1)}
+nav.toc a.on{background:var(--grid);color:var(--s1);font-weight:600}
+h2{scroll-margin-top:16px}
+.part{margin:64px 0 0;padding:14px 18px;background:var(--grid);border-radius:10px;
+ font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--tx2)}
+.upd{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+ background:var(--grid);color:var(--tx3);margin-left:8px;vertical-align:3px}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+@media(max-width:700px){.wall{grid-template-columns:1fr}}
+.wall>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}
+.wall b{display:block;font-size:15px;margin-bottom:6px}
+.wall small{color:var(--tx3);font-size:12.5px;line-height:1.6;display:block}
+details.long{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+details.long summary{font-weight:600;color:var(--tx1);font-size:14.5px}
+details.long[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h1{font-size:30px;line-height:1.35;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;margin:56px 0 4px;padding-top:20px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h3{font-size:17px;margin:30px 0 8px}
+p{margin:12px 0}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 26px}
+.lead{font-size:17px;color:var(--tx2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--grid);padding:1px 5px;border-radius:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px;margin:22px 0}
+.card h4{margin:0 0 2px;font-size:15px}
+.card .cap{color:var(--tx3);font-size:12.5px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+th,td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--tx2);font-weight:600;font-size:12.5px;text-transform:none;border-bottom:1.5px solid var(--line)}
+tbody tr:hover{background:var(--grid)}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+table.tl th,table.tl td{text-align:left}
+table.q4 th:nth-child(-n+2),table.q4 td:nth-child(-n+2){text-align:left;white-space:nowrap}
+table.tl td:first-child{white-space:nowrap;vertical-align:top}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--tx2);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.note{background:var(--warnbg);border-left:3px solid var(--s2);padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0;font-size:14.5px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.kpi small{color:var(--tx3);font-size:12px;display:block;margin-top:4px}
+details{margin:10px 0;font-size:14px} summary{cursor:pointer;color:var(--tx2);font-size:13px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tt{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);
+ border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.13);opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap;color:var(--tx1)}
+.toggle{position:fixed;top:14px;right:14px;background:var(--panel);border:1px solid var(--line);
+ color:var(--tx2);border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer;z-index:10}
+.src{font-size:12.5px;color:var(--tx3);margin-top:6px}
+.prop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;margin:26px 0;overflow:hidden}
+.prop>.hd{padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+.prop>.bd{padding:16px 18px 6px}
+.prop h3{margin:6px 0 0;font-size:17px}
+.pid{font-size:12px;font-weight:700;color:var(--tx3);letter-spacing:.06em}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;vertical-align:2px;margin-left:8px}
+.c-ok{background:#e3f3ea;color:#0f7a4d} .c-part{background:#fdf2e0;color:#9a6207} .c-no{background:#fbe6e4;color:#b3261e} .c-na{background:var(--grid);color:var(--tx3)}
+:root[data-theme="dark"] .c-ok{background:#12331f;color:#4bbd85}
+:root[data-theme="dark"] .c-part{background:#33280f;color:#e0a53c}
+:root[data-theme="dark"] .c-no{background:#3a1a18;color:#e66767}
+.test{background:var(--grid);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:14px}
+.test b{color:var(--tx2)}
+.claim{font-size:14.5px;color:var(--tx2);border-left:3px solid var(--line);padding-left:13px;margin:10px 0}
+ul,ol{margin:12px 0;padding-left:22px} li{margin:6px 0}
+.q{border-left:3px solid var(--line);padding-left:14px;color:var(--tx2);margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+sup.fnref{font-size:11px;font-weight:700;line-height:0}
+sup.fnref a{color:var(--s1);text-decoration:none;padding:0 1px}
+sup.fnref a:hover{text-decoration:underline}
+.footnotes{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.footnotes h2{border:0;margin-top:0;padding-top:0}
+.fn{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s1);
+ border-radius:0 10px 10px 0;padding:16px 18px;margin:18px 0;font-size:14.5px;scroll-margin-top:20px}
+.fn > h4{margin:0 0 10px;font-size:15px}
+.fn .num{color:var(--s1);font-weight:700;margin-right:6px}
+.fn .back{font-size:12px;color:var(--tx3);text-decoration:none;margin-left:6px}
+.fn .back:hover{color:var(--s1)}
+.fn p{margin:9px 0}
+.fn table{margin:10px 0}
+.fn table th,.fn table td{text-align:left}
+.fn table th:last-child,.fn table td:last-child{text-align:right}
+.fml{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--grid);
+ padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.8;margin:10px 0;white-space:pre-wrap}
+.fn:target{border-left-color:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb, var(--s2) 18%, transparent)}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';draw()">◐ 深色/浅色</button>
+<div class="tt" id="tt"></div>
+<div class="wrap">
+<nav class="toc">
+<h5>总览</h5>
+<a href="#top">核心方程与当前状态</a>
+<h5>第一部分 · 分母：三堵墙</h5>
+<a href="#w1">1 折旧墙</a>
+<a href="#w2">2 利息墙（新增）</a>
+<a href="#w3">3 电力墙 / 物理天花板</a>
+<h5>第二部分 · 分子：收入侧</h5>
+<a href="#n1">4 分子一：token 量</a>
+<a href="#n2">5 分子二：CSP 留存比例</a>
+<a href="#n3">6 终端需求实测：Ramp（新增）</a>
+<a href="#n4">7 商业化路径评估</a>
+<h5>第三部分 · 交叉点</h5>
+<a href="#fnl">七层漏斗对照（10-19）</a>
+<a href="#x1">8 两条验证线与移动门槛</a>
+<a href="#x2">9 ARR 最新核实（10-15 更新）</a>
+<a href="#x3">10 综合时间线三情景</a>
+<a href="#x4">11 OpenAI 五情景敏感性</a>
+<h5>第四部分 · 监控</h5>
+<a href="#m1">12 债务/信用仪表盘</a>
+<a href="#m2">13 Nvidia $5000 亿 MOU</a>
+<a href="#m3">14 七类风险矩阵</a>
+<a href="#m4">15 分标的信号</a>
+<h5>第五部分 · 核查</h5>
+<a href="#v1">16 $6万亿报告逐条核查</a>
+<a href="#v2">17 泡沫叙事事实核查</a>
+<a href="#v3">18 就业/宏观影响</a>
+<a href="#v4">19 数据缺口清单</a>
+<a href="#v5">20 10 月连跌分析核对（10-19）</a>
+<a href="#v6">21 算力商压力测试（10-26）</a>
+<h5>附录</h5>
+<a href="#ap">来源 · 版本 · 声明</a>
+</nav>
+
+<h1 id="top">AI Capex ROI 2026–2030：三堵墙 vs 分子乘积</h1>
+<div class="note"><b>2026-11-25 更新</b>　新增<a href="ai_credit_db/credit_market_monitor.html">信用市场预警监控</a>，含 OAS、单名 CDS、同日 1Y−5Y 期限差、银行与扩散指标。各表截止日见监控页。</div>
+<div class="note"><b>2026-11-20 更新</b>　股价、五年期单名 CDS 和美国国债收益率三表续至 11/19；股价区间涨跌以 10/30 为起点，CDS 最近有效日期按名称列示，并区分新增日期的两类缺值。</div>
+<div class="note"><b>2026-11-09 数据刷新：</b>新增 AI 链股价、5 年期单名 CDS 和美国国债利率逐日序列；股价与国债至 11/06 收盘／官方日值，DTCC 核查至 11/08 UTC，各名称最近有效成交日不同。下方原有历史图未延伸，继续以图下注明的截止日期为准；本次未刷新信用指数及其他图。</div><section id="market-refresh-1109"><h2>2026-11-20 核查：股价、CDS 与国债逐日序列</h2><p><b>11/05–11/06 回顾：</b>11/05 股价大跌并非由同日国债利率上升直接解释：财政部 10 年期从 11/04 的 4.90% 降至 11/05 的 4.84%；Oracle 的有效 CDS 日中位数同期从 288.7bp 升至约 303.0bp。不同市场、不同时间点，不足以单独证明因果关系。11/06 有部分反弹，但不能据此判断底部。</p><h3>股价（美元，常规交易时段收盘，未复权）</h3><div style="overflow-x:auto"><table style="white-space:nowrap"><thead><tr><th>代码</th><th>10-30</th><th>11-02</th><th>11-03</th><th>11-04</th><th>11-05</th><th>11-06</th><th>11-09</th><th>11-10</th><th>11-11</th><th>11-12</th><th>11-13</th><th>11-16</th><th>11-17</th><th>11-18</th><th>11-19</th><th>10/30–11/19</th></tr></thead><tbody><tr><td><a href="https://finance.yahoo.com/quote/QQQ/history/">QQQ</a></td><td>690.49</td><td>681.09</td><td>685.28</td><td>691.95</td><td>647.05</td><td>656.10</td><td>679.35</td><td>674.76</td><td>690.38</td><td>688.17</td><td>679.89</td><td>661.75</td><td>656.95</td><td>659.51</td><td>645.04</td><td>-6.6%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/SMH/history/">SMH</a></td><td>522.49</td><td>508.31</td><td>518.52</td><td>504.27</td><td>447.73</td><td>463.96</td><td>487.41</td><td>483.63</td><td>506.96</td><td>501.73</td><td>486.75</td><td>461.90</td><td>460.10</td><td>459.54</td><td>447.48</td><td>-14.4%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/NVDA/history/">NVDA</a></td><td>204.64</td><td>202.06</td><td>206.69</td><td>200.13</td><td>181.60</td><td>186.64</td><td>178.67</td><td>168.89</td><td>173.73</td><td>166.19</td><td>162.85</td><td>156.14</td><td>155.46</td><td>150.96</td><td>145.98</td><td>-28.7%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/AMD/history/">AMD</a></td><td>504.80</td><td>466.84</td><td>483.90</td><td>488.78</td><td>404.40</td><td>449.04</td><td>508.58</td><td>515.21</td><td>552.90</td><td>585.30</td><td>534.06</td><td>504.28</td><td>503.41</td><td>530.14</td><td>489.19</td><td>-3.1%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/AVGO/history/">AVGO</a></td><td>326.08</td><td>322.23</td><td>332.13</td><td>325.48</td><td>291.53</td><td>293.69</td><td>319.48</td><td>331.98</td><td>345.22</td><td>364.36</td><td>347.01</td><td>333.40</td><td>341.60</td><td>354.05</td><td>346.65</td><td>+6.3%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/MRVL/history/">MRVL</a></td><td>196.40</td><td>171.41</td><td>171.97</td><td>159.80</td><td>133.55</td><td>141.20</td><td>154.60</td><td>154.39</td><td>168.80</td><td>164.45</td><td>156.76</td><td>145.36</td><td>148.74</td><td>145.54</td><td>138.47</td><td>-29.5%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/CRWV/history/">CRWV</a></td><td>54.87</td><td>50.15</td><td>53.74</td><td>48.42</td><td>43.66</td><td>46.40</td><td>48.98</td><td>48.73</td><td>60.77</td><td>56.60</td><td>53.13</td><td>49.88</td><td>49.89</td><td>47.83</td><td>44.91</td><td>-18.2%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/ORCL/history/">ORCL</a></td><td>130.67</td><td>119.22</td><td>126.19</td><td>123.73</td><td>115.16</td><td>116.10</td><td>119.79</td><td>117.98</td><td>128.38</td><td>127.11</td><td>125.35</td><td>119.09</td><td>115.00</td><td>113.89</td><td>110.57</td><td>-15.4%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/MSFT/history/">MSFT</a></td><td>521.91</td><td>507.12</td><td>520.99</td><td>555.80</td><td>535.93</td><td>530.61</td><td>545.18</td><td>533.16</td><td>521.13</td><td>523.00</td><td>523.88</td><td>517.99</td><td>506.24</td><td>508.29</td><td>498.30</td><td>-4.5%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/AMZN/history/">AMZN</a></td><td>240.35</td><td>245.63</td><td>250.69</td><td>266.03</td><td>260.21</td><td>259.30</td><td>266.93</td><td>270.87</td><td>266.17</td><td>267.44</td><td>266.66</td><td>257.75</td><td>257.89</td><td>267.74</td><td>257.37</td><td>+7.1%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/GOOGL/history/">GOOGL</a></td><td>279.84</td><td>278.99</td><td>280.03</td><td>288.93</td><td>282.57</td><td>284.78</td><td>288.15</td><td>287.38</td><td>293.45</td><td>298.70</td><td>295.77</td><td>283.72</td><td>280.20</td><td>282.44</td><td>272.66</td><td>-2.6%</td></tr><tr><td><a href="https://finance.yahoo.com/quote/META/history/">META</a></td><td>614.99</td><td>606.73</td><td>621.03</td><td>630.00</td><td>605.08</td><td>610.15</td><td>641.37</td><td>641.39</td><td>628.77</td><td>623.61</td><td>641.69</td><td>626.41</td><td>618.87</td><td>616.38</td><td>596.22</td><td>-3.1%</td></tr></tbody></table></div><p class="src">[二手已核验] 各代码链接至 Yahoo Finance 历史行情。11/19 的 CRWV、META 日线收盘字段缺失，采用当日常规收市报价，并与 Stock Analysis 的 <a href="https://stockanalysis.com/stocks/crwv/history/">CRWV</a>、<a href="https://stockanalysis.com/stocks/meta/history/">META</a> 收盘记录交叉核对。使用美东交易日的常规时段未复权收盘价。区间涨跌 = 11/19 收盘价 ÷ 10/30 收盘价 − 1，不含分红。</p><h3>五年期单名 CDS（日内有效成交中位数，bp）</h3><div style="overflow-x:auto"><table style="white-space:nowrap"><thead><tr><th>名称</th><th>11-02</th><th>11-03</th><th>11-04</th><th>11-05</th><th>11-06</th><th>11-09</th><th>11-10</th><th>11-11</th><th>11-12</th><th>11-13</th><th>11-16</th><th>11-17</th><th>11-18</th><th>11-19</th><th>最近有效日期 / bp</th><th>11月至今有效 / 多解剔除（笔）</th></tr></thead><tbody><tr><td>Meta</td><td>120.5</td><td>120.5</td><td>109.0</td><td>114.0</td><td>—</td><td>108.0</td><td><abbr title="有 2 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td><abbr title="有 3 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>108.0</td><td>—</td><td>113.0</td><td>—</td><td>112.0</td><td>2026-11-19 / 112.0</td><td>18 / 17</td></tr><tr><td>Amazon</td><td>—</td><td>100.8</td><td>100.0</td><td>—</td><td>—</td><td>—</td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td>94.0</td><td>—</td><td>93.0</td><td>93.5</td><td>96.0</td><td>96.0</td><td>2026-11-19 / 96.0</td><td>15 / 11</td></tr><tr><td>Alphabet</td><td>92.5</td><td>90.0</td><td>—</td><td>87.0</td><td>—</td><td>88.0</td><td>—</td><td>—</td><td>—</td><td><abbr title="有 3 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>87.2</td><td>87.5</td><td>—</td><td>91.0</td><td>2026-11-19 / 91.0</td><td>15 / 11</td></tr><tr><td>Microsoft</td><td>—</td><td>57.0</td><td>53.0</td><td>—</td><td>—</td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 2 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td>—</td><td>—</td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td>—</td><td>2026-11-04 / 53.0</td><td>2 / 12</td></tr><tr><td>Oracle</td><td>298.1</td><td>296.4</td><td>288.7</td><td>303.0</td><td>305.0</td><td>301.5</td><td>301.0</td><td>—</td><td>293.5</td><td>294.3</td><td>303.5</td><td>318.7</td><td>316.5</td><td>—</td><td>2026-11-18 / 316.5</td><td>35 / 0</td></tr><tr><td>Broadcom</td><td>191.5</td><td>196.0</td><td>185.0</td><td>182.0</td><td>191.5</td><td><abbr title="有 3 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 8 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td><abbr title="有 2 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>—</td><td>180.5</td><td>178.0</td><td>2026-11-19 / 178.0</td><td>20 / 29</td></tr><tr><td>Nvidia</td><td>—</td><td>—</td><td>138.2</td><td>133.0</td><td>—</td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>141.0</td><td>—</td><td><abbr title="有 4 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>128.0</td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>122.0</td><td>121.0</td><td>—</td><td>2026-11-18 / 121.0</td><td>15 / 26</td></tr><tr><td>AMD</td><td>147.0</td><td>149.5</td><td>—</td><td>138.5</td><td>—</td><td>140.5</td><td>140.5</td><td>—</td><td><abbr title="有 2 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td><abbr title="有 1 笔通过前序筛选，但利差反推有多解">多解</abbr></td><td>133.0</td><td>—</td><td>—</td><td>—</td><td>2026-11-16 / 133.0</td><td>11 / 11</td></tr><tr><td>SpaceX</td><td>268.3</td><td>270.0</td><td>275.0</td><td>295.0</td><td>284.6</td><td>283.6</td><td>272.6</td><td>—</td><td>—</td><td>—</td><td>265.0</td><td>268.0</td><td>262.3</td><td>—</td><td>2026-11-18 / 262.3</td><td>24 / 0</td></tr></tbody></table></div><p class="src">[一手已核验，利差为计算值] 核查 DTCC 11/01–11/19 全部日文件，按披露编号去重、按 UTC 执行日归组。仅计五年期主力合约，剔除跨名称打包交易。有效样本含直接披露的利差和由前端费用反推的唯一解；末列依次列出有效笔数和因多解剔除的笔数。11/02–11/06 的 45 个名称日中，14 格没有有效值，与上版逐格一致。11/09–11/19 新增 81 个名称日，其中 34 格可计算中位数，18 格标为“多解”（仅有利差无法唯一确定的候选成交），其余 29 格以横线表示没有通过前序筛选的候选记录。旧日期沿用上版横线，涵盖两类缺值。<a href="https://pddata.dtcc.com/ppd/api/report/cumulative/sec/SEC_CUMULATIVE_CREDITS_2026_11_19.zip">DTCC 11/19 原始文件</a> · <a href="ingest/dtcc_cds.py">本地解析源码</a>（commit 4040f2ca4af5e4ab4f380716e66d815204de50a5，第 208–257 行）。</p><h3>美国财政部国债等期限收益率（%）</h3><div style="overflow-x:auto"><table style="white-space:nowrap"><thead><tr><th>日期</th><th>2年</th><th>5年</th><th>10年</th><th>30年</th></tr></thead><tbody><tr><td>10-30</td><td>4.56</td><td>4.71</td><td>4.94</td><td>5.31</td></tr><tr><td>11-02</td><td>4.59</td><td>4.70</td><td>4.91</td><td>5.28</td></tr><tr><td>11-03</td><td>4.61</td><td>4.74</td><td>4.95</td><td>5.32</td></tr><tr><td>11-04</td><td>4.58</td><td>4.69</td><td>4.90</td><td>5.28</td></tr><tr><td>11-05</td><td>4.46</td><td>4.59</td><td>4.84</td><td>5.25</td></tr><tr><td>11-06</td><td>4.51</td><td>4.64</td><td>4.86</td><td>5.26</td></tr><tr><td>11-09</td><td>4.56</td><td>4.67</td><td>4.88</td><td>5.26</td></tr><tr><td>11-10</td><td>4.73</td><td>4.81</td><td>4.98</td><td>5.35</td></tr><tr><td>11-11</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>11-12</td><td>4.86</td><td>4.95</td><td>5.10</td><td>5.43</td></tr><tr><td>11-13</td><td>4.88</td><td>4.98</td><td>5.15</td><td>5.47</td></tr><tr><td>11-16</td><td>4.83</td><td>4.93</td><td>5.12</td><td>5.46</td></tr><tr><td>11-17</td><td>4.80</td><td>4.90</td><td>5.10</td><td>5.46</td></tr><tr><td>11-18</td><td>4.80</td><td>4.89</td><td>5.07</td><td>5.41</td></tr><tr><td>11-19</td><td>4.76</td><td>4.86</td><td>5.04</td><td>5.40</td></tr></tbody></table></div><p class="src">[一手已核验] 美国财政部按美东约 15:30 的市场报价拟合平价收益率曲线，再取各固定期限的日值。11/11 官方序列无记录。<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">美国财政部 2026 年每日收益率</a>。</p></section>
+
+<div class="note"><b>2026-11-09 更新：</b>新增 11 月 5–6 日 AI 股下跌与反弹的事件核查，复核最新云厂披露与 CapEx／现金流；这是专题更新，<b>并非全篇图表刷新</b>，其他图表仍按下列原截止日期阅读。</div>
+<div class="note"><b>本次判断：需求未被证伪，但融资回收与建设风险更重要。</b> 11 月 5 日 Reuters 报道，投资者担忧中期选举后 AI 监管和数据中心建设受阻；这是一项市场归因，而非已核实的新禁令或公司削减订单。11 月 6 日纳指反弹 1.1%，说明跌势部分逆转，不证明风险消失。<a href="https://www.investing.com/news/stock-market-news/sp-500-futures-steady-after-midterms-rally-nasdaq-lags-on-chip-weakness-5003237">Reuters 11/5</a> · <a href="https://apnews.com/article/806f71d95105bc7efbc760b194dd8cad">AP 11/6</a> [二手已核验]。</div>
+<div class="note"><b>逐层核验：</b>Alphabet Q3 Cloud 收入同比 +103%，公司单季自由现金流 −90.65 亿美元；Amazon Q3 AWS 同比 +39.3%，公司过去 12 个月自由现金流 −423.57 亿美元（两者期间不同不可相加）；Microsoft 截至 9 月季度 Azure 同比 +48%。Meta 2026 年 CapEx 指引 1,350–1,450 亿美元，含融资租赁本金，较此前 1,300–1,450 亿收窄。云收入不是纯 AI 收入，CapEx 也不是纯 AI 投资；需求增长不能证明增量投入已赚回资本成本。<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet Q3</a> · <a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx">Amazon Q3</a> · <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Microsoft FY27 Q1</a> · <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta Q3</a> [一手已核验]。</div>
+<div class="note"><b>后续证伪点：</b>大型云厂正式下调预算或供应商订单；已签项目因许可、电网或融资推迟；云收入增速与增量毛利持续下滑、现金缺口持续扩大；算力商再融资困难。仅凭股价下跌，不能证明任一项已经发生。项目行情接口本次 DNS 失败；本次未核实全组合逐股价格或更新任何价格曲线。</div><div class="note"><b>2026-11-02 更新：</b>刷新 §12 第 2 项云收入监控，补入 Qinbafrank 的连续两季减速核查点、三家云厂最新读数及需求和 ROI 的交叉验证；本次未全面刷新其他图表。</div><div class="note"><b>2026-11-01 全篇刷新：</b>更新现金流、CapEx实绩与指引、Ramp图表及解读、当前KPI、融资状态和综合时间线；Meta 10-Q待核项按原文关闭。八张图逐一列截止日期；未公开新财务的图保持最近披露期。历史估计不再作为当前已证实判断。</div><div class="note"><b>2026-11-01 数据与图表更新：</b>Ramp 更新至最新已发布的 9 月数据；图表金额以美元“亿”标注（人均小额支出保留美元）；旧 run rate 混合图改为 S-1 已披露季度收入年化。<b>thesis 修订：</b>旧“支出触顶”不能当成当前已确认结论；9 月人均付费中位数已升至 $15.70，但覆盖仍局限 Ramp 客户。<a href="https://ramp.com/data/ai-index?device=c">Ramp 原始表</a>。各图截止日期如下：</div><table><thead><tr><th>图表</th><th>数据截止 / 限制</th></tr></thead><tbody><tr><td>云厂CapEx与OCF</td><td>2026Q3：SEC 现金购置资产 / OCF；Oracle 截至 8/31，其他公司 9/30。</td></tr><tr><td>利息敏感度</td><td>历史敏感度模型；债务预测不是已发行浮息余额，没有可核验新基数，不外推为当前利息预测。</td></tr><tr><td>AI厂商采用率</td><td>2026-09：已更新至 Ramp 最新月度发布。</td></tr><tr><td>人均AI月支出</td><td>2026-09：已更新，限实际付费企业样本。</td></tr><tr><td>红杉启发式门槛</td><td>NVDA FY27 Q2，截至 7/26：最新已发布季度；红杉倍乘为历史启发式，不是行业盈亏平衡统计。</td></tr><tr><td>已披露收入与门槛对照</td><td>Anthropic S-1 财务截至 2026Q2；改用 GAAP 单季收入年化，OpenAI 无同口径可核验数据，已排除。</td></tr><tr><td>Anthropic季度财务</td><td>S-1 2026-10-26 披露财务截至 6/30；Q3 未披露，不虚构延长。</td></tr><tr><td>Anthropic算力承诺</td><td>S-1 2026-10-26 披露时点的承诺；不是按年已支付金额。</td></tr></tbody></table>
+
+<section id="csp-review-1101">
+<h2>2026-11-01：云厂现金流、CapEx 与 thesis 重审</h2>
+<p class="src">证据截止 2026-10-30 美股收盘；金额逐项标注为美元（$）及“亿”。公司整体、单季与 TTM 不是同一口径，预算不是纯 AI 项目；未披露的 2027 数字留空。新闻稿和电话会为公司一手披露，管理层前瞻表态不是已兑现结果；Alphabet 指引暂按第三方转录标注。</p>
+<table><thead><tr><th>公司与最新期间</th><th>经营现金流 / CapEx / FCF</th><th>最新指引与口径</th><th>对 timeline 的含义</th></tr></thead><tbody>
+<tr><td>Alphabet<br>2026 Q3</td><td>OCF <b>$422.90 亿</b>；现金 PP&amp;E <b>$513.55 亿</b>；公司 FCF <b>−$90.65 亿</b>。Q2 FCF −$58.55 亿；TTM FCF 仍为 +$197.47 亿。<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">SEC 公告现金流与 FCF 调节表</a> [一手已核验]</td><td>2026 CapEx <b>$1,950–$2,050 亿</b>；2027 预计显著增长，未给数字。<a href="https://stockanalysis.com/stocks/googl/transcripts/712854-q3-2026/">10/28 电话会转录</a> [二手已核验；原录音未核验]</td><td>单季连续两季 FCF 为负，但 TTM 仍为正；资金缺口已出现，不代表投资已失败。</td></tr>
+<tr><td>Microsoft<br>FY27 Q1（2026-09-30）</td><td>OCF <b>$580 亿</b>；现金 PP&amp;E <b>$394 亿</b>；FCF <b>$186 亿</b>；公司报告 CapEx <b>$452 亿</b>，其中新增融资租赁 <b>$74 亿</b>。现金流与报告 CapEx 口径不同，不能用  $580 亿−$452 亿 充当公司 FCF。<a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">电话会</a> [一手已核验]</td><td>CY2026 CapEx 约 <b>$1,700 亿</b>，前次约 <b>$1,750 亿</b>；公司称部分第三方产能交付延迟，FY27 Q2 超过 $500 亿，财年下半年预计加速。<a href="https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4">上期电话会</a> · <a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">本期电话会</a> [一手已核验]</td><td>现金流仍为正；支出时间后移可由公司解释为交付延迟，不能直接认定需求下修。不同租赁分类也会影响 CapEx 可比性。</td></tr>
+<tr><td>Amazon<br>截至 2026-09-30 的 TTM</td><td>OCF <b>$1,683 亿</b>；PP&amp;E 净额 <b>$2,106.57 亿</b>；FCF <b>−$423.57 亿</b>，均为过去 12 个月、公司整体。<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx">Q3 业绩公告</a> [一手已核验]</td><td>重申 CY2026 <b>约 $2,200 亿</b> 现金 CapEx；不是 AWS 专项或纯 AI 支出。AWS Q3 收入同比 +39.3%，2027、2028 年增速超 40% 为公司预测，不是已实现收益。<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx">业绩公告</a> [一手已核验]</td><td>支出继续、现金缺口扩大与云业务增长可以同时成立；TTM 不能与其他公司的单季 FCF 直接相加。</td></tr>
+<tr><td>Meta<br>2026 Q3</td><td>OCF <b>$327.9 亿</b>；CapEx <b>$349.1 亿</b>（含融资租赁本金）；公司 FCF <b>−$21.2 亿</b>。<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/">Q3 公告</a> [一手已核验]</td><td>CY2026 <b>$1,350–$1,450 亿</b>（含租赁本金），前值 $1,300–$1,450 亿；本次查阅的公告没有 2027 定量 CapEx。该支出支持 AI 和核心业务，不是纯 AI。<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/">Q3 公告</a> [一手已核验]</td><td>单季自有经营现金不足以覆盖该公司口径 CapEx；不等于资金耗尽，也不证明广告收益增量全部来自 AI。</td></tr>
+<tr><td>Oracle<br>FY27 Q1（2026-08-31）</td><td>OCF <b>$231.03 亿</b>；CapEx <b>$284.99 亿</b>；公司 FCF <b>−$53.96 亿</b>。OCF 包含有重大融资成分的客户预付款 <b>$113.63 亿</b>；Oracle 另给净现金投入 $179.66 亿，不能与 CapEx 或 FCF 混为一谈。<a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx">FY27 Q1 公告及调节表</a> [一手已核验]</td><td>10/28 投资者日：公司预期 FY27–FY28 为 CapEx 高峰、FY29 降低；FY29 FCF 至少 <b>$300 亿</b>，是目标而非实绩。<a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-Investor-Day-2026-Accelerating-Value-Creation/default.aspx">投资者日公告</a> [一手已核验]</td><td>为“高峰后回落”提供公司级可证伪路径，并非证明整个行业在 2027 日历年见顶。客户预付款同时是客户需求与融资安排，不能无条件当作最终付费需求。</td></tr>
+</tbody></table>
+<h3>原 thesis：哪些需要实质改写？</h3>
+<table><thead><tr><th>原论点</th><th>本轮判断</th><th>证据边界 / 下一次验证</th></tr></thead><tbody>
+<tr><td>OCF 持续增长可吸收投资高峰，重点看 CapEx/OCF</td><td><b>实质改写：增长与融资缺口并存；比率与绝对缺口都要看。</b> Alphabet、Meta 单季及 Amazon TTM FCF 已为负，Microsoft 正值；Oracle 的 OCF 又含重大融资成分的客户预付款。</td><td>FCF 各公司定义及时间不同；负值本身既不证明无力融资，也不证明资本回报失败。持续跟踪现金余额、融资期限、股权、租赁、客户预付及现金转化。</td></tr>
+<tr><td>CSP 留存比例结构性上升</td><td><b>从已确认趋势降为待验证假说。</b> 云收入增长不足以证明每 token 留存、增量毛利或投资资本回报上升；Meta 的广告变现又不能套用 CSP token 框架。</td><td>等待同口径推理收入、支付给模型商和算力成本、利用率等披露；目前无法可靠量化留存变化。</td></tr>
+<tr><td>2027–28 行业 CapEx 大致走平，ROI 在单一年份见分晓</td><td><b>由单一日期转为公司和资本周期分化。</b> Oracle 指引自己的 FY27–FY28 高峰、FY29 回落；Alphabet 称 2027 显著增长但无金额；Microsoft 出现交付递延。</td><td>Oracle 财年截至五月；公司指引不等于行业实绩。旧 $11,000 亿 是历史第三方预测，不是已披露指引总额；不设新的行业峰值数字。</td></tr>
+<tr><td>token 需求扩大与云收入增加</td><td><b>方向未被推翻，验证等级不等于 ROI 已达标。</b> Alphabet Cloud Q3 同比 +103%，含 TPU 系统销售；AWS +39.3%。</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet 公告</a> · <a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx">Amazon 公告</a> [一手已核验]。云分部不等于纯 AI 收入，未来要追踪增量毛利、投资及利用率。</td></tr>
+<tr><td>折旧与利息压力将累积</td><td><b>风险框架保留，尚不能认定减值或会计低估已经发生。</b> CapEx 已发生，未来折旧随资产投用及使用寿命而定；固定息债务不随利率立即重定价。</td><td>逐公司核对投运、寿命、折旧及债务到期；不能把 $41,000 亿历史债务预测视作已发行浮息债余额。</td></tr>
+</tbody></table>
+<p><b>结论：</b>改变最大的是资金路径和证据标准：从“主要等待未来 ROI”转向“现在已出现部分现金缺口，同时分别检验收入质量、单位经济与外部融资”。需求崩溃、行业支出已见顶、AI 投资终将赚回成本，三者目前都没有被上述数据证明。</p>
+</section>
+
+<p class="sub">合并版 · 由 <code>ai_capex_roi_timeline_2026_2030.md</code>（2026-08-11 版）与《折旧墙之上还有一堵利息墙》（2026-08-20）整合重组 · 原文件保留不动</p>
+
+<details><summary>历史版本更新记录（对应各自日期，不代表当前状态）</summary><div class="note" style="border-left-color:var(--s2)"><b>2026-10-27 更新：Anthropic S-1</b>（10/26 提交，SEC accession 0001628280-26-067168，本项目下载原文，非转述）：<br>
+① 新增 <a href="#v7">§22</a>：季度收入与算力费用（新图）、按对手方列出的算力承诺（新图）、对本框架的四个含义。Q2 GAAP 经营利润 $9.74 亿，原因是收入跑赢了<b>提前锁定</b>的算力成本；SpaceXAI 等新容量 2026 年底到 2027 年才上线。<br>
+② <b>订正</b> <a href="#x1">§8.1</a>：“Q2 首次实现 $5.59 亿经营利润”（二手）→ S-1 GAAP <b>$9.74 亿</b>。<a href="#v1">§16</a>：“Q2 EBIT 利润率已达 36%”与 S-1 不符（GAAP 8%，公司口径 adjusted 19%），改判 ❌。<br>
+③ §16 “云平台转售按 gross 计”：S-1 附注写明按总额确认，付给云厂商的费用计入销售、营销与合作费用，争议有了一手答案。<br>
+④ <a href="#x2-1">§9.1</a> 加 S-1 对照：FT 的“5–7%”与 S-1 一致（S-1 写的是违反使用政策或商业条款的客户，没有用“蒸馏”一词）；FT 的 Q3 数字如属实，算力占比由 Q2 的 48% 回升到约 59%，adjusted 利润率由 19% 降到 11%。<br>
+⑤ §9 核实表、速览 KPI、§12 第 7 项（S-1 不披露毛利率）、§19 三条缺口、§21 变量“客户付款来源”、七层漏斗单位经济层，均按 S-1 补注。<br>
+历史状态（10/27）：§8.3、§9 的门槛图当时用 run rate 口径（$1240 亿），因为 S-1 不披露 run rate；S-1 里也没有 Q3 的财务报表。</div>
+
+<div class="note" style="border-left-color:var(--s2)"><b>2026-10-26 更新：新增 <a href="#v6">§21</a> 算力商压力测试</b>（核对一篇用钢铁业类比 AI 算力的文章，CRWV 数字取自 SEC 一手）：<br>① 列出 11 个要跟踪的变量，并标出现状；<b>续约租金、市场租价、客户付款来源</b>三项没有一手数据。<br>② CRWV 单位经济：每 MW 每年收入 $0.0824 亿、EBITDA $0.0483 亿、折旧 $0.0446 亿、利息 $0.0205 亿；按当前利用率，价格要再高 22% 才能税前打平。<br>③ 联合压力测试（两年不新增融资）：两年平均收入降幅约 20% 时流动性耗尽；设备更新支出达到折旧的一半时，不降价也不够；先出问题的是“能否履约”，而不是“能否付息”。<br>④ 核实了两条循环融资案例（英伟达认购 $20 亿、英伟达 $63 亿 剩余产能兜底），并发现同一结构在 AMD → Rackspace、Meta → Nebius 上也有。EDGAR 全文检索暂未见大型算力商 GPU 减值。<br>⑤ <b>矛盾标注</b>：核心方程和 <a href="#n1">§4.2</a> 加注，文章质疑“token 量”作分子一、“降本留给提供方”作分子二，原判断保留并降为未验证假设。<br>⑥ <b>订正</b> §20.3 ②：“未来 12 个月到期本金 $61.8 亿”实为 2027 全年到期额，一年内到期债务是 $75.1 亿。§10 新增“减值 / 重组 / 换手”一行；§19 新增 3 条缺口。<br>⑦ <b>同日再增 <a href="#ds21">§21.4</a></b>：核实 DeepSeek 官方“单个集群每天 155 万亿 token、按谷时价理论收入 $38/GPU 小时”。注明它是单个集群的理论口径；按请求结构反推需要 0.8 万–3.1 万张 GPU；对比 2025 年的 $12.9；对比 CRWV 实收 $1.2–1.7。核心方程矛盾标注补入这条证据，§19 加 1 条缺口。计算脚本移入 <code>scripts/compute_provider_stress_test.py</code>。</div>
+
+<div class="note" style="border-left-color:var(--s2)"><b>2026-10-22 更新：Meta Q3 2026 财报</b>（8-K + Ex-99.1 新闻稿、slides、电话会和 follow-up call 文字稿、PRE 14C；<b>10-Q 尚未提交</b>，标“待 10-Q”的项之后再补）：<br>
+① <a href="#w1">§1.1</a> 校验表的 Meta 行：H1 → <b>前三季度 $858.2 亿</b>（Q3 单季 $349.1 亿）。FY2026 指引 <b>$1300–1450 亿 → $1350–1450 亿</b>，前三季度完成中值的 61.3%。<b>订正</b>：原“H1 约 $500.8 亿”实为 2025 年前三季度的数，H1 2026 应为 $509.2 亿。<br>
+② 图 c-capex：Meta 2026E <b>$1450 亿 → $1400 亿</b>（指引中值）；2027E / 2028E 不动，因为公司没给 2027 指引。<br>
+③ §1.1 新增 MRVL Investor Day 路径对照：Meta 截至 Q3 的 TTM 高于路径 1.2%（Q2 时低 1.3%）；五家合计仍是 Q2 的 +5.9%。<br>
+④ §1.2：Meta 资本开支占营收比例重算为 <b>54.6%</b>（原 54%，基本不变）；Q3 折旧摊销同比 +44.1%；折旧年限待 10-Q。<br>
+⑤ <a href="#m1">§12</a> 新增 Meta Q3 读数：CapEx/OCF 首次 &gt;100%，FCF −$21.2 亿；Q3 无新发债；表外合资敞口（路易斯安那 $460.3 亿，El Paso RVG 约 $130 亿）。§13 加一段对照，§15 “信用市场审视最严”一句加注：现金流这一侧证据更强，信用市场这一侧本项目无数据。<br>
+⑥ <a href="#v1">§16</a> / <a href="#v4">§19</a> “Meta 千亿级融资”<b>改判</b>：原判“规模被夸大”不再成立。PRE 14C 写明内部预测需在数年内融资“数千亿美元”，CFO 称这是理论上限、目前没有计划；截至 Q3 仍未见股权融资落地。<br>
+⑦ §9.1 ④ Meta 自研：补电话会信息（call-only）。内容理解模型迁到自研 Muse；同期第三方 token 费用仍在增长。<br>
+速览 KPI 的 “$11000 亿 2027E” 未改：Meta 没给 2027 数字，2026 指引中值只变动约 $25 亿，对合计没有实质影响。</div>
+
+<div class="note" style="border-left-color:var(--s1)"><b>2026-10-19 更新：</b>新增 <a href="#v5">§20</a>，用一手数据核对一篇关于 10 月连跌的外部分析，并对照本框架补三项监控：① 积压订单的转化质量（AVGO 12 个月内可确认部分环比下降，新增全在远期）；② 回收期 vs 资产寿命 vs 融资期限（CRWV 样本）；③ 用云厂商分部数据补 §9 只看两家模型公司的缺口，同时剔除模型公司付的算力费以防重复计算。§19 新增两条数据缺口。<b>同日再增：</b>第三部分开头新增 <a href="#fnl">七层漏斗对照</a>，把本框架每条数据归到“能力 → 使用 → 收入 → 生产化 → 单位经济 → 客户价值 → 资本回报”七层，标出空缺（能力层、生产化层、客户价值层基本为空），并附三家云厂商 SEC 一手数据：云厂商积压订单里有大块是两家模型公司的承诺，做验证线前要剔除。其余章节未改动。</div>
+
+
+
+<div class="note" style="border-left-color:var(--s3)"><b>这一版做了什么：</b>原文件按<b>更新时间</b>分层（§8 是 7-08 更新、§9 是 7-24、§10 是补齐恢复、§11 是 8-11），同一主题散在四处——比如电力瓶颈其实是与折旧墙并列的第三堵墙，却被埋在 §10.1。本版<b>按主题重组</b>，更新时间改为行内标记。<b>内容零删减，只重排 + 新增两块</b>（利息墙、Ramp 终端需求）。</div>
+
+</details>
+<h2>核心方程</h2>
+<p class="src"><b>2026-11-01 重审：</b>下方“留存比例结构性上升”是待验证假说，并非已验证事实；收入、毛利、现金流及投入资本回报需分开测量。见 <a href="#csp-review-1101">逐家对照</a>。</p>
+<div class="fml" style="font-size:14px;line-height:2">资本开支 → <b>折旧压力</b>（分母，已知且刚性）
+                  <b>vs</b>
+[ token量增长（分子一，大概率超预期，24倍量级）
+      ×
+  CSP 在每个 token 上留存的比例（分子二，变化方向待验证） ]
+
+→ 分子乘积增速若跑赢分母增速，利润穿越盈亏平衡点并持续扩大</div>
+<div class="note" style="border-left-color:var(--s2)"><b>对这个方程的质疑（2026-10-26 标注，原方程保留）：</b><a href="#v6">§21</a> 核对的外部文章对两个分子都提出了异议。<br>① <b>分子一</b>：token 质量差异很大，加总没有意义，就像把不同规格的钢材只按重量相加；而且 token 可以比 GPU 小时增长得快，因为同样的工作可以用更少的卡完成。斯坦福 AI Index 2025 统计，GPT-3.5 水平的调用价两年降了 280 倍以上（文章转引，本项目未抓取原文核实）。所以“token 量 24 倍”既不能直接等同于收入，也不能直接等同于算力需求。<br>② <b>分子二</b>：模型压缩、缓存和调度带来的降本，竞争对手同样能做到，最后可能变成降价，未必留在算力出租方手里。这和 <a href="#n1">§4.2</a> 的“降本差值应沉淀为毛利率扩张”正好相反。<br><span class="upd">10-26 补证据</span> DeepSeek 官方披露单个集群按谷时价的理论收入为 $38/GPU 小时，而 CRWV 实收约 $1.2–1.7，差价留在模型和推理层，而不是 GPU 出租方（<a href="#ds21">§21.4</a>）。这支持②的读法，但只说明出租方拿不到，没有说明云厂商自托管能否留住。同一份披露中，单个集群月处理约 4,650 万亿 token，主要由单价极低的缓存命中输入撑起来，支持①。本框架还没有能完全区分这两种读法的数据。§21 新增的“单位成本 vs 售价”和“续约租金”两个变量，就是用来判别的。</div>
+
+<p><b>本版对这个方程做的唯一结构性修改：分母不止折旧墙，是三堵墙。</b></p>
+
+<div class="wall">
+<div><b>① 折旧墙</b><small>会计规则决定，刚性、可预测、与 AI 需求正相关、<b>管理层可操纵</b>（延长使用年限）。原文件已完整量化。</small></div>
+<div><b>② 利息墙 <span class="upd">新增</span></b><small>$4.1 万亿债务融资的资金成本。<b>取决于发行、再融资、期限和固定/浮动利率结构，不能把全部债务按即期利率重定价。</b>原文件缺失。</small></div>
+<div><b>③ 电力墙</b><small>物理排队时间表决定，<b>可受许可、政策与融资影响，且项目存在物理交付约束</b>——原文件已有（§10.1／§10.6），但被埋在补齐章节里，本版提到与前两者并列。</small></div>
+</div>
+
+<h2>当前状态速览（2026-11-01 核对）</h2><div class="kpi">
+<div><b>$2,304.22 亿</b><small>五家最新对应季度现金 CapEx，SEC；Oracle截止8/31、其他9/30</small></div>
+<div><b>116.0%</b><small>上述现金 CapEx / OCF $1,986.00 亿；融资缺口已出现，非纯AI口径</small></div>
+<div><b>$6,910 亿</b><small>五家对应季度末 TTM 现金 CapEx；非2027指引</small></div>
+<div><b>$14,240 亿</b><small>历史红杉启发式按NVDA FY27 Q2推导：$890亿×4季×2×2；非实测ROI门槛</small></div>
+<div><b>$115.55 亿</b><small>Anthropic Q2 GAAP收入；季度年化$462.2亿，非ARR，S-1仅披露至6/30</small></div>
+<div><b>$15.70</b><small>Ramp 2026-09付费企业组人均月支出中位数；非全美企业普查</small></div>
+</div><p class="src">来源：顶部公司披露对照表、SEC实绩表、Ramp图注；NVDA：<a href="https://investor.nvidia.com/files/doc_financials/2027/NVDA-2027-Q2-10Q-Final-including-exhibits.pdf">FY27 Q2 10-Q</a>；Anthropic：§22。没有同口径OpenAI实绩，不展示两家公司收入合计。</p>
+<div class="part">第一部分 · 分母：三堵墙</div>
+
+<h2 id="w1">1　折旧墙</h2>
+
+<h3>1.1 资本开支路径</h3>
+<div class="card">
+<h4>五家最新季度资本开支与经营现金流</h4><p class="cap">金额逐项以美元“亿”标注；现金购置资产口径，不含新增非现金租赁。</p><div class="legend"><span><i class="sw" style="background:var(--s2)"></i>现金 CapEx</span><span><i class="sw" style="background:var(--s1)"></i>经营现金流 OCF</span></div>
+<p class="cap">最新季度：橙色为现金购置资产、蓝绿色为经营现金流（按图例颜色悬停读取）；两项同为美元“亿”。原 2026–2028 卖方预测图已由实绩取代；未来公司指引见顶部对照表。源数据：SEC companyfacts，经项目脚本保存至 data/roi_refresh_2026-11-01/sec_quarters.json。</p><div id="c-capex"></div>
+</div>
+<p>加上微软，四大 + Oracle 合计：2026 年约 <b>$6,500 亿</b>，2027 年超 <b>1.1 万亿</b>（JPMorgan）。JPMorgan 同时把 2030 年前全球 AI 资本开支从 5.1 万亿上修至 <b>5.5 万亿美元，其中 4.1 万亿通过债务市场融资</b>——这句话是第 2 节整节的起点。</p>
+
+<h4>最新 SEC 实绩（2026-11-01 刷新）</h4><table><tr><th>公司</th><th>季度截止</th><th>单季现金 CapEx</th><th>单季 OCF</th><th>三个对应季度现金 CapEx 合计</th></tr><tr><td>MSFT</td><td>2026-09-30</td><td>$393.67 亿</td><td>$580.00 亿</td><td>$1,060.45 亿</td></tr><tr><td>GOOGL</td><td>2026-09-30</td><td>$513.55 亿</td><td>$422.90 亿</td><td>$1,319.53 亿</td></tr><tr><td>AMZN</td><td>2026-09-30</td><td>$772.59 亿</td><td>$424.22 亿</td><td>$1,756.70 亿</td></tr><tr><td>META</td><td>2026-09-30</td><td>$339.42 亿</td><td>$327.85 亿</td><td>$830.55 亿</td></tr><tr><td>ORCL</td><td>2026-08-31</td><td>$284.99 亿</td><td>$231.03 亿</td><td>$636.27 亿</td></tr></table><p class="src">SEC companyfacts 原始申报，经 ingest/sec_financials.py 抽取；数据文件 sec_quarters.json 保留各公司截止日期。五家最新对应季度现金 CapEx $2,304.22 亿、OCF $1,986.00 亿，比率 116.0%；Oracle 期间错开一个月。现金 CapEx 不含新增非现金租赁，不能直接与含租赁指引计算完成度。最新 TTM CapEx $6,910 亿，对 Marvell 幻灯片按 CY25 固定份额推导路径高约 13.4%；路径为模型参照，不是独立预测。公司前瞻指引见顶部表。</p><h3>1.2 折旧墙很可能被系统性低估</h3>
+<p>Meta、Amazon、微软、Alphabet、Oracle 集体把服务器/网络设备折旧年限从 4 年延长到 5–5.5 年，仅 Meta 这一项 2025 年就少提 <b>$29 亿</b>。Burry 测算五家 2026–2028 合计将<b>少计提约 $1,760 亿折旧</b>（年均约 $590 亿）。</p>
+<p class="src"><span class="upd">2026-10-22</span> <b>Meta Q3 折旧摊销 $71.5 亿，同比 +44.1%</b>（Q3'25 为 $49.6 亿）；前三季度 $195.1 亿，同比 +47.7% [已核实, 来源: <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm">8-K Ex-99.1 现金流量表</a>, 抓取于 2026-10-22]。CFO 在电话会上把费用增长归因于 legal、基础设施成本和第三方 AI token 费用，基础设施成本又包括第三方云支出、折旧和数据中心运营成本（call-only）。<b>Q3 10-Q Note 1现已核对：会计政策无重大变更，未据此确认经济寿命</b>。Q2 10-Q 写的是会计政策“no material changes”。</p>
+<p><b>核心矛盾</b>：NVIDIA 每 18–24 个月出一代新架构（Hopper→Blackwell→Rubin），性能提升 2–3 倍，账面却按能用到 2030–2031 年折旧。</p>
+<p>2026 年资本开支占营收比例：Meta 约 <b>54%</b>、微软约 <b>47%</b>、Alphabet 约 <b>46%</b>。</p>
+<p class="src"><span class="upd">2026-10-22</span> <b>Meta 重算：约 54.6%，与原 54% 基本一致</b> [推断]。算法：资本开支指引中值 $1,400 亿 ÷ 全年营收 $2,562 亿；全年营收 = 前三季度实际 $1,817.1 亿 + Q4 营收指引 $730–$760 亿 的中值 $745 亿。用指引两端组合，区间为 52.4%–56.9%。分子含融资租赁本金。营收与指引来自 8-K Ex-99.1。微软、Alphabet 两个数未更新。</p>
+
+<h3>1.3 折旧墙三情景</h3>
+<table class="tl">
+<thead><tr><th>年份</th><th>悲观</th><th>基准</th><th>乐观</th></tr></thead>
+<tbody>
+<tr><td>2026</td><td>折旧加速计提，叠加"补提"风险预期发酵，压制估值倍数</td><td>折旧随资本开支同步扩大，市场按现有年限假设定价</td><td>被"供给受限非需求受限"叙事掩盖，估值继续给溢价</td></tr>
+<tr><td>2027</td><td>资本开支冲上 1.1 万亿同时市场要求"补提折旧"，触发估值/信用双杀</td><td>折旧墙持续走高但未发生会计假设修正</td><td>使用年限假设被验证合理</td></tr>
+<tr><td>2028–29</td><td>若 GPU 实际淘汰快于账面假设，多家被迫一次性调整年限</td><td>进入相对稳定的高位平台期</td><td>折旧占营收比例逐步下降，规模效应开始体现</td></tr>
+<tr><td>2030</td><td>仍是压制利润率扩张的主要变量</td><td>折旧/营收比例见顶回落</td><td>进入"资产已提完、纯增量收入"阶段</td></tr>
+</tbody></table>
+
+<h2 id="w2">2　利息墙 <span class="upd">2026-08-20 新增</span></h2>
+
+<p>原文件的分母侧只有折旧。但 §1.1 引用的 JPMorgan 数字里埋着另一半：<b>$5.5 万亿中 $4.1 万亿通过债务市场融资</b>。债务融资意味着利润表上除折旧外，还有一项跟着长端利率浮动的利息支出。</p>
+
+<div class="card">
+<h4>利息墙：$4.1 万亿债务融资对长端利率的敏感度</h4>
+<p class="cap">增量年利息支出。虚线为 Burry 测算的五家少提折旧年均规模</p>
+<div id="c-rate"></div>
+</div>
+
+<p><b>长端每上行 100bp ≈ 年增量利息 $410 亿，与 Burry 指出的整个"少提折旧"问题（年均约 $590 亿）同一数量级。</b></p>
+
+<table class="tl">
+<thead><tr><th></th><th>折旧墙</th><th>利息墙</th><th>电力墙</th></tr></thead>
+<tbody>
+<tr><td>可预测性</td><td>高（会计规则）</td><td><b>低（随长端浮动）</b></td><td>中（排队表可查）</td></tr>
+<tr><td>与 AI 需求的关系</td><td>正相关</td><td><b>无关</b></td><td>无关</td></tr>
+<tr><td>管理层可操纵性</td><td>有（延长年限）</td><td><b>无</b></td><td>无</td></tr>
+<tr><td>原文件覆盖</td><td>§1.2、§1.3 已量化</td><td><b>缺失</b></td><td>§10.1、§10.6 有，但位置被埋</td></tr>
+</tbody></table>
+
+<p class="src"><b>口径：</b>$410 亿是把 $41000 亿 视为已全部发行且全部浮动的<b>上界</b>估算。实际取决于发行节奏（多数尚未发行）与固定/浮动比例，因此这是<b>敏感度量级</b>而非预测值——真实近期影响远小于此，但方向和量级应进模型。</p>
+
+<div class="note" style="border-left-color:var(--s3)"><b>2026-08-27 新增数据点（NVIDIA Q2 FY27 8-K，quarter ended 2026-07-26）：连产业链最会造血的一环也开始发债。</b>NVIDIA 本季经营现金流 $241 亿、自由现金流 $213 亿，账上现金+有价证券超 $990 亿，却仍在本季<b>净发行约 $249 亿 债务</b>（"Proceeds related to issuance of debt, net of costs"），长期债务从 1 月底的 <b>$74.7 亿飙到 7 月底的 $323.7 亿</b>（×4.3）。同季回购+分红 $260 亿、剩余回购授权 $990 亿——<b>发债很大程度是资本结构优化/回购套利，不是缺钱</b>，这点必须讲清楚。但信号意义在于：debt-financed buildout 的链条已从"云厂商发公司债"延伸到"设备商本身也进债市"，§4.1 那句"$41000 亿 通过债务市场融资"的参与者名单又长了一个，且是权重最大的那个节点。</div>
+
+<h2 id="w3">3　电力墙：物理天花板 <span class="upd">原 §10.1 / §10.6</span></h2>
+
+<p>原文件把这条<b>列为比 Sequoia 缺口更优先的首要风险</b>，理由很直接：Sequoia 缺口是市场信号风险，可以靠股权/信用市场重新定价"消化"；电网是<b>物理约束</b>，不管市场信不信这个故事，电送不过去，数据中心就是通不了电。</p>
+
+<table class="tl">
+<thead><tr><th>领先指标</th><th>读数（截至 2026-07-03）</th><th>频率 · 来源</th></tr></thead>
+<tbody>
+<tr><td>全国互联排队积压</td><td>约 <b>2,300–2,600 GW</b></td><td>季度 · LBNL</td></tr>
+<tr><td>ERCOT 大负荷排队</td><td>约 <b>410 GW</b>（2026-04），约为德州总发电容量的 <b>5 倍</b>，数据中心占约 73%</td><td>季度 · ERCOT</td></tr>
+<tr><td>排队到商业运营的中位等待</td><td>全国接近 <b>5 年</b>；NoVA/Phoenix/Dallas <b>4–7 年</b></td><td>半年 · LBNL</td></tr>
+<tr><td>排队项目撤回率</td><td>历史上约 <b>77–80%</b> 最终撤回</td><td>年度 · LBNL、NERC</td></tr>
+<tr><td>已宣布 GW 中实际在建比例</td><td>2026-05 抽样：约 <b>5GW 在建 vs 16GW 已宣布</b></td><td>季度 · Sightline Climate</td></tr>
+<tr><td>变压器/开关柜/母线槽交期</td><td>2026-05 已被点名为与互联排队并列的硬约束</td><td>季度 · Eaton/日立能源/西门子能源财报会</td></tr>
+</tbody></table>
+
+<div class="note"><b>Path D：物理天花板。</b>原文件在悲观/基准/乐观三情景之外明确主张加第四条独立路径——电力延误从物理上封顶了已宣布产能的通电速度。<b>这条路径不需要任何 ROI 失望、也不需要任何 CEO 做减产决定就会生效</b>，与 Path A（市场触发）、B（企业端不兑现）、C（监管刹车）在触发机制上本质不同。原文件的判断：最可能的基准是"理性化而非崩溃"（capex 增速从约 77% 同比降到 2027–28 年的 20–40%），但电力约束可能导致这种理性化<b>先在物理上被强制发生，再在财务上被确认</b>。</div>
+<div class="part">第二部分 · 分子：收入侧</div>
+
+<h2 id="n1">4　分子一：token 量——目前证据最硬的一侧</h2>
+
+<h3>4.1 已实现的增速</h3>
+<p>Morgan Stanley：全球每周 LLM token 消耗 3 个月内从 <b>6.4 万亿飙升到 22.7 万亿</b>（+2.5 倍）。Google 自披露每月处理约 <b>1.33 千万亿（quadrillion）</b> token，同比约 <b>130 倍</b>。Goldman 预测到 2030 年 token 消耗增长 <b>24 倍</b>，达每月 120 千万亿。</p>
+<p>把 24 倍拆到 4 年，隐含年化约 <b>121%</b>——<b>"2027 年 ARR 是 2026 年 2.5 倍"相对这条曲线其实是保守假设，不是激进假设。</b></p>
+
+<h3>4.2 但 token 量增长 ≠ 收入增长</h3>
+<p>到 2026 年 5 月底，API 端有效定价同比只跌 <b>6%</b>（远低于 2025 下半年的断崖式下跌）；但"每 token 的智能"成本跌了 <b>98%</b>（较 2024 年初）。<b>硬件降本远快于终端提价下降，这个差值理论上应沉淀为毛利率扩张——正是分子二能结构性上升的物理基础。</b></p>
+<p class="src"><b>矛盾标注（2026-10-26）：</b>上面这句默认降本差值会留给提供方。§21 核对的文章认为，效率提升竞争对手也能拿到，最终可能转成降价；单价跌 90% 时，销量要变成十倍才能保住收入。两种读法目前都没有数据证伪，这里不改原判断，降为“未验证的假设”。判别指标见 <a href="#v6">§21</a> 的变量 1–3：单位成本 vs 售价、续约租金、经济寿命。</p>
+
+<h3>4.3 曲线形状修正：不是匀速，是前快后慢 <span class="upd">2026-07-08</span></h3>
+<p>智谱与 MiniMax 已于 2026 年 1 月港股 IPO，是全球首批上市的基础模型公司，<b>有审计后财务数据</b>，构成独立于 Anthropic/OpenAI 体系之外的第三方样本。</p>
+<table class="tl">
+<thead><tr><th>公司</th><th>2026 ARR 轨迹</th><th>年底目标</th><th>收入结构</th></tr></thead>
+<tbody>
+<tr><td>智谱</td><td>Q1 约 $2.5 亿</td><td>$10 亿（约 4 倍/年）</td><td><b>85% 来自国企/金融私有化部署</b>，一次性大合同驱动，非平滑 usage 曲线</td></tr>
+<tr><td>MiniMax</td><td>2 月约 $1.5 亿 → 5 月约 $3 亿（约 2 个月翻倍）</td><td>超 $10 亿</td><td>71% 来自 C 端应用（Talkie、Hailuo）</td></tr>
+<tr><td>Moonshot（Kimi）<span class="upd">07-24</span></td><td>4 月约 $2 亿 → 6 月约 $3 亿</td><td>估值目标 $500 亿（≈167× PS）</td><td>K3 发布后 ARR 未更新，标记为数据缺口</td></tr>
+</tbody></table>
+<p><b>修正结论</b>：这两个独立样本的增速都明显快于 121% 这个平均数，说明 <b>2026–2027 这一段可以合理预期增速持续超过 121%</b>；但把 24 倍/4 年直接拆成"每年 121%"是<b>匀速假设</b>，真实曲线更可能是前快后慢的 S 曲线。<b>2028–2030 应按逐年衰减建模，不能把 121% 当作能一直用到 2030 的固定锚点。</b></p>
+
+<h3>4.4 中国模型定价分化：对分子一/二的双向冲击 <span class="upd">2026-07-24</span></h3>
+<details class="long"><summary>Kimi K3 与 DeepSeek 完整定价对比与需求信号</summary>
+<p><b>K3（2026-07-16 发布）</b>：2.8 万亿参数、开源权重、MoE、100 万 token 上下文。Artificial Analysis 指数 57.11，落后 Claude Fable 5（59.86）与 GPT-5.6 Sol（58.89/57.65），领先 Opus 4.8（约 56）。<b>排名口径不一致如实记录</b>：AA 文章标题写"跻身前三"，正文分数排序显示实际第 4——本文采信正文。</p>
+<table class="tl">
+<thead><tr><th>模型</th><th>输入（$/百万 token）</th><th>输出（$/百万 token）</th></tr></thead>
+<tbody>
+<tr><td>Kimi K3</td><td>$3.00（缓存 $0.30）</td><td>$15.00</td></tr>
+<tr><td>Kimi K2.6（上一代）</td><td>$0.95</td><td>$4.00</td></tr>
+<tr><td>DeepSeek V4 Pro</td><td>$0.435</td><td>$0.870</td></tr>
+<tr><td>DeepSeek V4 Flash</td><td>$0.09–0.14</td><td>$0.18</td></tr>
+<tr><td>Claude Sonnet 5</td><td>$3.00</td><td>$15.00</td></tr>
+<tr><td>Claude Fable 5</td><td>$10.00</td><td>$50.00</td></tr>
+<tr><td>GPT-5.6 Sol</td><td>约 $5.00</td><td>约 $30.00</td></tr>
+</tbody></table>
+<p>K3 相对 K2.6 输入涨 3 倍、输出涨 3.75 倍，常规价已与 Sonnet 5 打平——被解读为"中国厂商正在放弃击穿底价的路线"。但 K3 的 <b>92% 缓存命中率</b>能把加权平均输入价拉到约 <b>$0.52/M</b>。</p>
+<p><b>需求信号</b>：K3 发布 48 小时后 Moonshot 暂停新用户订阅，官方原话"our GPUs are feeling it"。DeepSeek V4 正式版首次引入<b>峰谷定价</b>（北京时间 9-12/14-18 点翻倍）——两家用不同手段解决同一个"推理产能追不上需求"的问题。</p>
+<p><b>OpenRouter 份额（关键限定：只覆盖经该 marketplace 路由的部分，中国境内官方 App/API 调用完全不在口径内）</b>：DeepSeek 2026-07-13 当周占 <b>17.6%</b>；中国系模型合计占已识别 token 的 <b>46.4%</b>——但 <b>Anthropic 以约 12.3% 的 token 占比拿到更多收入</b>（单价差几十倍）。</p>
+</details>
+
+<div class="note"><b>对框架的双向含义：</b><br>
+<b>分子一</b>：需求增长仍在加速、供给是瓶颈（支持既有判断）。但需加限定——<b>全球 token 增长的相当一部分正流向极低价的中国厂商，不等于流向 OpenAI/Anthropic 或美国 CSP</b>。追踪"token 量 × 留存比例"时若分母口径含这部分低利润流量，会<b>系统性高估这个乘积的利润含金量</b>。<br><br>
+<b>分子二</b>：两个方向相反的信号。DeepSeek 持续极致低价 → 支持"自托管开源换高留存"逻辑；<b>Kimi K3 反过来削弱它</b>——K3 价格已与 Sonnet 5 打平，CSP 自托管 K3 的成本优势远不如自托管 DeepSeek V4。§5.3 表里"2027 年更多企业通过 CSP 开源托管层降本"这个判断，需补限定：<b>该逻辑更适用于 DeepSeek 式持续低价模型，不能不加区分套用到所有中国开源模型。</b></div>
+
+<h2 id="n2">5　分子二：CSP 留存比例——新洞察，但证据最少</h2>
+
+<h3>5.1 结构性变化的证据</h3>
+<p>Coinbase 通过路由到开源模型 + 缓存命中率从 5% 提到 60%，实现"token 消耗继续飙升、总支出下降"；微软除部署开源模型外已上线自研 MAI 模型承接高频低复杂度场景。<b>企业采用正从"整体买断某个闭源模型"转向"分场景多模型架构"，而这个架构的枢纽是 CSP，不是模型公司。</b></p>
+
+<h3>5.2 三种部署模式的利润结构</h3>
+<table class="tl">
+<thead><tr><th>部署模式</th><th>CSP 留存比例</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>转售闭源模型（OpenAI/Anthropic API）</td><td>约 20–50%</td><td>行业惯例区间，<b>未见独立审计数字</b></td></tr>
+<tr><td>自托管开源模型</td><td>接近 100% 扣除算力/电费/运维</td><td>开源授权成本趋近于零</td></tr>
+<tr><td>自研模型（TPU/Trainium/MAI/Axion）</td><td>几乎全部留存</td><td>无授权成本 + 自研芯片进一步降低边际成本</td></tr>
+</tbody></table>
+<div class="note" style="border-left-color:var(--s2)"><b>原文件的坦白，本版原样保留：</b>第一行的百分比区间是根据行业常识给出的<b>方向性估计，没有任何独立审计或分析师报告直接量化"CSP 闭源模型转售分成比例"这个具体数字</b>——<b>这是整个框架里数据质量最弱的一环</b>，若要据此做仓位决策，这是最值得优先补研究的点。</div>
+
+<h3>5.3 留存比例年度路径</h3>
+<table class="tl">
+<thead><tr><th>年份</th><th>关键节点</th></tr></thead>
+<tbody>
+<tr><td>2026</td><td>早期信号验证阶段——Coinbase、微软 MAI 是目前<b>仅有的两个公开案例，尚不构成趋势线</b></td></tr>
+<tr><td>2027</td><td><b>最关键的转折年份</b>：若没有 Coinbase 级工程能力的传统企业也开始通过 CSP 的路由/缓存/治理层降本，留存比例上升会从个案变行业现象。重点盯微软/AWS/Google 财报会是否明确披露"自研模型收入占比"或"开源托管毛利率"</td></tr>
+<tr><td>2028–29</td><td>若 CSP 把"高效中型模型 + 规模化部署"产品化，CSP 开始直接卖"结果"而非"token"，议价权更强（与 outcome-based pricing 高度重合）</td></tr>
+<tr><td>2030</td><td>逻辑完全兑现则 CSP 从"贩卖算力的二道贩子"变成"AI 操作系统层"，毛利率中枢系统性上移</td></tr>
+</tbody></table>
+
+<h2 id="n3">6　终端需求实测：Ramp AI Index <span class="upd">2026-08-20 新增</span></h2>
+
+<p>原文件监控仪表盘第 8 项"企业级 Agent 落地生产环境的比例"，来源是 McKinsey / Deloitte / Gartner，频率"季度左右（调查频率不定）"——这是<b>调查</b>数据：自报、季度、幸存者偏差。</p>
+<p><b>Ramp AI Index 是同一个问题的交易层答案</b>：基于 Ramp 企业卡与支出管理产品的实际付费数据，<b>月度、非自报</b>。</p>
+
+<div class="card">
+<h4>厂商采用率（Ramp 企业样本，2026 年 9 月）</h4>
+<p class="cap">括号内为环比变动</p>
+<p class="cap">2026-09 最新月度数据（10/14 发布）；<a href="https://ramp.com/data/ai-index?device=c">Ramp 原始数据</a> [一手已核验，2026-11-01]。样本为 Ramp 客户，非全美普查；采用率可重叠，不能相加。环比沿用发布精度；样本与历史版本有修订。</p><div id="c-vendor"></div>
+</div>
+
+<div class="card">
+<h4>人均 AI 月支出（PEPM）：采用广度 ≠ 变现深度</h4>
+<p class="cap">对数刻度</p>
+<p class="cap">2026-09 最新月度数据（10/14 发布）；<a href="https://ramp.com/data/ai-index?device=c">Ramp 原始数据</a> [一手已核验，2026-11-01]。样本为 Ramp 客户，非全美普查；采用率可重叠，不能相加。环比沿用发布精度；样本与历史版本有修订。</p><div id="c-spend"></div>
+</div>
+
+<div class="note"><b>2026-11-01 判断：</b>9月付费企业人均月支出中位数$15.70，top10%组内中位数$813.43，top1%为$9,567.53。<b>原“支出天花板已经出现”的确定性撤回。</b>单月支出增长不证明长期天花板消失；样本、供应商覆盖和历史数据也会修订。采用率衡量是否付费，不能证明已进入核心生产流程，更不能反推模型厂商总收入。<a href="https://ramp.com/data/ai-index?device=c">Ramp原始表</a> [一手已核验，2026-11-01]</div>
+<h3>6.1 能不能用 Ramp 人均支出反推 OpenAI / Anthropic 收入？<span class="upd">2026-10-07 新增</span></h3>
+<p><b>结论：不能。</b>Ramp 只能证明"钱集中在头部"，推不出两家的收入规模。下面用 top 10% 做一次规模估算说明原因。数据 [已核实, 来源: ramp.com/data/ai-index 页面内嵌 spendPerEmployee / spendPerEmployeeCurated 序列, 抓取于 2026-10-07]。</p>
+<table>
+<thead><tr><th>2026-08 分位</th><th>每员工每月（PEPM）</th></tr></thead>
+<tbody>
+<tr><td>p90（前 10% 门槛）</td><td>$280</td></tr>
+<tr><td>前 10% 组内中位数（约 p95）</td><td>$676</td></tr>
+<tr><td>p99</td><td>$3,769</td></tr>
+<tr><td>前 1% 组内中位数</td><td>$7,205</td></tr>
+<tr><td>全样本加权均值（p99 截尾）</td><td>$13.71（7 月 $26.17）</td></tr>
+</tbody></table>
+<p><b>两个容易高估的地方：</b></p>
+<ul>
+<li><b>$676 是组内中位数，不是均值。</b>按分位点分段插值，前 10% 组内均值约 <b>$2,000</b> [推断]，是中位数的 3 倍左右。</li>
+<li><b>前 10% 的公司偏小。</b>按规模分组的中位数 PEPM：微型企业 $23.23、SMB $9.32、中型市场 $3.68；VC 投资公司 $81.2。人均花得多的主要是人少、靠 API 做产品的创业公司。</li>
+</ul>
+<div class="note"><b>数据自带的规模约束：</b>加权均值 = 总支出 ÷ 总员工数 = $13.71。前 10% 公司每员工每月至少 $280，所以它们的员工数最多占全样本的 13.71 ÷ 280 ≈ <b>5%</b>（按 7 月 $26.17 算约 9%）。即前 10% 公司的平均规模<b>最多约为样本平均公司的一半</b>。[推断，基于已核实分位数]</div>
+<p><b>规模估算</b>（7 万家 × 10% = 7,000 家 × 平均员工数 × PEPM × 12）：</p>
+<table>
+<thead><tr><th>平均员工数</th><th>按中位数 $676（偏低）</th><th>按估算均值约 $2,000（偏高）</th></tr></thead>
+<tbody>
+<tr><td>20 人</td><td>$11 亿/年</td><td>$34 亿/年</td></tr>
+<tr><td>50 人</td><td>$28 亿/年</td><td>$84 亿/年</td></tr>
+<tr><td>150 人</td><td>$85 亿/年</td><td>$252 亿/年</td></tr>
+</tbody></table>
+<p>结合"前 10% 偏小"的约束，可信区间约 <b>$30–$100 亿/年</b> [推断]。还有一处不确定：Ramp 没说百分位按全部 7 万家还是只按已采用 AI 的公司计。若是后者，前 10% 只有约 4,000–4,700 家，结果还要再打折。</p>
+<div class="note" style="border-left-color:var(--s3)"><b>为什么推不到两家收入：</b>
+① 这是<b>所有 AI 厂商合计</b>，包括 GPU 云、Cursor 等，Ramp 只公开厂商<b>采用率</b>，不公开厂商金额；
+② 区间上端 $100 亿/年也只相当于两家合计 run rate $1,050 亿（§9）的约一成；
+③ 两家收入的大头走 Ramp 看不到的渠道：Bedrock / Azure / Vertex 云平台账单、大企业直签合同、消费者订阅、海外；
+④ Ramp 的 <code>spend_usd</code>、<code>business_count</code>、<code>total_fte_denominator</code> 字段均为空，总额不公开；样本从 3 万扩到 7 万家也带来口径变化。<br><br>
+<b>正确用法：</b>只看趋势与集中度（中位数 PEPM 一年 2.7 倍、top1%/中位数倍数），以及 Anthropic 与 OpenAI 采用率的相对走势；不做绝对收入估算。</div>
+
+<h2 id="n4">7　商业化路径评估 <span class="upd">原 §10.3</span></h2>
+<details class="long"><summary>六条变现路径完整评估表</summary>
+<table class="tl">
+<thead><tr><th>路径</th><th>现有证据</th><th>对毛利率的影响</th><th>置信度</th></tr></thead>
+<tbody>
+<tr><td><b>结果导向/Agent 定价</b></td><td>已是 2026 年企业 Agent 合同主流框架；已投产 Agent 平均 ROI <b>171%</b>（美国企业 192%），<b>但样本仅为进入生产环境的约 11–12% 部署，幸存者偏差严重</b></td><td>结构上优于按 token 定价（捕获交付价值而非产生成本），但需要多数企业尚不具备的治理成熟度（Deloitte：仅约 20% 有成熟 Agent 治理）</td><td>中——供应商自报</td></tr>
+<tr><td><b>主权 AI 交易</b></td><td>真实且在增长，但主要是<b>资本开支侧融资</b>，不是收入侧变现——资助基建，不解决"谁付持续推理成本"</td><td>中性偏正，但地缘碎片化削弱可持续性</td><td>—</td></tr>
+<tr><td><b>TCO/效率优化软件</b></td><td>公开数据严重不足，更接近第一性原理推断</td><td>设计上是通缩力量，但可能通过让 ROI 更易证明间接加速采纳</td><td>低</td></tr>
+<tr><td><b>端侧推理</b></td><td>技术真实，但收入影响相对云端是舍入误差</td><td>若替代云端推理会压低基建层收入——<b>Sequoia 模型里真实但很少被讨论的空头情景</b></td><td>低-中</td></tr>
+<tr><td><b>数据/合成数据市场</b></td><td>变现的是训练输入，不是万亿级基建问题</td><td>对 2027 ROI 窗口不构成实质杠杆</td><td>低</td></tr>
+<tr><td><b>广告</b></td><td>OpenAI 广告试点据称 6 周内做到约 $1 亿年化——真实信号，但<b>一个试点 6 周不构成趋势线</b></td><td>成熟后潜在毛利率很高（广告库存边际成本近零）</td><td>低——单一试点</td></tr>
+</tbody></table>
+<p><b>综合判断</b>：六条路径目前都没有足够独立验证的数据能单独撼动基准时间线。最可信的近期杠杆是<b>结果导向 Agent 定价</b>（唯一有多个独立数据源指向同一结论：瓶颈是治理/信任，不是模型能力也不是定价机制）——但"<b>88% 的 Agent 项目未能进入生产环境</b>"这个天花板意味着它目前只帮到执行得好的少数企业，覆盖不了 Bain 2 万亿美元这个体量的需求。</p>
+</details>
+
+<details class="long"><summary>C 端定价 vs 实际推理成本对照（原 §10.7）</summary>
+<table class="tl">
+<thead><tr><th>产品</th><th>定价</th><th>估算单用户月成本</th><th>毛利状态</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT Plus</td><td>$20/月</td><td>$15–25（重度用户）</td><td>接近盈亏平衡或微亏</td></tr>
+<tr><td>ChatGPT Pro</td><td>$200/月</td><td>重度用户可能超 $200</td><td>部分用户亏损</td></tr>
+<tr><td>Claude Pro</td><td>约 $20/月</td><td>类似结构</td><td>类似</td></tr>
+<tr><td>企业 API</td><td>按量计费</td><td>—</td><td><b>毛利率已转正</b></td></tr>
+</tbody></table>
+<p><b>关键洞察</b>：C 端订阅制几乎不可能独立覆盖 CapEx——推理成本和定价绑得太紧，提价会直接打掉用户增长。真正有可能覆盖 CapEx 的是企业 API/Agent 自动化定价、广告、垂直行业溢价这三条，且截至原文件写作时<b>没有一条已被充分验证</b>。</p>
+</details>
+<div class="part">第三部分 · 交叉点：分子何时跑赢分母</div>
+
+<style>table.fnl td:first-child{white-space:normal;width:12%;min-width:90px}table.fnl td{vertical-align:top}</style>
+<h2 id="fnl">七层漏斗对照：本框架每层用了哪些数据 <span class="upd">2026-10-19 新增</span></h2>
+<p>七层漏斗出自 X 博主 qinbafrank 的长文《AI 采用进入工程化时代，超大 CSP 新的机遇及挑战，AI 商业化进程评判标准新体系》（仓库内同名文件夹）：从模型能力到资本回报，逐层回答“AI 商业化到底走到哪一步”。本表把本框架现有的每条数据归到对应层级，标出哪些层是空的。<b>来源说明：</b>§5 的 Coinbase 案例、微软 MAI、“转售闭源模型留存 20–50%”与这位博主 7 月的推文一致 [推断：原文件未注明出处]，因此这篇长文不能当作 §5 的独立佐证。</p>
+<table class="tl fnl">
+<thead><tr><th>层级</th><th>核心问题</th><th>本框架用了什么</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>1. 能力层</b></td><td>模型能不能完成任务（场景成功率、严重错误率、工具调用成功率、延迟）</td><td>没有。<a href="#n1">§4.4</a> 只看了模型价格</td><td><b>空</b></td></tr>
+<tr><td><b>2. 使用层</b></td><td>客户是否真正在用（活跃用户、调用量、token、活跃工作流）</td><td><a href="#n1">§4</a> token 量（Morgan Stanley 每周 22.7 万亿、谷歌每月 1.33 千万亿、Goldman 2030 年 24 倍）；<a href="#n3">§6</a> Ramp 采用率（43.5% 美国企业在用 Anthropic）</td><td>有。token 多为机构估算；Ramp 是交易数据，只覆盖其客户</td></tr>
+<tr><td><b>3. 收入层</b></td><td>使用是否变成付费（ARR、消费收入、积压订单、付费席位、ARPU）</td><td><a href="#x2">§9</a> Anthropic + OpenAI 年化 $1240 亿（二手）；<a href="#x1">§8.3</a> Sequoia 门槛 $14200 亿；<a href="#v5">§20.3</a> AVGO / 谷歌 / CRWV 积压订单（10-Q 一手）；<a href="#n3">§6</a> Ramp 人均月支出约 $12.50（ARPU 代理）</td><td>有，但只看两家模型公司；<b>云厂商剔除模型公司后的收入为空</b></td></tr>
+<tr><td><b>4. 生产化层</b></td><td>是试点还是核心业务（生产客户占比、生产工作负载、续约率、净收入留存率）</td><td><a href="#n4">§7</a> 调查数据：88% Agent 项目未进生产、约 11–12% 部署投产、约 20% 企业治理成熟（Deloitte）；<a href="#v5">§20.3</a> 积压订单 12 / 24 个月确认比例（间接代理）</td><td><b>基本空</b>，只有自报调查</td></tr>
+<tr><td><b>5. 单位经济层</b></td><td>用得越多是否越赚钱（单位成功任务成本、任务毛利、模型毛利率、人工复核率）</td><td><a href="#n2">§5</a> 云厂商留存 20–50%（无来源估算）；<a href="#n4">§7</a> 消费端订阅定价 vs 推理成本（估算）；<a href="#x1">§8.1</a> Anthropic adjusted 经营利润率 11%、每 $1 算力 $1.70 收入，OpenAI 毛利率约 33%（二手）；<a href="#v6">§21.2</a> CRWV 每 MW 单位经济（10-Q 一手，10-26 新增）；<a href="#v7">§22</a> Anthropic 算力费用 / 收入（S-1 一手，10-27 新增；不披露毛利率）</td><td>只有公司层面的数字，算力商和模型公司两侧都已有一手；<b>任务层面为空</b></td></tr>
+<tr><td><b>6. 客户价值层</b></td><td>客户有没有拿到实际回报（增量收入、成本节省、周期缩短、回收期）</td><td><a href="#n4">§7</a> “已投产 Agent 平均 ROI 171%”（供应商自报，只统计投产成功的项目）；<a href="#n3">§6</a> Ramp“企业已触到支出上限”</td><td><b>基本空</b>，现有数字只作方向参考</td></tr>
+<tr><td><b>7. 资本回报层</b></td><td>产业投资是否合理（AI 增量毛利、资本开支利用率、自由现金流、ROIC、经济折旧）</td><td><a href="#w1">§1</a> 折旧墙（资本开支取自 SEC）；<a href="#w2">§2</a> 利息墙；<a href="#w3">§3</a> 电力墙；<a href="#x1">§8.2</a> 云厂商经营现金流 / 资本开支比值（JPMorgan 预测）；<a href="#m1">§12</a> 信用仪表盘（DTCC CDS 一手）；<a href="#v5">§20.3</a> CRWV 回收期样本</td><td>成本侧覆盖较好；<b>回报侧（ROIC、利用率）为空</b></td></tr>
+</tbody></table>
+<p><b>读法：</b>本框架集中在漏斗两头——使用层、收入层（token 量、两家模型公司 ARR），以及资本回报层的成本侧（三堵墙、信用）。中间的生产化、单位经济、客户价值三层最能回答“用 AI 到底赚不赚钱”，目前基本只有调查和二手数字；能力层完全没有跟踪。</p>
+
+<h3>可以用一手数据补的部分（SEC 文件，2026-10-19 核对）</h3>
+<table class="tl fnl">
+<thead><tr><th>层级</th><th>数据</th><th>微软（FY26 10-K，截至 6/30）</th><th>谷歌（Q2 10-Q）</th><th>亚马逊（Q2 10-Q）</th></tr></thead>
+<tbody>
+<tr><td>收入层</td><td>云收入增速</td><td>Azure 及其他云服务 +41%；Microsoft Cloud $2144 亿（+27%）</td><td>Google Cloud $248 亿（+82%）。<b>Q2 起开始确认 TPU 整机销售收入（硬件）</b>，买方未披露</td><td>AWS $422 亿（+37%）</td></tr>
+<tr><td>收入层</td><td>积压订单与模型公司</td><td>商业剩余履约义务 $6780 亿（+84%）；只写“部分战略伙伴是 Azure 的重要客户”，未给 OpenAI 占比</td><td>$5195 亿，其中云 $5139 亿；模型公司占比未披露</td><td>$4960 亿。10-Q 写明：OpenAI 在原 $380 亿 上追加 $1000 亿（8 年），Anthropic 追加超过 $1000 亿（10 年）；两者合计至少约 $2380 亿 [推断：未说明是否已全额计入 $4960 亿]</td></tr>
+<tr><td>生产化层（代理）</td><td>积压订单确认节奏</td><td>约 30% 在 12 个月内确认，加权期限 2.3 年</td><td>略超 50% 在 24 个月内确认</td><td>长期合同加权剩余期限 6.4 年</td></tr>
+<tr><td>单位经济层</td><td>云业务利润率</td><td>Microsoft Cloud 毛利率降到 66%，原因写的是 AI 基础设施投入与 AI 产品使用增长</td><td>Google Cloud 经营利润率 35.6%（$88 亿）</td><td>AWS 经营利润率 39.4%（$166 亿）</td></tr>
+</tbody></table>
+<p class="src">[已核实, 来源: SEC EDGAR 原文，经 <code>ingest/edgar_docs.py</code> 缓存：MSFT 10-K 0001193125-26-323660；GOOGL 10-Q 0001652044-26-000071；AMZN 10-Q 0001018724-26-000026；抓取于 2026-10-19]。<b>含义：</b>云厂商的收入与积压订单里有一大块就是两家模型公司的算力承诺（AWS 已明确披露），这些承诺最终靠模型公司的收入、风险投资和债务支付。用云厂商数据做验证线时，必须先剔除这部分，否则会重复计算，且云厂商数字会与两家模型公司同涨同跌。谷歌云 +82% 里混有 TPU 硬件销售，也不能全当作云服务消费。博主文中“微软 Q2 新增订单全部来自非前沿模型公司”“超过一万家 Foundry 客户用过不止一个模型、约五千家用过开源模型”不在 10-K 中，未核实。</p>
+<p><b>10/28–29 云厂商财报要找的：</b>Azure 增速中 AI 贡献多少个百分点；谷歌云 TPU 硬件与云服务是否拆分；积压订单中模型公司占比；Foundry / Bedrock 多模型客户数的原话出处。</p>
+
+
+<h2 id="x1">8　两条独立验证线与"移动门槛"陷阱</h2>
+
+<h3>8.1 模型层：同一框架，两家公司斜率完全不同</h3>
+<p><b>Anthropic</b>：2026 Q2 收入指引 $109 亿、首次实现 $5.59 亿经营利润；据 SemiAnalysis，Q3 利润已突破 <b>$10 亿</b>。<b>这是"分子乘积增速超过成本墙"的实盘验证</b>——只是验证对象是模型公司自己的推理成本墙，不是 CSP 的资本开支折旧墙。</p>
+<p><b>OpenAI 是反例</b>：毛利率仍卡在 <b>33%</b> 左右，推理成本从 $84 亿（2025）升至 $141 亿（2026E），现金流转正已从 2029 推迟到 <b>2030</b>（旧二手预测，本轮未核验），2027 年烧钱预计 <b>$630 亿</b>。</p>
+<p><b>同一个框架，两家公司目前处于完全不同的斜率上——这本身说明"CSP 留存比例结构性上升"目前只在部分玩家身上兑现，不是行业普遍现象。</b></p>
+<div class="note" style="border-left-color:var(--s2)"><b>修正 <span class="upd">2026-08-20</span>：</b>上文"Q2 收入<b>指引</b> $109 亿"现已有实际值——<b>$115 亿</b>（preliminary），超指引约 5.5%。Q1 为 $47.3 亿。</div>
+<div class="note" style="border-left-color:var(--s3)"><b>更新 <span class="upd">2026-10-15</span>：</b>据 FT（匿名知情人士转述 10/14 投资者会），Anthropic Q3 <b>连续第二个季度 adjusted 盈利</b>，adjusted 经营利润率（不含 SBC）<b>11%</b>，现金流为正，每 $1 算力支出对应 <b>$1.70</b> 收入。模型层"分子乘积超过自身推理成本墙"的结论在 Anthropic 身上<b>再获一个季度的验证</b>；但增速从 Q2 环比 +140% 降到 +46%。OpenAI 这一侧的新信息只有 FT 把年化收入下修到约 $500 亿（二手）。见 <a href="#x2-1">§9.1</a>。</div>
+<div class="note" style="border-left-color:var(--s2)"><b>订正 <span class="upd">2026-10-27</span>（Anthropic S-1）：</b>上文“首次实现 $5.59 亿经营利润”是二手数字，S-1 的 Q2 GAAP 经营利润为 <b>$9.74 亿</b>（利润率 8%），公司口径 adjusted 为 $22.35 亿（19%）；Q2 收入 $115.55 亿，Q1 $47.31 亿。“第一次经营盈利”成立，但 S-1 同时写明算力成本“主要提前锁定，不随当期需求变化”，Q2 的盈利来自收入增速跑赢已锁定的成本，而不是成本结构改善。SemiAnalysis 的“Q3 利润破 $10 亿”S-1 无法核对（财务报表只到 6/30）。见 <a href="#v7">§22</a>。</div>
+
+<h3>8.2 CSP 层：比值而非绝对差额</h3>
+<p class="src"><b>2026-11-01 订正：</b>不能只看比值；绝对现金缺口、可用流动性、融资来源和期限同样决定能否维持投资。原 JPMorgan 2027 数字为历史预测，非实绩或公司一致指引。见 <a href="#csp-review-1101">最新表</a>。</p>
+<p>JPMorgan 预测超大规模云厂商 2027 年经营性现金流将超 <b>$9,000 亿</b>，同时资本开支超 <b>1.1 万亿</b>。即使折旧墙持续走高，经营现金流绝对规模也在同步扩张——<b>两者的比值（而非绝对差额）才是更值得跟踪的指标。</b></p>
+
+<h3>8.3 Sequoia 移动门槛</h3>
+<div class="fml">NVIDIA 数据中心收入年化 × 2（NVDA 约占 AI 数据中心总成本一半）
+                       × 2（运营商需约 50% 毛利率才算得平）
+= 全行业需要的年化收入门槛</div>
+<div class="card">
+<h4>门槛演化：它自己在跑</h4>
+<p class="cap">金额逐项以美元（$）及“亿”标注。<span class="upd">2026-08-27</span> 最新点用 NVIDIA Q2 FY2027 数据中心收入 <b>$890.2 亿</b>（单季，环比 +18%、同比 +117%，Blackwell Ultra 放量驱动），年化约 <b>$3,560 亿</b>；此前点为 Q1 FY2027 的 $752 亿</p>
+<div id="c-thresh"></div>
+</div>
+<div class="note" style="border-left-color:var(--s3)"><b>2026-08-27 更新（数据源：NVIDIA 8-K / EX-99.1 + CFO Commentary，quarter ended 2026-07-26，经 SEC EDGAR 抓取）：</b>Q2 FY27 总营收 <b>$962 亿</b>（+18% 环比 / +106% 同比），数据中心 <b>$890 亿</b>（+117% 同比），GAAP 毛利率 <b>75.0%</b>，GAAP 摊薄 EPS <b>$2.46</b>。按公式（DC 年化 ×2 ×2）门槛从 <b>$12000 亿 上移到约 $14200 亿</b>——<b>§8.3 note 的"公式内生数学必然"再获一次印证：收入越强，门槛抬得越高</b>。管理层口径明显转多：黄仁勋原话 "compute is revenue"、"demand is accelerating"、"AI infrastructure buildout is at full steam"，Vera Rubin "now in full production"。<br><br><b>但两条限定同步变强：</b>① <b>China 已基本归零</b>——本季对华数据中心 Hopper 出货 &lt;1% 数据中心收入，H20 相关为 $1.8 亿<b>回拨</b>（非计提），且 Q3 指引<b>明确假设来自中国的数据中心计算收入为零</b>；② <b>采购承诺从上季 $1190 亿 跳增至 $2790 亿</b>（主要是内存），数据中心租约期限长达 <b>20 年</b>、2027 Q3 至 FY2033 陆续起租——供给侧在用长周期负债/承诺把这条曲线锁死，与 §3 电力墙、§2 利息墙同向。</div>
+<div class="note"><b>这是一个公式内生的数学必然，不只是数据更新。</b>阈值本身按 NVDA 收入滚动放大，因此<b>任何持续的基建投资期，"缺口在扩大"这个结论几乎是构造性地必然出现</b>，跟底层经济是否真的在恶化无关。<br><br>
+<b>应该跟踪的是缺口的趋势</b>（缺口扩大速度相对 CapEx 增速是快是慢），<b>而不是任一单季度的缺口水平</b>。用最新数据看：门槛移动的速度依然快于已知收入增长的速度。</div>
+
+<h2 id="x2">9　ARR 最新核实 <span class="upd">2026-08-20 新增</span></h2>
+
+<div class="card">
+<h4>两家模型公司 run rate vs Sequoia 门槛</h4>
+<div id="c-seq"></div>
+</div>
+
+<table class="tl">
+<thead><tr><th>声称</th><th>核实</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>Anthropic run rate &gt;$650 亿（7 月底）</td><td><span class="chip c-ok">属实</span><br><small>10-27：S-1 不披露 run rate；Q2 GAAP 季度年化 $462 亿</small></td><td>Bloomberg / CNBC / Axios / TechCrunch，08-17</td></tr>
+<tr><td>Anthropic 2025 年底约 $90 亿</td><td><span class="chip c-ok">属实</span>（"较去年底 7 倍"，反推约 $93 亿）<br><small>10-27：S-1 的 2025 Q4 收入 $20.4 亿，季度年化约 $82 亿</small></td><td>Axios</td></tr>
+<tr><td>Anthropic Q2 2026 收入 &gt;$115 亿</td><td><span class="chip c-ok">属实</span>（Q1 为 $47.3 亿）<br><small>10-27：S-1 确认 Q2 $115.55 亿、Q1 $47.31 亿</small></td><td>Axios</td></tr>
+<tr><td>OpenAI run rate &gt;$400 亿</td><td><span class="chip c-part">属实但来源弱</span>——出自 Greg Brockman <b>内部消息</b>，非官方披露</td><td>Axios 转述</td></tr>
+<tr><td>OpenAI 企业收入已超消费端</td><td><span class="chip c-ok">属实</span>——CFO Sarah Friar 对投资者确认</td><td>CNBC，08-14</td></tr>
+<tr><td>两家口径不同、不能直接比</td><td><span class="chip c-ok">被原始来源印证</span>——Axios 原话："The two companies may not measure revenue the same way"</td><td>Axios</td></tr>
+<tr><td>Riot Platforms $91 亿 / 20 年容量协议</td><td><span class="chip c-ok">属实</span></td><td>Bloomberg / CNBC / CoinDesk，08-11</td></tr>
+<tr><td>Anthropic &gt;1,000 家客户年支出 &gt;$0.01 亿</td><td><span class="chip c-part">公司自报（S-1）</span>截至 9/30，TTM 收入 ≥$0.01 亿 的客户超过 1,900 家；≥$0.1 亿 约 250 家</td><td>S-1，10-26</td></tr>
+<tr><td>Fortune 10 中 8 家是 Claude 客户</td><td><span class="chip c-part">公司自报（S-1）</span>截至 9/30，Fortune 10 全部是 TTM 收入 ≥$10 万的客户；但 Fortune 500 客户付给 Anthropic 的钱平均不到它们 Q3 总支出的 0.1%</td><td>S-1，10-26</td></tr>
+<tr><td>Anthropic 70–80% 来自 API + 企业合同</td><td><span class="chip c-part">口径不同（S-1）</span>S-1 只按计费方式拆：上半年用量计费 80%、订阅 20%</td><td>S-1，10-26</td></tr>
+<tr><td>Dealroom 估算 Anthropic 约 $740 亿</td><td><span class="chip c-na">未能独立核实</span><br><span class="upd">2026-10-15</span> SemiAnalysis 据 Q3 数据也估算约 $740 亿（FT 引述）——仍是第三方估算，公司未更新 run rate</td><td>— / FT 10-15</td></tr>
+<tr><td>OpenAI 约 200 万企业客户</td><td><span class="chip c-na">未能独立核实</span></td><td>—</td></tr>
+</tbody></table>
+
+<div class="note"><b>反直觉的结论：ARR 翻倍对折旧墙框架其实不算好消息。</b>两家合计 <b>$1050 亿</b>，只覆盖 Sequoia 门槛的 <b>7.4%</b>（<span class="upd">2026-08-27</span> 门槛按 NVDA Q2 FY27 数据中心 $890 亿 年化上移至约 $14200 亿 后——分子没动，分母又抬高了，覆盖率从 8.8% 掉到 7.4%）。三条限定让这个数还要再打折：<br>
+① <b>run rate ≠ 确认收入</b>（OpenAI 2025 年实际入账约 $130 亿，远低于当时 run rate）；<br>
+② <b>两家口径不同</b>（Axios 自己承认），$650 亿 和 $400 亿 不能直接相加；<br>
+③ <b>最关键：这两家自己是买算力的，不是卖算力的。</b>收入有相当部分转手就付给 CSP，计入 Sequoia 分子时<b>存在重复计算风险</b>。<br><br>
+所以 §8.3 的"移动门槛陷阱"用最新数据看依然成立，而 Ramp 的支出集中度进一步说明：<b>这个分子的增长依赖极少数头部客户，不是宽基的。</b></div>
+
+<h3 id="x2-1">9.1 Anthropic Q3 2026：FT 原文核对 <span class="upd">2026-10-15 新增</span></h3>
+<p class="src">来源：FT，Amelia Pollard &amp; George Hammond，"Anthropic tells investors quarterly revenue up nearly 50% to $16.8bn ahead of IPO"，2026-10-15（用户提供 PDF：<code>Anthropic tells investors quarterly revenue up nearly 50% to $16.8bn ahead of IPO.pdf</code>）。全部来自"知情人士"转述的 10/14 闭门投资者会，<b>不是审计数，也不是 S-1 披露</b>；Anthropic 拒绝置评。等级：一线媒体 + 匿名信源。</p>
+<table class="tl">
+<thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><b>Q3 收入</b></td><td><b>$168 亿</b></td><td>环比 +46%（Q2 $115 亿）；FT："slower than the blistering pace set earlier in the year and below the expectations of some of Anthropic's backers"</td></tr>
+<tr><td>Q1 → Q2</td><td>约 $48 亿 → $115 亿</td><td>环比 +140%</td></tr>
+<tr><td><b>Adjusted 经营利润率</b>（不含 SBC）</td><td><b>11%</b></td><td>约 $18 亿 [推断：$168 亿 × 11%]；连续第二个季度 adjusted 盈利，与 §8.1 的 Q2 经营利润 $5.59 亿、SemiAnalysis "Q3 利润 &gt;$10 亿" 方向一致</td></tr>
+<tr><td><b>每 $1 算力支出对应的收入</b></td><td><b>$1.70</b></td><td>算力支出约占收入 59%，Q3 约 $99 亿 [推断：未说明"算力"是否含训练]</td></tr>
+<tr><td>现金流</td><td>为正</td><td>未给数字</td></tr>
+<tr><td><b>年化收入</b></td><td>7 月底 $650 亿（公司口径）；本次<b>未更新</b></td><td>SemiAnalysis 据新数估算约 <b>$740 亿</b>；今夏部分投资者对 FT 说年底将"far surpass $100bn"</td></tr>
+<tr><td>蒸馏（distillation）收入</td><td>占收入 5–7%</td><td>Q3 已"materially"削减；收入质量项</td></tr>
+<tr><td>大客户</td><td>Meta、Microsoft</td><td>"increasingly turned to their own AI tools"<br><span class="src">10-22：Meta Q3 电话会同时提到自研迁移和第三方 token 费用增长，见下方 ④</span></td></tr>
+<tr><td>算力计划</td><td>未来十年 &gt;$5,000 亿</td><td>FT："Rising interest rates ... could put a brake on" 这个计划</td></tr>
+<tr><td>IPO</td><td>11 月；上轮估值 $9650 亿</td><td>SiliconANGLE 称目标估值最高 $20000 亿 [二手]</td></tr>
+</tbody></table>
+<div class="note"><b>对本框架的含义</b><br>
+① <b>增速换挡比收入水平更重要。</b>Q3 × 4 = $670 亿，几乎等于 7 月底的 run rate $650 亿。若 9 月退出值是 SemiAnalysis 估算的 $740 亿（约 $62 亿/月），Q3 的月度分布大致是 $52 亿 / $56 亿 / $60 亿。环比月增速已降到个位数，H1 是"7 个月 7 倍"。[推断：月度分布未披露] 这不改变"分子在增长"，改变的是 §10 时间线里分子的斜率。<br>
+② <b>§9 的"重复计算"限定现在可以粗略量化。</b>每 $1 收入约有 $0.59 付给算力供应商，也就是 CSP 和新云。Anthropic 的 $168 亿 和这些算力供应商的收入有约 $99 亿 重叠，计入 Sequoia 分子时不能全额相加。[推断：同上]<br>
+③ <b>门槛覆盖率只小幅改善。</b>$740 亿 + $500 亿 = $1240 亿，占 $14200 亿 门槛的 <b>8.7%</b>（8-27 为 7.4%）。只用较硬的数（Q3 × 4 的 $670 亿 + $500 亿）是 <b>8.2%</b>。分母要到 NVDA Q3 FY27 财报（11 月下旬）才会再动。OpenAI 的 $500 亿 来自 SiliconANGLE 转述 FT 10/8 的下修（由约 $680 亿 下修，FT 称原数计算有误），未见 FT 原文；此前本节用的是 Brockman 内部消息的 &gt;$400 亿。<br>
+④ <b>Meta / Microsoft 转向自研，对两个分子方向相反。</b>对 §5 的"CSP 留存比例"是正向（CSP 自己留下这部分），对模型公司收入是负向；这部分支出从"付给模型公司"变成"CSP 自己的算力成本"，不再以模型公司收入的形式进入 Sequoia 分子。[推断]<br>
+<span class="upd">10-22 补 Meta Q3</span> 新的硬信息有三条，全部来自电话会（call-only，公司 IR 发布的文字稿），新闻稿和 slides 只有一句 “launching Muse and Muse Wonder, our first frontier model”：（a）Q3 起，Instagram、Threads、Facebook 和广告的内容理解模型开始迁到第一方 Muse 模型族。离线评估显示单位处理成本降 80% 以上，自研方向在内部负载上有了落地。（b）<b>同一个电话会也说，Q3 费用增长的驱动之一是“third-party AI token costs”和更高的第三方云支出</b>，所以 Meta 仍在向外部模型和云付钱。FT 说的 “increasingly turned to their own AI tools” 只是方向，没有份额数字，两者并不矛盾，但“转向”还远没有完成。（c）Meta 开始卖模型：Meta Enterprise Platform、API、Muse Code。这意味着 Meta 在 §9 分子里可能从“买方”变成“卖方”之一，目前没有收入数字。Q2 10-Q 披露不可撤销合同承诺 $3493.1 亿，“mostly” 是第三方云容量；另有最多 $147.2 亿 的或有云容量购买义务 [已核实, 来源: <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm">Q2 10-Q Note 9</a>, 抓取于 2026-10-22]。Q3 数字待 10-Q。<br>
+⑤ <b>市场反应：</b>10/14 当天 AI 信用敞口最大的一档跌得最深，见 <a href="#m1">§12</a> 的 10-14 读数。注意时间顺序：PDF 页眉为北京时间 10/15 14:35、显示"Published 8 hours ago"，FT 报道约在<b>美东 10/14 18:30 发布，晚于美股收盘</b>。投资者会是 10/14 白天开的，内容盘中是否已外泄未知，<b>不能把 10/14 的下跌归因于这份财务数据</b>。报道发出后的隔夜永续（10/15 02:33 ET，<code>ingest/offhours.py</code>）相对 10/14 收盘：NDX −1.0%、SOX −1.6%、MU −4.0%、MRVL −2.0%；时间上在报道之后，但同期还有其他信息，同样不做因果归因。</div>
+<div class="note" style="border-left-color:var(--s1)"><b>10-27 对照 S-1：</b>FT 这篇报道里能和 S-1 对上的：（a）Q1、Q2 收入：S-1 为 $47.31 亿、$115.55 亿（FT 写约 $48 亿、$115 亿）；（b）<b>5–7%</b>：S-1 写的是“前 9 个月约 5–7% 的收入来自违反使用政策或商业条款的客户”，8、9 月加强了清理，对收入的影响“uncertain”。S-1 没有用“蒸馏”这个词；（c）“现金流为正”：S-1 上半年经营现金流 +$39.3 亿，其中营运资金贡献 +$11.7 亿（少付预付款、多欠应付），不全是经营改善。<br>S-1 里没有 Q3 的财务报表，所以 Q3 $168 亿、adjusted 11%、$1.70/算力 $1 仍是匿名信源。和 S-1 的 Q2 放在一起看：如果 FT 属实，算力占收入从 48% 回升到约 59%，adjusted 利润率从 19% 降到 11%，与 S-1“算力提前锁定、随交付上升”的说法方向一致。FT 的“未来十年 &gt;$5,000 亿算力计划”：S-1 列出的各对手方承诺性质不同、不能加总，量级约 $6,500–$8,000 亿，见 <a href="#v7-2">§22.2</a>。</div>
+<div class="note" style="border-left-color:var(--s2)"><b>利益冲突提醒（同附录声明）：</b>本节由 Anthropic 开发的模型撰写。处理方式和 OpenAI 一样：只采信 FT 原文中明确的数字，所有"知情人士"来源都标注；对 Anthropic 不利的内容（增速低于预期、蒸馏收入、大客户自研、投资者下调预期）与有利的内容（盈利、现金流）同等列出。</div>
+
+<h2 id="x3">10　2026–2030 综合时间线（三情景）</h2>
+<p>以下为条件路径，不赋概率，也不据旧卖方预测指定行业见顶年份。</p><table><tr><th>观察项</th><th>压力路径</th><th>兑现路径</th><th>本轮证据与边界</th></tr>
+<tr><td>资本开支高峰</td><td>订单取消或预算下修、投用延迟</td><td>按公司计划投用、收取现金</td><td>Oracle预计FY27–FY28高峰、FY29降低；其他公司2027指引未齐。不能推出全行业日历年峰值。</td></tr>
+<tr><td>资金缺口</td><td>现金缺口持续、融资条款恶化</td><td>内部现金与有约束融资覆盖支出</td><td>多家FCF为负；Meta已公告融资方案。需区分公告、签约、交割及现金到账。</td></tr>
+<tr><td>单位经济</td><td>降价收益流向终端、利用率降低</td><td>增量毛利和资本回报覆盖真实更新成本</td><td>云收入增长不能单独证明每token留存提高。</td></tr>
+<tr><td>模型方</td><td>新容量和承诺付款先于收入转化</td><td>收入覆盖算力、渠道与研发投入</td><td>Anthropic已公开S-1，季度财务到Q2；OpenAI整体最新同口径财务证据不足，不沿用旧2030转正日期当作当前指引。</td></tr>
+<tr><td>资产与电力</td><td>接电递延、设备更新早于回收</td><td>容量按期上线、续约价格支持回收</td><td>原项目样本及历史事件保留，不能升级为行业普遍规律。</td></tr></table><p class="src">本表为基于顶部披露的条件推导；Oracle指引、Meta融资和Anthropic S-1分别见对应来源。</p>
+<h2 id="x4">11　OpenAI 历史五情景敏感性 <span class="upd">原 §10.5</span></h2>
+<details class="long"><summary>A–E 五情景完整表</summary>
+<table class="tl">
+<thead><tr><th>情景</th><th>毛利率路径</th><th>现金流转正</th><th>可信度</th></tr></thead>
+<tbody>
+<tr><td><b>A</b> 原始 2025 目标重申</td><td>33%→60%+（年底前）</td><td>2029</td><td><b>低</b>——毛利率在相隔约 12 个月的两个信源版本里没有改善</td></tr>
+<tr><td><b>B</b> 当前披露轨迹</td><td>33%→约 55–60%（到 2030）</td><td><b>2030</b></td><td><b>这是旧文使用的历史基准，尚无本轮一手核验</b>，应作为新重心而非 A</td></tr>
+<tr><td><b>C</b> 毛利率卡在 50%</td><td>33%→50% 停滞</td><td>推迟到 2031 后</td><td>若推理成本增速（$84→141 亿，+68%）持续快于效率提升，该情景合理</td></tr>
+<tr><td><b>D</b> 利用率与毛利率同时恶化</td><td>60% 利用率 + 50% 毛利率</td><td>2031 后</td><td>"悲观情景崩溃版"，应明确纳入为尾部风险</td></tr>
+<tr><td><b>E</b> 电力延误推后 1–2 年</td><td>与毛利率无关——独立变量</td><td>使 Sequoia 缺口收敛推迟 1–2 年</td><td><b>鉴于三大都会区 4–7 年互联等待，这大概率已经在发生，不是假设情景</b>——应作为基建层基准，叠加在 A–D 任一之下</td></tr>
+</tbody></table>
+<p><b>关键洞察</b>：模型需要至少两个独立的时间线变量（模型层毛利率路径 + 基建层受电力约束的供给增长），<b>不能压成单一的"2027 年 ROI 验证"事件</b>——即便 OpenAI 毛利率按计划改善，若基建层产能因电力约束延后 1–2 年，Sequoia 缺口也不会按模型层时间表收敛。</p>
+</details>
+
+<div class="part">第四部分 · 监控与风险</div>
+
+<h2 id="m1">12　债务/信用市场监控仪表盘 <span class="upd">原 §10.2 + 08-20 修正</span></h2><h3>信用监控最新读数（10月，成交截至10/30）</h3><table><tr><th>名称</th><th>5Y CDS月内唯一解成交中位数</th><th>末笔成交日</th><th>纳入/多解排除</th></tr><tr><td>Meta</td><td>103.0 bp</td><td>2026-10-29</td><td>23/12</td></tr><tr><td>Amazon</td><td>80.8 bp</td><td>2026-10-30</td><td>40/14</td></tr><tr><td>Alphabet</td><td>81.0 bp</td><td>2026-10-29</td><td>21/9</td></tr><tr><td>Microsoft</td><td>52.5 bp</td><td>2026-10-27</td><td>19/8</td></tr><tr><td>Oracle</td><td>283.1 bp</td><td>2026-10-30</td><td>64/0</td></tr></table><p class="src">DTCC SBSDR公开逐笔成交；只使用直接报价或唯一解，先剔除多名称打包交易，再排除多解。不等于做市商收盘报价，不与全市场指数直接比较水平。原始日文件缓存 data/dtcc_cds；本轮汇总 data/roi_refresh_2026-11-01/cds_october.json。解析代码固定版本4040f2c，ingest/dtcc_cds.py:208；月内按逐笔中位数计算。[一手数据、本项目推导，2026-11-01]</p><div class="note"><b>2026-11-01 重大状态更新：Meta 已公告融资方案。</b>10/26公司公告约$350亿承销发行计划，其中Class A远期销售约$225亿、强制可转优先股存托股约$125亿；另计划未来Class C开始交易后推出约$600亿ATM。远期普通股销售初始不收款，未来ATM尚无协议及确定条款，<b>不能把全部计划金额当作到账现金</b>。原文“目前没有计划”的判断已失效。<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Launch-of-Offering-of-Depositary-Shares-Representing-Series-A-Mandatory-Convertible-Preferred-Stock-and-Offering-of-Class-A-Common-Stock-in-Connection-with-Forward-Sale-Agreements/default.aspx">Meta 10/26官方公告</a> [一手已核验]。<br>Q3 10-Q现已核对：未起租租约$3,557.3亿；不可撤销合同承诺$4,545.2亿，两项不能未经对账相加；2027年合同支付$1,214.1亿。债券本金$840亿，其中2027到期$27.5亿；旧“转入流动负债”的推断获得到期表支持。会计政策声明无重大变更，但这不等同证明GPU经济寿命。<a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm">Q3 10-Q Note 1、9、10</a> [一手已核验，2026-11-01]</div>
+
+<div class="note" style="border-left-color:var(--s3)"><b>本版对这个仪表盘做了两处修改</b>（其余按原样保留）：<br>
+<b>① 第 1、3 项加"相对同评级非 AI 基准"一列</b>——原仪表盘把信用利差当作<b>单向</b>指标（利差走阔 = AI ROI 恶化），但利差走阔有两个成因完全不同的来源：<b>内生</b>（市场怀疑 AI）与<b>外生</b>（财政/期限溢价冲击抬高整条曲线）。2026 年 8 月正在发生的是后者：美 30Y 5.31%、2s30s 扩到 113bp、10Y 分解里<b>期限溢价上行 4bp 而政策预期成分下行 1bp</b>。不区分会在 AI 基本面完好时因一次美债供给冲击而误触发。判别方法：两者同步走阔 → 外生；AI 独自走阔 → 内生。<b>Oracle 尤其需要这个校正——它杠杆最高，对整条曲线移动也最敏感，最容易产生假阳性。</b><br>
+<b>② 第 8 项主源换成 Ramp</b>，频率从季度提到月度（见 §6）。</div>
+
+<table class="tl">
+<thead><tr><th>#</th><th>指标</th><th>频率</th><th>为什么早</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>超大规模厂商 CDS 利差（尤其 Oracle）<b> + 相对同评级非 AI 基准</b></td><td>周度</td><td>信用市场通常比股权叙事更早重新定价；Oracle 杠杆最高</td></tr>
+<tr><td>2</td><td>云收入同比增速的季度变化（Azure / Google Cloud / AWS）</td><td>季度</td><td>连续两季明显减速是商业化预警，需结合客户付费、供给与利润验证；不能单凭增速断言需求饱和或 ROI 失败。见下方核查。</td></tr>
+<tr><td>3</td><td>AI 相关 IG 债发行量与新发行让价（bps）<b> + 相对基准</b></td><td>月度</td><td>让价上升 = 投资人胃口减弱，<b>早于利差真正走阔</b></td></tr>
+<tr><td>4</td><td>已宣布数据中心 GW 中实际在建比例</td><td>季度</td><td>区分真实已承诺产能与"新闻稿产能"</td></tr>
+<tr><td>5</td><td>互联排队中位等待时间（NoVA/Phoenix/Dallas/Georgia）</td><td>半年</td><td>物理约束，不受市场情绪影响</td></tr>
+<tr><td>6</td><td>超大规模厂商 CapEx/经营现金流比率</td><td>季度</td><td>直接衡量"自我造血 vs 靠债务输血"的转折</td></tr>
+<tr><td>7</td><td>OpenAI/Anthropic 披露毛利率趋势</td><td>季度</td><td>本框架判断<b>毛利率而非增速才是约束变量</b><br><small><span class="upd">10-27</span> Anthropic S-1 按费用性质列示，<b>不披露毛利率</b>；替代读数用“算力与基础设施 / 收入”：2025 全年 160%，2026 Q1 72%，Q2 48%（含训练，是服务成本率的上限）。见 §22</small></td></tr>
+<tr><td>8</td><td><b>企业实际 AI 支出深度（Ramp AI Index）</b><br><span class="src">原为 McKinsey/Deloitte/Gartner 调查</span></td><td><b>月度</b></td><td>终端用户层 ROI 兑现的直接量度。<b>加跟踪：中位数企业人均支出（测深度）+ top1%/中位数倍数（测集中度风险）</b></td></tr>
+<tr><td>9</td><td>州/地方数据中心暂停令与立法动作</td><td>季度</td><td>独立于 ROI 的监管刹车</td></tr>
+<tr><td>10</td><td>Nvidia 数据中心收入同比增速 + 管理层供需表态</td><td>季度</td><td>判断"需求真实、不是循环融资撑起来的"这一论点是否仍成立的最佳实时读数</td></tr>
+</tbody></table>
+<div class="note" id="cloud-thesis"><b>第 2 项：AI 商业化减速核查（2026-11-02）</b><br>
+<b>命题与触发：</b>Qinbafrank 在 <a href="Qinbafrank_AI商业化与流动性_2026-10-29.md">2026-10-29 访谈原文</a>提出，三家云业务增速连续两个季度明显下降时，应重新审视 AI 商业化；原文没有给出“明显”的数值阈值。操作上对每家分别连续记录三个相邻季度的<b>同比收入增速</b>：第二季低于第一季、第三季又低于第二季，才构成连续两次下降；下降幅度和多家公司是否同步需单独描述，不把任一家单季下降当成行业证伪。<b>这是作者的预警规则，不是经过验证的统计阈值。</b><br>
+<b>最新读数（收入同比，2026 日历年 Q2 → Q3）：</b>Azure 42% → 48%（微软 FY26 Q4 → FY27 Q1；以 FY27 Q1 指标表追溯调整后的 Azure 口径比较，<a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/metrics">微软指标表</a>）；Google Cloud 82% → 103%（<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm">Q2 公告</a>、<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Q3 公告</a>）；AWS 约 37% → 39.3%（<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx">Amazon Q3 公告及季度表</a>）。[一手已核验，2026-11-02] 三家最近一次变化均为加速，<b>该规则目前未触发</b>；这只否定当前出现连续减速，并不证明未来不会减速。<br>
+<b>交叉验证：</b>云收入包含非 AI 业务及模型公司消费；Google Cloud 还含 TPU 系统销售，Azure 口径和汇率须保持可比。若未来减速，检查供给上线、汇率、基数、客户构成及一次性硬件销售，再看企业付费客户与消费、续约和收入转化是否同步走弱；若这些数据未披露，标为待核验，不能推定饱和。微软指出产能交付、模型组合和效率变化可造成季度波动（<a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">FY27 Q1 电话会</a>）。<br>
+<b>与 ROI 区分：</b>云增速减速且 CapEx 仍高会提高回报压力，但分部增长既不是 AI 专项收入，也不直接给出投资资本回报率；仍需追踪增量利润、现金流、资产寿命和投入资本。下次三家披露同一日历季度后逐家更新此表述，保留各公司的口径及未披露项。</div>
+<p class="src"><b>第 10 项最新读数 <span class="upd">2026-08-27</span>（NVIDIA Q2 FY27，quarter ended 2026-07-26）：</b>数据中心收入 <b>$890 亿</b>，同比 <b>+117%</b>、环比 +18%，Blackwell Ultra 放量驱动；其中 Hyperscale $487 亿（同比翻倍以上），"AI Clouds/Industrial/Enterprise" $403 亿（同比 +138%）。管理层表态偏多（"compute is revenue / demand is accelerating / buildout at full steam"）。<b>需与第 6 项（CapEx/OCF）、§9（ARR 仅覆盖门槛 7.4%）对读</b>——增速仍在加速，但"需求中有多少与 Nvidia 自身对客户的投资/融资承诺挂钩"这一循环性问题未被本季数据证伪（本季购买股权证券 $158 亿、H1 累计 $424 亿，采购承诺跳增至 $2790 亿，并新设 $5000 亿 表外融资平台 MOU）。对华数据中心收入已 &lt;1%，Q3 指引假设为零——这条监控线里"中国需求"事实上已退出。</p>
+
+<div class="note" style="border-left-color:var(--s1)"><b>Meta Q3 读数 <span class="upd">2026-10-22</span>（8-K 已出，10-Q 未出）</b><br>
+<b>第 6 项 CapEx/OCF：Q3 第一次超过 100%。</b>Q3 购置 PP&amp;E $339.4 亿，经营现金流 $327.9 亿，比值 103.5%；加上融资租赁本金是 106.5%。前三季度合计 88.6%。<b>自由现金流 −$21.2 亿</b>，是 slides 所列 9 个季度（Q3'24–Q3'26）里第一次为负；Q2 为 +$7.8 亿，Q3'25 为 +$106.3 亿 [已核实, 来源: <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm">8-K Ex-99.1</a> + <a href="https://s21.q4cdn.com/399680738/files/content_files/Earnings-Presentation-Q3-2026.pdf">slides p.15</a>, 抓取于 2026-10-22]。Q3 GAAP 利润另含 $98.9 亿诉讼和解费用，但这笔费用不影响这里的资本开支和现金流比较（OCF 中的现金支付时点待 10-Q）。<br>
+<b>债务：Q3 没有新发债。</b>现金流量表“发行长期债务所得”Q3 为 0，前三季度 $249.1 亿全部在 H1。资产负债表长期债务从 6/30 的 $836.6 亿降到 $809.2 亿，CFO 称总债务 $837 亿。差额 $27.4 亿与 Q2 10-Q 到期表里 2027 年到期的 $27.5 亿本金基本吻合，应是转入了一年内到期 [推断，待 10-Q]。现金及有价证券 $824.5 亿。<br>
+<b>表外合资和租赁（以 Q2 10-Q 为基线，Q3 数字待 10-Q）</b> [已核实, 来源: <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm">Q2 10-Q Note 5 / 6 / 9 / 13</a>, 抓取于 2026-10-22]：<br>
+· <b>路易斯安那合资</b>（2025-10，市场称 Hyperion；10-Q 不点合作方名）：Meta 持 20%，不并表（VIE）。总开发成本约 $270 亿；租约 2029 年起，初始承诺 $123.1 亿；剩余价值担保（RVG）门槛约 $280 亿。6/30 最大损失敞口 <b>$460.3 亿</b>。<br>
+· <b>El Paso 合资</b>（7 月签排他协议，Q2 10-Q 列为期后事项）：Meta 持 20%，投入约 $23 亿 待售资产，换回约 $10 亿 一次性分配，RVG 最大敞口约 $130 亿，预计 Q3 交割。<b>Q3 现金流量表新出现一行“Proceeds from data center venture distribution” $10.37 亿</b>，金额与约 $10 亿 的分配吻合，说明 El Paso 很可能已在 Q3 交割 [推断，待 10-Q 确认]。合作方是谁，10-Q 没写；“BlackRock”来自 7/28 的公开报道，本次未用一手文件核实。<br>
+· <b>尚未起租的租约</b>：6/30 为 $2789.9 亿；7 月又新签约 $680 亿 数据中心租约，2027–28 年起租，租期 18–20 年。Q3最新承诺已披露，见本节顶部11/01更新。<br>
+· 其他资产里的受限现金 $125.4 亿，主要是 Q2 已披露的 $108 亿 基础设施采购托管款，Q3 不是新项目。<br>
+<b>资本结构：</b>公司新设无投票权 C 类股，2027-01-19 生效，用途写明包括“Capital Raising”；详见 <a href="#v1">§16</a>。</div>
+
+<h4>Oracle 专项："canary"</h4>
+<table class="tl">
+<thead><tr><th>指标</th><th>读数（截至 2026-07-03）</th></tr></thead>
+<tbody>
+<tr><td>超大规模厂商 CapEx/OCF</td><td>2026 年逼近 <b>100%</b>，对比 10 年均值约 40%（UBS）</td></tr>
+<tr><td>AI 相关 IG 债发行</td><td>Morgan Stanley 预测 2026 全年约 <b>$5,700 亿</b>，截至 5 月底约 <b>$2,360 亿</b>（2025 年同期的 4 倍节奏）</td></tr>
+<tr><td>信用利差</td><td>新发行让价均值约 <b>12bps</b>，对比大盘约 2.5bps</td></tr>
+<tr><td><b>Oracle 2026 CapEx vs OCF</b></td><td><b>约为经营现金流的 2 倍</b>——同组最紧绷</td></tr>
+<tr><td>私募信贷对 AI 的敞口</td><td>BIS：2010 年约 $30 亿 → 2025 年约 <b>$400 亿</b>，不透明、难实时监控</td></tr>
+</tbody></table>
+<div class="note" style="border-left-color:var(--s1)"><b>第 1 / 3 项读数 <span class="upd">2026-10-14</span>：第一次出现"内生"形态。</b>按本节的判别法（两者同步走阔 → 外生；AI 独自走阔 → 内生）：当天美债<b>上涨</b>（财政部 10Y 5.21% → 5.19%、30Y 5.56% → 5.52%；TLT +0.7%、LQD +0.1%），而 AI 举债主体的信用独自走弱。CoreWeave 一档 $12.5 亿 债券收益率盘中一度超过 15%，Oracle 2032 年票据约 7.24% [二手：<a href="https://siliconangle.com/2026/10/14/shares-of-oracle-neoclouds-drop-on-coreweave-debt-concerns/">SiliconANGLE</a> / <a href="https://finance.yahoo.com/technology/article/yikes-coreweave-stock-tanks-on-bond-yield-woes-ceo-blames-market-acting-irrationally-203838274.html">Yahoo Finance</a>；没有免费的 TRACE 一手数据]。股权端：CRWV −15.5%、NBIS −10.1%、DELL −11.3%、ORCL −8.8%、CRDO −9.6%、MRVL −8.7%、SOX −4.3%，现金充裕的 MSFT / GOOGL / AMZN 只跌 1.7–1.8% [已核实, yfinance 收盘]。宽基信用：HYG −0.4%；IG 利差 <code>BAMLC0A0CM</code> 10/13 为 0.83%（10/14 FRED 未更新）。<br><br>
+<b>结论：这是 AI 专属的信用内生走弱，不是整条曲线外生上移。</b>限定：Oracle CDS 本身仍无免费数据源，第 1 项没有直接读数；15% 是单档债券的盘中价，不是 CoreWeave 整体信用曲线。CoreWeave CEO 内部信称 backlog（6 月 $1040 亿）"more than supports all of our debt obligations"（约 $500 亿）。宏观侧复盘（10Y 当天 −2bp，下跌不是利率驱动）见 <code>marvell/利率破5_AI半导体照涨_拆解_2026-10-04.html</code> 第 10 章。</div>
+<p class="src">原文件判断："Oracle CDS 利差走阔"是整个板块最好的单一早期预警指标。2025 年五家科技公司合计发债 $1,080 亿这个基数，2026 年前 4.5 个月的节奏就已超过 2025 全年——<b>加速度本身比绝对水平更值得警惕</b>。</p>
+
+<h2 id="m2">13　Nvidia $5000 亿 融资 MOU：债务预测的第一个落地形态 <span class="upd">2026-08-11</span></h2>
+<p>Nvidia 与 Apollo、Blackstone、BlackRock/GIP、Brookfield、Goldman Sachs、KKR 六家签署 MOU，计划调动超 <b>$5,000 亿第三方资本</b>。<b>关键结构</b>：这不是 Nvidia 自己举债——六家各自设立独立算力融资平台，<b>直接向 Nvidia 的客户放贷</b>，机构自行独立承销；Nvidia 提供生态、技术平台和客户关系，既不出资也不直接承担债务。</p>
+<p class="src"><span class="upd">2026-08-27</span> NVIDIA Q2 FY27 财报 highlights（2026-08-26）逐字重申该安排（"mobilize over $500 billion of third-party capital... over time"），措辞仍为 <b>"subject to definitive agreements"</b>——即<b>截至本次财报仍停留在 MOU 阶段，尚未签署最终协议</b>，六家机构名单与"表外、机构自行承销"的结构未变。</p>
+<div class="kpi">
+<div><b class="neg">−2.9%</b><small>Nvidia 股价单日</small></div>
+<div><b class="neg">$1300 亿</b><small>单日市值蒸发</small></div>
+<div><b>77bp</b><small>5 年期 CDS 利差</small></div>
+</div>
+<p><b>与既有两条线的关系</b>：对 §1.1 的"4.1 万亿债务融资"预测，这是同一趋势的一个具体<b>产品化</b>案例——融资主体从"云厂商自己发公司债"变成"第三方机构设表外平台直接借给云厂商的客户"，因借款主体和会计处理不同，影响的资产负债表也不同，<b>值得单独追踪</b>。对 §12 仪表盘第 1 项，CDS 观察对象多了 Nvidia 自己——<b>不是替换 Oracle 作为 canary，而是同类信号出现在产业链权重更大的另一个节点，两者并列</b>。</p>
+<p class="src"><b>如何看待：</b>77bp 在信用市场绝对水平上仍属温和，<b>不构成"信用危机已开始"的证据</b>。这条新闻的价值在于它是<b>第一次</b>有一笔具体的、超大规模的、结构公开的表外算力融资交易，让"循环融资/表外杠杆"从抽象担忧变成有实际条款可分析的对象。是否持续走阔、是否有机构跟进、风险最终会不会从超大规模厂商的资产负债表转移到这六家机构自己身上（而它们本身的杠杆与 LP 承受能力公开信息很少）——都是开放问题。</p>
+<p class="src"><span class="upd">2026-10-22</span> 同一类表外结构在需求方也有：Meta 的路易斯安那合资和 El Paso 合资都是 20% 持股、不并表，Meta 签长租约并提供剩余价值担保（RVG 门槛分别约 $280 亿 和 $130 亿）。路易斯安那合资 6/30 的最大损失敞口为 $460.3 亿。数字和来源见 <a href="#m1">§12</a> 的 Meta Q3 读数。与 MOU 的区别是：这里的风险留在 Meta 的担保和租约承诺里，没有转给贷款机构。</p>
+<h2 id="m3">14　七类风险矩阵 <span class="upd">原 §10.4</span></h2>
+<p>电力（§3）与债务（§12）已单列，此处为其余五类。</p>
+<details class="long"><summary>利用率/产能过剩 · 模型边际收益递减 · 地缘碎片化 · 监管/ESG · 人才与建设成本</summary>
+<h4>① 利用率/产能过剩</h4>
+<table class="tl"><tbody>
+<tr><td>自我披露的利用率表态</td><td>截至 2026 Q1 普遍表态"受供给约束，非需求约束"——若属实是真利好，但<b>属自我披露、颗粒度无法独立核实</b></td></tr>
+<tr><td>折旧年限 vs 实际使用寿命</td><td>AI 资产年折旧约 20%，对应约 <b>$4,000 亿/年</b>折旧费用，相对五家 2025 年合计利润基数是相当紧绷的比例</td></tr>
+<tr><td>Neocloud vs 自有利用率</td><td>零散证据显示超大规模厂商自有产能利用率高于第三方 neocloud</td></tr>
+</tbody></table>
+<h4>② 模型规模化边际收益递减</h4>
+<p>原文件认为这一条<b>此前被低估</b>，因为它是唯一专属于"模型层"（而非基建层或终端用户层）的风险。跟踪：逐代模型单位算力对应的能力提升是否放缓（需逐次读 model card）；单 token 推理成本趋势；<b>任何实验室公开承认边际收益递减的表态（会是重大情绪事件）</b>。</p>
+<h4>③ 地缘供给碎片化</h4>
+<table class="tl"><tbody>
+<tr><td>台积电依赖集中度</td><td>台湾生产全球 <b>90%+</b> 先进 AI 芯片；2026 Q1 顺差同比 +124%、ICT 出口 +134.5%（<b>单季数字，需逐季复核，不能当稳态速率</b>）</td></tr>
+<tr><td>美中出口管制</td><td>活跃且持续演变（Fable/Mythos 曾于 2026-06 短暂全球停服、7-01 恢复）</td></tr>
+<tr><td>中国国产芯片爬坡</td><td>华为昇腾、SMIC——中方数据源质量偏弱，只能定性方向判断</td></tr>
+</tbody></table>
+<h4>④ 监管/ESG 升级</h4>
+<table class="tl"><tbody>
+<tr><td>地方暂停令</td><td>已有超 <b>100 个</b>美国社区采取暂停/延缓，2026 年初 6 周内提交超 <b>300 项</b>州级法案——<b>速率大概率非线性</b>，需逐季复核</td></tr>
+<tr><td>州级税收优惠重新审视</td><td>弗吉尼亚、佐治亚、俄克拉荷马，方向偏负面</td></tr>
+<tr><td>电价上涨引发反弹</td><td>PJM 案例：未能接入更便宜发电资源，据估已让消费者多付数十亿——<b>最可能催生快速、非市场化监管干预的机制</b></td></tr>
+</tbody></table>
+<h4>⑤ 人才/建设成本通胀</h4>
+<table class="tl"><tbody>
+<tr><td>电工/技工薪资</td><td><b>25–30% 薪资溢价</b>、NoVA 工会会员数翻倍——<b>放缓是项目减速前的降温信号</b></td></tr>
+<tr><td>建筑用工缺口</td><td>约 <b>43.9 万人</b></td></tr>
+<tr><td>内存/元器件通胀</td><td>微软 2026 Q1 CFO 把约 <b>$250 亿</b> CapEx 增量直接归因于内存/元器件涨价——每季可量化跟踪的实时传导</td></tr>
+</tbody></table>
+</details>
+
+<h2 id="m4">15　分标的信号 <span class="upd">原 §10.10</span></h2>
+<div class="note" style="border-left-color:var(--s2)"><b>本节严格遵循本项目 <code>CLAUDE.md</code> 的约束——只呈现数据和两面论据，不给买卖建议。</b>以下判断为 2026 年中的<b>历史快照</b>，交易前需用 §1.1/§13 的最新数字复核。</div>
+<table class="tl">
+<thead><tr><th>标的</th><th>双向论据</th></tr></thead>
+<tbody>
+<tr><td><b>NVDA</b></td><td>多头：需求真实、符合 Jevons 悖论、CPU→GPU 架构转移是结构性趋势。空头：相当一部分"需求"与 Nvidia 自己对 OpenAI/xAI/CoreWeave 的投资承诺挂钩，<b>即便够不上欺诈级别，循环性担忧是真实的</b>。<b>两边目前都有当期数据支持——这仍是真正双向的判断。</b></td></tr>
+<tr><td><b>超大规模厂商</b></td><td>越来越是<b>分化而非单一篮子交易</b>：Google 云增速最强；Meta 是信用市场审视最严的一家（CapEx 与云收入证明比例最弱）<span class="src">［10-22 对照 Q3：<b>现金流这一半更强了</b>，Q3 CapEx/OCF 首次 &gt;100%，FCF −$21.2 亿；表外 RVG 和未起租租约规模见 <a href="#m1">§12</a>。<b>信用市场这一半本项目无法验证</b>：<code>ingest/dtcc_cds.py</code> 原先仅覆盖 ORCL / CRWV / SoftBank；本轮已新增Meta等5Y CDS读数，见§12；债券利差仍无完整读数。另外，Meta 没有云收入，它的“收入证明”是广告收入，Q3 +26%。这句判断保留，标为“仅现金流侧有新证据”］</span>；Microsoft 资产负债表余量最大（唯一在 CapEx 与 OCF 间有"有意义余量"的一家）；<b>Oracle 结构上风险曲线最靠外</b>（CapEx 约 OCF 的 2 倍），其 CDS 是 §12 认为的板块最佳早期预警代理</td></tr>
+<tr><td><b>中国 AI/半导体</b></td><td>出口管制是<b>活跃的、事件驱动的</b>变量，按政治/监管时间表移动而非经济时间表，<b>可能在任一方向快速反转</b></td></tr>
+<tr><td><b>电力/基建（VST、CEG）</b></td><td>原文件认为这是"AI 相关、且对 ROI 问题<b>不可知论</b>"的最高确信度交易——有合同保障的多年期 PPA 现金流可见度，<b>无论模型层 ROI 是否解决，电力需求增长都是真实的</b>，即便在 CapEx 理性化情景下也成立。但<b>并非无风险</b>：监管/电价支付者反弹（§14 ④）是这条交易特有的真实尾部风险</td></tr>
+</tbody></table>
+
+<div class="part">第五部分 · 核查与数据质量</div>
+
+<h2 id="v1">16　Anthropic "$6 万亿" 报告逐条核查 <span class="upd">原 §8.1</span></h2>
+<p><b>总体判断</b>：硬数据部分经得起交叉验证，但终局结论建立在一个非常脆弱的单一假设上，<b>报告自己也承认这一点</b>。</p>
+<details class="long"><summary>18 条逐项核查结果</summary>
+<table class="tl">
+<thead><tr><th>说法</th><th>结论</th><th>细节</th></tr></thead>
+<tbody>
+<tr><td>6-01 秘密递交 S-1</td><td>✅</td><td>目标估值区间约 $9,650 亿</td></tr>
+<tr><td>ARR 从 2025 年底 $90 亿到超 $600 亿</td><td>✅</td><td>多信源交叉验证</td></tr>
+<tr><td>月度净新增 ARR：1 月 $30 亿→3 月 $110 亿</td><td>🟡</td><td>趋势方向确认，但两个具体数字<b>只在 SemiAnalysis 体系内出现</b></td></tr>
+<tr><td>Q3 2026 GAAP EBIT 破 $10 亿</td><td>✅</td><td>多信源交叉验证</td></tr>
+<tr><td>Claude Code 占 GitHub 提交量 7%+</td><td>✅</td><td></td></tr>
+<tr><td>NRR 500%，$20 亿→$300 亿 同批客户</td><td>✅</td><td></td></tr>
+<tr><td>毛利率从 2024 年 −94% 回升至约 65%，API 超 80%</td><td>✅</td><td></td></tr>
+<tr><td>每兆瓦 ARR：1,600 万→6,000 万美元</td><td>✅</td><td></td></tr>
+<tr><td>OpenAI 订阅占比 65%+ vs Anthropic API 75–85%</td><td>✅</td><td></td></tr>
+<tr><td>$100 亿 ARR 平衡点上 OpenAI 毛利润少约 $250 亿</td><td>✅</td><td>机制：OpenAI 需负担 <b>9 亿+免费用户</b>，每用户每月约 $0.70 服务成本</td></tr>
+<tr><td>2028 年累计 EBIT 差距达 $2,500 亿</td><td>✅</td><td>对应 Anthropic 2026 Q2 EBIT 利润率已达 36%<br><small><span class="upd">10-27</span> <b>❌ 与 S-1 不符</b>：Q2 GAAP 经营利润率 8%，公司口径 adjusted 19%</small></td></tr>
+<tr><td>2030 年两家合计算力需求超 100GW，当前合计可用刚过 6GW</td><td>✅</td><td><b>94GW 缺口</b>测算逻辑成立</td></tr>
+<tr><td>Alphabet 完成 $847.5 亿股权融资</td><td>✅</td><td>$400 亿 ATM + $100 亿私募，原定 $800 亿因超额认购上修，<b>史上最大企业股权融资</b></td></tr>
+<tr><td>Meta 筹划千亿级融资</td><td>🟡 <span class="upd">10-22 改判</span></td><td>原判（8 月）：<b>规模被夸大</b>——只确认"考虑发行数百亿美元股票"<br><span class="src"><b>订正（10-22）：“规模被夸大”这个判断不再成立，改为“规模有一手出处，但融资尚未落地”。</b>依据有三：① PRE 14C 信息说明书写明，管理层 5 月向董事会提交的三套长期预测都显示公司需要在数年内融资“hundreds of billions of dollars”，最早从 2026 年秋开始；特别委员会财务顾问 Moelis 测算，在不使扎克伯格投票权低于 50% 的前提下，最多能做约 $7000 亿 股权融资 [已核实, 来源: <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm">PRE 14C, 2026-10-21</a>, 抓取于 2026-10-22]。② 但 CFO 在 follow-up call 上说，“数千亿”是用来测算控制权临界点的理论上限，不代表当前的股权融资需求或计划，“nothing to announce”（call-only）。<b>两份一手材料说法有张力：</b>14C 的原句是“预测显示需要”，CFO 的说法对应的是 Moelis 的 $7000 亿 上限。③ <b>实际落地：截至 Q3（8-K 现金流量表）仍未见股权融资</b>，Q3 也没有新发债，前三季度发债 $249.1 亿全在 H1。新设的 C 类无投票权股 2027-01-19 生效，公司明确写了用途包括 capital raising。<b>10-Q 待核</b>。</span></td></tr>
+<tr><td><b>6 万亿终局假设</b>：月净新增 ARR 稳定 $150 亿不衰减</td><td>✅ 确认，<b>且这正是报告自己标注的最大风险点</b></td><td><b>三个月的斜率不能直接画成两年的直线</b></td></tr>
+<tr><td>云平台转售按 gross 计，改 net 可能缩水 20–40%</td><td>✅ 且找到更具体的平行数据点</td><td>OpenAI CRO Denise Dresser 内部备忘录<b>直接指控 Anthropic 记账虚增约 $80 亿收入</b>——立场明显对立，<b>两个数字应一起记录</b><br><small><span class="upd">10-27</span> S-1 附注 F-21：通过云厂商市场销售时，Anthropic 是主责方（principal），<b>按总额确认收入</b>；付给云厂商和其他渠道伙伴的费用计入“销售、营销与合作”，上半年该项为 $31.7 亿（收入的 19%），其中渠道费同比增加 $27 亿。按净额口径，收入最多少约 17–19% [推断：渠道费不全是云厂商的]。会计处理合规，但“收入”里有一块会转手付给渠道</small></td></tr>
+<tr><td>SemiAnalysis 自己是 Anthropic 重度付费客户（年化约 1,095 万美元）</td><td>❌ <b>未能独立核实</b></td><td>只有转述文章提及</td></tr>
+<tr><td>Fable 5/Mythos 5 于 6 月因出口管制全球停服、7-01 恢复</td><td>🟢</td><td>与 7-03 文件记录互相印证</td></tr>
+</tbody></table>
+</details>
+<div class="note"><b>核心保留意见：</b>"6 万亿美元"这个标题数字，本质是<b>把一个季度的加速曲线线性外推两年</b>，报告自己也用"如果保持这个速度"留了余地——这跟原文件反复强调的"起点基期陷阱"是同一类问题。</div>
+
+<h2 id="v2">17　泡沫叙事事实核查 <span class="upd">原 §10.9</span></h2>
+<details class="long"><summary>Greg Ip 五论点 + 9 视频主张核查</summary>
+<h4>Greg Ip（WSJ）五论点</h4>
+<table class="tl">
+<thead><tr><th>论点</th><th>裁定</th><th>关键数据</th></tr></thead>
+<tbody>
+<tr><td>AI 是 GDP 最大单一驱动力</td><td><b>完全成立，且比文中更极端</b></td><td>2026 Q1 AI 资本开支贡献美国 GDP 增长的 <b>75%</b>；<b>剔除 AI 建设投入，美国经济基本零增长</b>；五大公司 2026 年合计 CapEx 约 $8,050 亿，约等于标普 500 所有非科技公司 2025 全年 CapEx 总和</td></tr>
+<tr><td>GDP 被进口扭曲，产出高估约 1.3pp</td><td><b>成立</b>，有 BEA 官方数据</td><td>电脑总支出贡献 Q1 GDP 1.7pp，扣除进口后<b>仅剩 0.4pp</b></td></tr>
+<tr><td>台湾贸易顺差达 GDP 的 24%</td><td>基本成立，数字需校准</td><td>2025 年顺差约 $1,570 亿（GDP 超 15%）；2026 Q1 同比 +124%</td></tr>
+<tr><td>就业市场"感受"被扭曲</td><td>方向成立，<b>论据最薄弱</b></td><td>Deloitte：66% 称有生产率提升，<b>仅 20% 报告收入增长</b>；PwC CEO 调查：<b>56% 称 AI 投资"毫无收获"</b></td></tr>
+<tr><td>泡沫破裂"或许没那么可怕"</td><td>逻辑成立，<b>但低估二阶效应，三个漏洞</b></td><td>①就业创造真实，不会无痛消失；②资产负债表损伤永久（FCF 正跌向 2014 年以来低点）；③<b>当前是纯基建期，ROI 阶段尚未开启</b></td></tr>
+</tbody></table>
+<h4>9 个泡沫论战视频主张</h4>
+<table class="tl">
+<thead><tr><th>主张</th><th>核查</th></tr></thead>
+<tbody>
+<tr><td>OpenAI 2025 营收 $200 亿但巨亏，2028 或亏 $740 亿</td><td>✅ 基本准确，但"年化收入"算法（12 月单月×12）有争议，<b>2025 上半年实际仅约 $43 亿</b></td></tr>
+<tr><td>"循环融资"制造虚假收入，类比安然</td><td>🟡 循环结构确实存在，<b>但与安然类比过度</b>——交易公开透明、涉及真实算力交付</td></tr>
+<tr><td>95% 组织未见可量化回报</td><td>✅ 大方向正确（McKinsey：仅 39% 称对 EBIT 有正影响），但"95%"来源不明</td></tr>
+<tr><td>当前估值与 2000 年顶峰相当</td><td>❌ <b>显著误导</b>——2000 年纳斯达克 PE 高达 200 倍，今日纳指 100 约 30 倍，不到 1/6；今日头部均高度盈利，2000 年 86% 上市时未盈利</td></tr>
+<tr><td>2030 年需 2 万亿新增收入才合理</td><td>✅ 来自真实 Bain 报告</td></tr>
+<tr><td>破裂将造成 20–33 万亿财富损失，类似 2008</td><td>🟡 工具合理，<b>但与 2008 类比有重大误区</b>——2008 核心是 2.2 万亿次贷被证券化放大约 15 倍，<b>这个杠杆传导机制在 AI 基建债务里目前不存在</b></td></tr>
+<tr><td>Nvidia 需求真实，与"暗光纤"不同</td><td>✅ 基本准确，但 Nvidia 通过担保回购/投资换购买承诺，<b>也在一定程度上人为托举需求</b></td></tr>
+<tr><td>MIT 冰山指数：覆盖 11.7% 劳动力薪酬价值</td><td>🟡 准确阐述，但<b>"技术可行性"≠"实际替代"</b>——理论 94% 可处理，实际观测使用率仅 33%</td></tr>
+</tbody></table>
+<p><b>最有价值的两个视角</b>：①"互联网泡沫真正的标的是闲置光纤，AI 当前最大瓶颈是电力而非算力过剩"——与 §3 电力墙完全呼应；②MIT 冰山指数揭示的反直觉事实——多数组织仍处实验/试点阶段，<b>这既支持泡沫论（ROI 尚未到来）也反驳崩溃论（真正冲击还未来临）</b>。</p>
+</details>
+
+<h2 id="v3">18　就业/宏观：若 2027 年初 ROI 验证失败 <span class="upd">原 §10.8</span></h2>
+<p><b>核心论点：AI CapEx 有一个结构性不对称——建起来容易，停下来很难，但停下来的代价是真实的、具体的、落在真实人身上的。</b></p>
+<details class="long"><summary>就业基线 · 三个特点 · 历史参照 · 量化情景</summary>
+<p><b>基线</b>：AI 数据中心行业 2023 年已贡献约 <b>470 万</b>个美国工作岗位；2026 年永久性职位预计 <b>65 万</b>，仍有 <b>34 万</b>空缺；Stargate 一个项目承诺创造超 10 万岗位。单体超大规模数据中心建设高峰需多达 <b>1,500 名</b>工人，电气工程占总建设成本 <b>45–70%</b>。全美超 <b>400 座</b>在建。</p>
+<p><b>三个特点</b>：①<b>工资溢价高、替代性差</b>——比普通建筑工资高 25–30%，许多电工年薪超 10 万、部分超 20 万；需求消失后这批人不是回原工作，<b>而是降薪降标准</b>。②<b>技能定向、不通用</b>——若 2027 年急停，刚完成专项培训入行的这批人不会自动转去建医院。③<b>是集群效应核心</b>——Brookings：一个县建成首个大型数据中心后 5–6 年内建筑业就业 +11%、信息业 +22%、工资 +3–4%，停建冲击会通过乘数放大到本地服务业。</p>
+<p><b>历史参照</b>：JPMorgan 直接把当前 AI 基建类比 1990 年代末电信光纤。电信崩溃期（2001–02）两年内裁员约 <b>50 万人</b>，很多技术员此后<b>再也没回到相近工资水平</b>。<b>关键不同</b>：光纤铺完后是真的没客户，而 AI 算力建好后使用它的消费者是真实存在且快速增长的——更可能的结局是"CapEx 增速从指数级降回线性"而非"全面停工"。但对 2026 年刚完成电工培训、2027 年发现工地减少 60% 的人来说，<b>这个区别意义不大</b>。</p>
+<p><b>量化</b>：每投入 $10 亿建设资金约创造 <b>3,550 个</b>岗位。若 CapEx 从 $8,000 亿降至 $4,000 亿，机械性对应就业影响约 <b>140 万岗位</b>——不是灾难性的，但也远非"没什么大不了"。</p>
+</details>
+
+<h2 id="v4">19　数据缺口与待核实清单</h2>
+<div class="note" style="border-left-color:var(--s2)"><b>本节是整份文件最应该先读的一节。</b>以下每一条都<b>不能作为决策依据</b>。</div>
+<table class="tl">
+<thead><tr><th>缺口</th><th>状态</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td><b>CSP 闭源模型转售分成比例（20–50%）</b></td><td><b>整个框架数据质量最弱的一环</b>，无任何独立审计或分析师报告支撑，纯方向性估计</td><td>§5.2</td></tr>
+<tr><td>Anthropic 月度净新增 ARR（1 月 $30 亿/3 月 $110 亿）</td><td>单一信源</td><td>§16</td></tr>
+<tr><td>Meta "千亿级"融资规模 <span class="upd">10-22</span></td><td><s>只确认"考虑数百亿"，尚未定案</s> → 规模已有一手出处：PRE 14C 写明内部预测需在数年内融资“数千亿美元”，Moelis 算出的股权上限约 $7000 亿；CFO 说这是理论上限、10/21时称目前没有计划；该状态已被10/26正式融资方案取代。<b>截至 Q3 8-K 仍未见股权融资落地</b>，Q3 无新发债；C 类股 2027-01 生效。待 10-Q 核对</td><td>§16</td></tr>
+<tr><td>Meta El Paso 合资交割、Q3 新增租赁承诺、折旧年限 <span class="upd">10-22</span></td><td>Q3 10-Q 未出（8-K 只有 $10.37 亿 合资分配一行，交割属 [推断]）；El Paso 合作方仅见媒体报道</td><td>§12 / §1.2</td></tr>
+<tr><td>SemiAnalysis 作为 Anthropic 重度客户的利益冲突披露</td><td>未找到独立信源</td><td>§16</td></tr>
+<tr><td>Kimi K3 发布后的新 ARR</td><td>官方未给出</td><td>§4.3</td></tr>
+<tr><td>DeepSeek 用户规模</td><td>各信源互相矛盾、疑似互相转抄，<b>不采信具体数值</b></td><td>§4.4</td></tr>
+<tr><td>DeepSeek V4 Flash 输入价（$0.09 vs $0.14）</td><td>两信源不一致</td><td>§4.4</td></tr>
+<tr><td>Anthropic &gt;1,000 家 $0.01 亿+ 客户 / Fortune 10 中 8 家 / 70–80% API 占比</td><td><b>未能独立核实</b><br><small><span class="upd">10-27</span> S-1 已有公司自报数（&gt;1,900 家 / 10 家全部 / 用量计费 80%），改为“公司自报”</small></td><td>§9</td></tr>
+<tr><td>Dealroom 估算 Anthropic $740 亿 / OpenAI 200 万企业客户</td><td><b>未能独立核实</b></td><td>§9</td></tr>
+<tr><td>Anthropic Q3 $168 亿 / adjusted 经营利润率 11% / $1.70 收入每 $1 算力 <span class="upd">10-15</span></td><td>FT 匿名信源转述，<b>非审计</b>；收入是 gross 还是 net、"adjusted"和"算力"如何定义都未说明（SiliconANGLE 亦指出）；以 S-1 为准<br><small><span class="upd">10-27</span> S-1 已提交，但财务报表只到 6/30，Q3 仍无法核对；Q2 数字已用 S-1 替换（§8.1、§22）</small></td><td>§9.1</td></tr>
+<tr><td>OpenAI 年化 $500 亿（FT 10/8 由约 $680 亿 下修）<span class="upd">10-15</span></td><td><b>二手</b>（SiliconANGLE 转述），未见 FT 原文</td><td>§9.1</td></tr>
+<tr><td>CoreWeave 债券 15% / Oracle 2032 票据 7.24% <span class="upd">10-15</span></td><td><b>二手</b>，无 TRACE 一手数据；单档盘中价</td><td>§12</td></tr>
+<tr><td>博主引用的 Anthropic IPO 估值 2 万亿 → 1.5 万亿、SpaceX 借 $500 亿买芯片、谷歌云分部收入 $248 亿 / 利润率 35.6% <span class="upd">10-19</span></td><td>未查到一手来源</td><td>§20</td></tr>
+<tr><td>云厂商收入中来自模型公司的部分 <span class="upd">10-19</span></td><td><b>无任何公司披露</b>，§20.3 ③ 要剔除它只能先做区间估计</td><td>§20</td></tr>
+<tr><td>七层漏斗的能力层、生产化层、单位经济层（任务级）、客户价值层 <span class="upd">10-19</span></td><td><b>无免费一手来源</b>，现有只有调查与二手数字，按 [Unknown] 处理</td><td>七层漏斗对照</td></tr>
+<tr><td>云厂商积压订单中模型公司的占比（微软、谷歌）；谷歌云收入中 TPU 硬件占比 <span class="upd">10-19</span></td><td>10-K / 10-Q 未披露；AWS 只披露了两笔承诺的金额</td><td>七层漏斗对照</td></tr>
+<tr><td>DeepSeek $38/GPU 小时的口径 <span class="upd">10-26</span></td><td>单个集群、按谷时价计的理论收入；GPU 型号与数量、请求结构、是否含免费流量、成本均未披露</td><td>§21.4</td></tr>
+<tr><td>GPU 市场租价与续约租金 <span class="upd">10-26</span></td><td><b>无一手序列</b>；CRWV 不披露续约价格，也不披露单 MW 的 GPU 数</td><td>§21</td></tr>
+<tr><td>CRWV 大客户身份与付款资金来源 <span class="upd">10-26</span></td><td>10-Q 只写 Customer A / B / C</td><td>§21</td></tr>
+<tr><td>IMF“14 笔交易、$3,000 亿股权、$6,500 亿债务、1.4 万亿承诺”；钢铁业 1982 年数据；斯坦福 AI Index 280 倍 <span class="upd">10-26</span></td><td>文章引用，<b>未抓取原文核实</b></td><td>§21 / 核心方程</td></tr>
+<tr><td>利息墙 $410 亿/100bp</td><td><b>上界估算</b>，非预测值（假设 $41000 亿 全部已发行且全部浮动）</td><td>§2</td></tr>
+</tbody></table>
+
+<style>table.v5t td:first-child{white-space:normal;width:28%;min-width:150px}table.v5t td{vertical-align:top}</style>
+<h2 id="v5">20　外部观点核对：10 月连跌分析与「时间差」框架 <span class="upd">2026-10-19 新增</span></h2>
+<p>对象是 X 博主 qinbafrank 关于 10 月初美股连跌的一组推文（用户粘贴原文，二手观点）。本节先用一手数据逐条核对事实，再对照本框架的异同，最后把其中值得吸收的三点写成新的监控项。博主文中的买入思路不在本文范围内，不作评价。</p>
+
+<h3>20.1 事实核对</h3>
+<table class="tl v5t">
+<thead><tr><th>博主说法</th><th>本项目核对</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>9 月 CPI 3.7%，核心偏强；“10/13 公布”</td><td>整体同比 3.72%，核心环比 7–9 月 0.22% → 0.29% → 0.33%（FRED）。<b>公布日是 10/14</b>（FRED <code>CPIAUCSL</code> 10/14 08:08 CDT 更新）</td><td>数字成立，日期错一天</td></tr>
+<tr><td>9 月 PPI 大幅上行、能源主导、核心偏高；“10/14 公布”</td><td>最终需求环比 +1.34%（同比 6.35%），剔除食品能源 +0.68%（近 4 个月最大），能源 +10.8%（FRED <code>PPIFIS</code> / <code>PPIFES</code> / <code>PPIDES</code>）。<b>公布日是 10/15</b>（FRED 10/15 更新）。市场一致预期无免费来源，“超预期”无法判断</td><td>数字成立，日期错一天</td></tr>
+<tr><td>10/13 → 10/15：10Y TIPS 2.88% → 2.78%，盈亏平衡 2.33% → 2.32%，2s10s 约 42 → 33bp，牛市趋平</td><td>完全一致（财政部 par / real yield、FRED <code>T10YIE</code>）</td><td>成立</td></tr>
+<tr><td>CRWV CDS 超过 1,100bp，Oracle 约 300bp</td><td>DTCC 逐笔成交中位数：CRWV 10/14 1,100bp、10/15 1,054bp；Oracle 10/15 297bp（经 <code>ingest/dtcc_cds.py</code>）</td><td>成立</td></tr>
+<tr><td>Oracle CDS “创纪录”</td><td>只能确认是 2026 年内高点（2/23 起的数据）</td><td>“纪录”无法核实</td></tr>
+<tr><td>Brent 一度近 110 美元，5 月以来首次</td><td>近月期货 10/16 收 $109.86；上一次收盘高于 110 是 5/18（$112.10）（yfinance）</td><td>成立</td></tr>
+<tr><td>SOX 连跌 7 天；10/15 标普 +0.33%、罗素 2000 +1.38%、等权约 +0.7%</td><td>SOX 10/7–10/15 连跌 7 天（10/16 第 8 天，−3.83%）；标普 +0.33%、IWM +1.37% 一致；等权标普 RSP 为 +1.37%</td><td>基本成立，等权数字不符</td></tr>
+<tr><td>谷歌 Q2：收入 $1,198 亿、经营现金流 $391 亿、资本开支 $449 亿、自由现金流约 −$59 亿；积压订单 $5,140 亿、单季 +$500 亿</td><td>SEC 10-Q：收入 $1,198.0 亿 / 经营现金流 $390.7 亿 / 资本开支 $449.2 亿 / 自由现金流 −$58.5 亿；剩余履约义务（全公司）$5,195 亿，环比 +$519 亿</td><td>成立；云分部收入与利润率未核</td></tr>
+<tr><td>CRWV Q2：收入约 $25 亿、经营现金流 $6.79 亿、资本开支 $64 亿、自由现金流 −$57 亿、利息约 $6.4 亿、积压 $1,042 亿</td><td>SEC 10-Q：收入 $25.75 亿、经营现金流 $6.79 亿、资本开支 $64.2 亿、自由现金流 −$57.4 亿、净利息支出 $6.40 亿、剩余履约义务 $1,037 亿</td><td>成立</td></tr>
+<tr><td>CRWV 债务超过 $500 亿，“其中 $160 亿是融资租赁债务”</td><td>6/30：债务账面值 $355.5 亿 + <b>经营</b>租赁负债 $163.2 亿 ≈ $519 亿；融资租赁负债只有 $2.21 亿</td><td>总额成立，<b>分类错误</b></td></tr>
+<tr><td>CRWV 今年下半年到期 $44 亿，2027 年到期 $62 亿</td><td>2026 年剩余 $44.1 亿 ✓；<b>$62 亿是“未来 12 个月”</b>，2027 自然年为 $44.2 亿</td><td>部分错误</td></tr>
+<tr><td>博通为 Anthropic、OpenAI 提供“近千亿美元融资担保”</td><td>AVGO Q3 FY26 10-Q 量化的是：一个客户的 5 年期租赁兜底，<b>最大未折现敞口约 $290 亿</b>，未发生支付</td><td><b>与一手文件不符</b>，“近千亿”为二手报道</td></tr>
+<tr><td>CRWV 2032 债券（CUSIP 21873SAK4）收益率被少量成交“操纵”</td><td>TRACE 需 FINRA 账户，单券成交无法核实。但 CRWV 5Y CDS 是另一个市场，年内持续走阔：2/27 670 → 9/16 768 → 10/1 858 → 10/14 1,100bp；CDS 1,054bp 加 5 年期国债 4.91% ≈ 15.4%，与债券约 15% 的收益率一致</td><td>单券无法核实；“信用重定价只是一支债券造成的”不被 CDS 数据支持</td></tr>
+<tr><td>OpenAI 年化营收约 $500 亿（低于流传的约 $700 亿）</td><td>与 §9 一致（FT 10/8 下修，二手）</td><td>一致，仍为二手</td></tr>
+<tr><td>Anthropic Q3 增速放缓</td><td>§9.1：Q3 $168 亿，环比 +46%（Q2 +140%），FT 匿名信源</td><td>一致，仍为二手</td></tr>
+<tr><td>Anthropic IPO 估值 2 万亿 → 1.5 万亿；CNN 恐惧贪婪 17；SpaceX 借 $500 亿买芯片</td><td>未查到一手来源</td><td>未核实</td></tr>
+</tbody></table>
+<p class="src">[已核实, 来源: FRED、home.treasury.gov、DTCC SBSDR、SEC EDGAR XBRL companyfacts（GOOGL、CRWV 2026 Q2 10-Q）、yfinance，均抓取于 2026-10-19；AVGO $290 亿来自 Q3 FY26 10-Q（accession 0001730168-26-000080），见 <code>broadcom/</code> 报告]</p>
+
+<h3>20.2 与本框架的异同</h3>
+<table class="tl v5t">
+<thead><tr><th></th><th>博主的「时间差」</th><th>本框架</th></tr></thead>
+<tbody>
+<tr><td>核心问题</td><td>资本开支先花，收入、利润、自由现金流按顺序后到</td><td>分子（token 量 × CSP 留存比例）能否跑赢分母（折旧、利息、电力三堵墙）</td></tr>
+<tr><td>看什么</td><td>订单 → 在建产能 → 上线容量 → 收入 → 分部利润 → 经营现金流 → 自由现金流，逐季看转化</td><td>§8 两条验证线与 Sequoia 移动门槛；§12 债务 / 信用仪表盘</td></tr>
+<tr><td>失败信号</td><td>资本开支续升，同时积压订单增速降、确认周期变长、分部利润率下滑、融资成本上升</td><td>门槛持续上移、两条验证线不交叉；AI 举债主体信用“内生”走阔</td></tr>
+<tr><td>商业化口径</td><td>主张看超大云厂商，前沿模型公司的营收不是全部</td><td>§9 用 Anthropic + OpenAI 的 ARR 对比门槛（$1240 亿，8.7%）</td></tr>
+</tbody></table>
+<p><b>博主对本框架有一点批评成立：</b>§9 的门槛覆盖率只算了两家前沿模型公司，漏掉了开源模型、中等模型（如微软 MAI）在云厂商上产生的收入。§5“CSP 留存比例”讲的正是这件事，但一直没有被单独测量。</p>
+<p><b>反过来要防重复计算：</b>云厂商收入里有一大块是模型公司付的算力费，而这些钱来自风险投资和债务。直接把云收入当终端需求，会把同一笔钱算两次，变成循环论证。用云收入做验证线时，要先剔除来自模型公司的部分（目前没有任何公司披露这一拆分，见 §19）。</p>
+<p><b>利率与 CPI 的归因不同。</b>博主把 CPI / PPI 导致的加息担忧列为下跌主因之一。本项目数据不支持把它排在前面：CPI 当天（10/14）10Y 盘中冲到 5.32%，收盘反而 −2bp；Polymarket 12 月加息概率 79.5% → 78.5% 几乎不动；10/2 → 10/16 实际利率下降，19 只半导体远期 P/E 却 −14% 左右；10/14 个股跌幅按“AI 信用敞口”排序而非按久期排序（<code>marvell/利率破5_AI半导体照涨_拆解_2026-10-04.html</code> 第 10、11 章）。博主强调的“通胀扩散”风险则是真实的：核心 PPI +0.68%、核心 CPI 环比连续加速，这是通往利率象限② 的路径，但截至 10/16 宏观分类器读数仍是 mixed。博主“加息两次以内市场撑得住”的说法，本框架没有数据支持；《利率宏观补课》的结论是利率方向本身没有预测力，要看驱动因素。</p>
+
+<h3>20.3 框架补充：三项新监控</h3>
+<table class="tl v5t">
+<thead><tr><th>监控项</th><th>为什么要加</th><th>现有读数</th><th>接到哪一节</th></tr></thead>
+<tbody>
+<tr><td><b>① 积压订单的转化质量</b>：剩余履约义务中 12 个月 / 24 个月内确认的比例，以及合同可否取消、有无预付款、是否以容量交付为前提</td><td>积压订单只证明需求意愿，增长若全在远期，等于“时间差”在拉长</td><td>AVGO：剩余履约义务 $1792 亿，12 个月内约 25%（≈ $448 亿），<b>低于上一季约 $494 亿</b>，新增全在远期。谷歌：$5195 亿，环比 +$519 亿，12 个月口径待 10/28–29 财报核对。CRWV：$1037 亿</td><td>§12 仪表盘新增一行；§15 分标的信号</td></tr>
+<tr><td><b>② 回收期 vs 资产寿命 vs 融资期限</b></td><td>把 §1 折旧墙（GPU 5–6 年）和 §2 利息墙接起来：回收期长于资产寿命或债务期限，就需要持续再融资</td><td>CRWV 样本：H1 经营现金流 $36.6 亿对资本开支 $141.2 亿；未来 12 个月到期本金 $61.8 亿；经营租赁折现率 10%；Q2 净利息 $6.40 亿<br><span class="src"><b>订正（10-26）：</b>“未来 12 个月到期本金 $61.8 亿”不对，$61.84 亿是 10-Q 到期表里 <b>2027 全年</b>的到期额。资产负债表上的一年内到期债务是 $75.1 亿（追索 $62.4 亿 + 无追索 $12.8 亿）；按到期表，2026 年剩余部分为 $44.1 亿 [已核实, 来源: CRWV Q2 10-Q Note 10, 抓取于 2026-10-26]。完整的两年测试见 <a href="#v6">§21.3</a>。</span></td><td>§2 利息墙；§12</td></tr>
+<tr><td><b>③ 云厂商分部数据，剔除模型公司部分</b></td><td>补上 §9 只看两家模型公司的缺口，同时避免重复计算</td><td>谷歌云分部数字（收入 $248 亿、利润率 35.6%）为博主引用，<b>未核</b></td><td>§8.2 CSP 层验证线；§9</td></tr>
+</tbody></table>
+<p class="src">下一个检验窗口：Meta 10/20–21，微软、谷歌、亚马逊 10/28–29。届时用同一张表核对 ①③，并把 ② 扩展到 Oracle。</p>
+<p class="src"><span class="upd">2026-10-22</span> Meta 已报（10-21）。①③ 不适用：Meta 没有云分部，也不披露积压订单。② 的读数：Q3 经营现金流 $327.9 亿，对资本开支 $349.1 亿（含融资租赁），自由现金流转负，见 <a href="#m1">§12</a>。和 ③ 有关的一条反向信息：Meta 是云厂商积压订单里的买方之一。Q2 10-Q 的 $3493.1 亿 不可撤销承诺“mostly”是第三方云容量，这部分会出现在云厂商的 backlog 里。</p>
+
+<h2 id="v6">21　算力商压力测试：钢铁类比文章的变量与 CRWV 实算 <span class="upd">2026-10-26 新增</span></h2>
+<p class="src">核对对象：agintender Substack 2026-10-25《AI产业链是否进入了循环金融的虚假繁荣？》（用户贴入全文）。CRWV 数字均取自 SEC 一手文件，链接见各处；凡标 [推断] 的是本节的计算或假设。本节不是预测，也不是触发条件。</p>
+<p><b>文章的核心观点：</b>技术成功和投资失败可以同时发生。1982 年美国钢铁业产能利用率跌到 48%，需求并没有消失，只是订单少了，折旧和利息还在（文章数字，未核实）。GPU 小时不能像钢材那样存进仓库。高固定成本会逼着每家都用降价换订单，结果“机器更忙，利润转负”。作者给的判别标准有两条：外部付费增长要跑赢借款所要求的增速，单位成本的下降要覆盖售价的下降。</p>
+
+<h3>21.1 需要跟踪的 11 个变量</h3>
+<table class="tl v5t">
+<thead><tr><th>变量</th><th>文章原意</th><th>CRWV 当前读数（6/30 为主）</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><b>1 盈亏平衡租价 vs 市场租价</b></td><td>“机房满了”不够，要看按什么价格满的</td><td>按当前利用率，价格要再高 <b>21.9%</b> 才能税前打平；换算成每 GPU 小时，实收约 $1.22–1.71，打平价约 $1.49–2.08 [推断，见 21.2]</td><td>🟡 自身一侧可算；<b>市场租价没有一手序列</b><br><span class="src">对照：DeepSeek 官方披露模型方理论收入 $38/GPU 小时（谷时价），见 <a href="#ds21">21.4</a></span></td></tr>
+<tr><td><b>2 旧设备续约租金降幅</b></td><td>文章点名的首要指标</td><td>未披露</td><td>❌ 缺口</td></tr>
+<tr><td><b>3 经济寿命 vs 账面寿命</b></td><td>可盈利期如果只有 2 年，年折旧翻倍</td><td>账面 6 年，2023 年由 5 年延长 [已核实, <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm">10-K FY25</a>]；旧卡二手价无来源</td><td>🟡</td></tr>
+<tr><td><b>4 实际收到的服务费</b></td><td>钱收到了没有</td><td><b>为正</b>：递延收入（预付款）$82 亿 → $97 亿，应收 $31.7 亿 → $25.4 亿；H1 经营现金流 $36.6 亿，其中递延收入贡献 $13.7 亿</td><td>✅ 每季看 10-Q</td></tr>
+<tr><td><b>5 大客户的付款来源</b></td><td>钱来自自身业务还是下一轮融资</td><td>Q2 收入中 A 36%、B 26%、C 10%；应收中 A、B 各占 32%。<b>10-Q 不写客户名</b>，无法判断付款方是否靠融资<br><small><span class="upd">10-27</span> 模型公司一侧有了数字：Anthropic 上半年靠发行 $1,104 亿可转换优先股融资；后续融资额度中 $770 亿来自 Google、Amazon、Broadcom，即它的算力供应商（§22）。CRWV 的客户名仍未知</small></td><td>❌ 缺口</td></tr>
+<tr><td><b>6 长期订单条款</b></td><td>预付款、退出条件、产能止损点</td><td>承诺合同占收入 98%，期限 1–6 年，take-or-pay，常有预付 [10-K]；RPO $1037 亿，41% 在 24 个月内确认、39% 在 25–48 个月、其余在 49–78 个月；退出条款未披露</td><td>🟡</td></tr>
+<tr><td><b>7 循环融资敞口</b></td><td>供应商同时是股东、买方和兜底方</td><td>✅ 英伟达 2026-01 以 $87.20/股认购 $20 亿 [<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm">Q2 10-Q</a>]。✅ 英伟达 $63 亿 订单：CRWV 自有客户用不满的产能由英伟达买下，期限至 2032-04-13 [<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm">8-K 2025-09-15</a>]。<b>新发现：同一结构正在扩散</b>：AMD 为 Rackspace 兜底“residual unsold capacity”（每个部署有上限）[<a href="https://www.sec.gov/Archives/edgar/data/1810019/000181001926000059/">8-K 2026-06-16</a>]；Meta 为 Nebius 兜底 unsold capacity，期限 5 年（客户方兜底）[<a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926064092/">6-K 2026-05-20</a>]。文章引用的 IMF“14 笔交易、$3,000 亿股权、$6,500 亿债务、1.4 万亿承诺”<b>未核实</b></td><td>🟡 逐笔有据，缺总量</td></tr>
+<tr><td><b>8 联合压力测试</b></td><td>融资不增 × 租价下跌 × 增长放慢，还能否履约、付息、更新设备</td><td>见 21.3</td><td>✅ 本节首算</td></tr>
+<tr><td><b>9 维持竞争力所需的更新支出 vs 经营现金流</b></td><td>经营现金流能否养活设备更新</td><td>没有披露；用折旧摊销作代理，Q2 年化 <b>$55.7 亿</b></td><td>🟡 代理指标</td></tr>
+<tr><td><b>10 结局信号</b>：减值、重组、所有权转移</td><td>降价、减值、重组、换手</td><td>EDGAR 全文检索 9 组关键词（2026-01-01 至 10-26）：<b>没有看到大型算力商的 GPU 减值或债务重组</b>。命中的都是小公司，且多与 GPU 无关（WhiteFiber 软件减值 $0.05 亿、TeraWulf 固定资产减值 $0.257 亿、主要是资产弃置成本）。覆盖限制：每组检索只返回前 10 条，逐份读了 7 份文件</td><td>✅ 暂无信号；每季重跑</td></tr>
+<tr><td><b>11 买了 GPU 等电</b></td><td>设备一边等待通电，一边贬值</td><td>已签约电力 3.7 GW，已通电 1.5 GW；其中一个租用站点还有 393 MW 未交付，分期在 2026 和 2028 年交付；在建工程 $119 亿</td><td>🟡</td></tr>
+</tbody></table>
+
+<h3>21.2 CRWV 单位经济（Q2'26 年化，按平均通电 1.25 GW）</h3>
+<table class="tl">
+<thead><tr><th>每 MW 每年</th><th>金额（美元）</th><th>算法</th></tr></thead>
+<tbody>
+<tr><td>收入</td><td>$0.0824 亿</td><td>Q2 收入 $25.75 亿 × 4 ÷ 1.25 GW。期初约 1.0 GW、期末 1.5 GW，取平均 [推断]</td></tr>
+<tr><td>现金运营成本（含租金、电力）</td><td>$0.0341 亿</td><td>收入 − 调整后 EBITDA $15.10 亿</td></tr>
+<tr><td>EBITDA</td><td>$0.0483 亿</td><td>调整后 EBITDA 率 59%</td></tr>
+<tr><td>折旧摊销</td><td>$0.0446 亿</td><td>Q2 $13.93 亿（H1 $25.40 亿 − Q1 $11.47 亿）</td></tr>
+<tr><td>净利息</td><td>$0.0205 亿</td><td>Q2 $6.40 亿，约占收入四分之一</td></tr>
+<tr><td><b>税前</b></td><td><b>−$0.018 亿</b></td><td>与 Q2 税前亏损 $5.64 亿年化后一致</td></tr>
+</tbody></table>
+<p class="src">换算成每 GPU 小时 [推断]：功率密度 550–770 GPU/MW 是假设（大致对应 GB200 机柜到 HGX H100，CRWV 不披露），实收约 $1.71–1.22/GPU 小时，税前打平价约 $2.08–1.49。作为对照，文章算例（4 年折旧、利用率 90%）的打平价是 $1.92 [推断：0.40 + 12,000 ÷ (8,760 × 0.9)]。两者成本结构不同，只能当量级参考。来源：<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm">Q2 10-Q</a>、<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000362/coreweave2q26earningspress.htm">Q2 新闻稿</a>（1.5 GW、3.7 GW、调整后 EBITDA）、Q1 / Q4 新闻稿（约 1.0 GW、&gt;850 MW）。</p>
+
+<h3>21.3 联合压力测试：2026-07 至 2028-06，两年不新增融资</h3>
+<p><b>设定</b>（全部为 [推断]，参数以网格形式给出，不代表本框架认为哪一档会发生）：</p>
+<ul>
+<li><b>起点流动性</b>：6/30 现金 $55.2 亿 + 循环信贷余额 $20 亿。受限现金 $13.8 亿不计入。未提用的 DDTL $80 亿只能用于为已签合同建设产能，按“提用 = 资本开支”净额为零处理；按 H1 每新增 MW 约 $0.217 亿 的资本开支，这笔钱约能建 370 MW [推断]。</li>
+<li><b>流出</b>：到期本金 $128.1 亿（2026 年剩余 44.1 + 2027 年 61.8 + 2028 年 44.2 的一半，2028 年按均匀到期折半 [推断]）；合同利息 $47.4 亿；新提用 DDTL 的利息约 $7.2 亿（按 9%）；设备更新支出取折旧的 0% 或 50%。</li>
+<li><b>流入</b>：现有 1.5 GW 的 EBITDA，以及 DDTL 新建约 370 MW 平均运行约一年。现金运营成本视为固定，呼应文章说的高固定成本。</li>
+<li><b>h</b>：两年平均收入降幅，代表租价下跌。<b>g</b>：新产能售出比例，代表增长放慢。</li>
+</ul>
+<table class="tl">
+<thead><tr><th>两年后剩余流动性（亿美元）</th><th>g=100%，不更新</th><th>g=75%，不更新</th><th>g=50%，不更新</th><th>g=100%，更新=折旧 50%</th><th>g=50%，更新=折旧 50%</th></tr></thead>
+<tbody>
+<tr><td>h = 0%</td><td class="pos">+$55 亿</td><td class="pos">+$48 亿</td><td class="pos">+$40 亿</td><td>≈0</td><td class="neg">−$16 亿</td></tr>
+<tr><td>h = 10%</td><td class="pos">+$28 亿</td><td class="pos">+$21 亿</td><td class="pos">+$14 亿</td><td class="neg">−$28 亿</td><td class="neg">−$42 亿</td></tr>
+<tr><td>h = 20%</td><td>≈0</td><td class="neg">−$6 亿</td><td class="neg">−$12 亿</td><td class="neg">−$56 亿</td><td class="neg">−$68 亿</td></tr>
+<tr><td>h = 30%</td><td class="neg">−$28 亿</td><td class="neg">−$33 亿</td><td class="neg">−$39 亿</td><td class="neg">−$84 亿</td><td class="neg">−$94 亿</td></tr>
+<tr><td>h = 40%</td><td class="neg">−$56 亿</td><td class="neg">−$60 亿</td><td class="neg">−$65 亿</td><td class="neg">−$111 亿</td><td class="neg">−$120 亿</td></tr>
+</tbody></table>
+<p class="src">打平点（剩余流动性 = 0 时的 h）：严格以 6/30 为起点约 <b>20%</b>；新产能只卖出一半时约 <b>15%</b>；设备更新取折旧一半时 <b>0%</b>，即一点降幅都承受不了；如果把 9 月已完成的可转债（净额 $41.4 亿，<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/crwv-20260917.htm">8-K 2026-09-22</a>）计入起点，约 <b>35%</b>。计算脚本：<code>scripts/compute_provider_stress_test.py data/stress_inputs/CRWV_2026Q2.json</code>（公司数字放在 JSON，脚本不含公司常数；测试见 <code>tests/test_compute_provider_stress_test.py</code>）。</p>
+<div class="note"><b>结论</b><br>
+① <b>对 CRWV 来说，两年内最先绷断的不是租价，而是“到期本金 + 设备更新”。</b>98% 的收入来自 take-or-pay 合同，租价只在续约时才影响收入，两年平均降幅大约等于“两年内续约的收入占比 × 续约降价幅度 ÷ 2”[推断]。要让 h 达到 20%，大约需要全部收入在两年内以 −40% 续约，在现有合同结构下不太可能。相反，只要设备更新支出达到折旧的一半，不新增融资就已经不够。<br>
+② <b>“能否履约”比“能否付息”先出问题。</b>未来 24 个月应确认的 RPO 约 $425 亿，而现有机队加 DDTL 新建产能两年最多产出约 $278 亿收入。差额约 $148 亿对应的产能还没有落实资金；把已签约但未通电的 2.2 GW 建完，按 H1 单价约需 $480 亿 [推断]。所以对 CRWV 而言，“融资不增加”首先意味着交付不了已签的合同，而不是马上付不起利息。<br>
+③ <b>文章说的价格通道，对按现货短约定价的卖方冲击更直接</b>，例如 <code>spacex/SPCX_deepdive_2026-10-07.html</code> 里的短约算力。CRWV 的价格风险被合同推迟了，换来的是交易对手集中：两家客户合计占应收的 64%。<br>
+④ <b>模型没有计入的项</b>：尚未起租的租约 $355 亿（2026–2029 年起租，站点交付后无论能否装满都要付租）；客户违约；浮动利率；税；营运资金；股权融资。其中第一项会让结论更紧。</div>
+<h3 id="ds21">21.4 对照：模型方每 GPU 小时能挣多少（DeepSeek 官方披露）<span class="upd">2026-10-26</span></h3>
+<p><b>原文</b>：DeepSeek 在 V4.1 Flash 的推理部署问答中说，单个集群（“a single cluster”）每天处理 155 万亿 token，按谷时价（“at valley pricing”）计整体收入为每 GPU 小时 38 美元 [已核实, 来源: <a href="https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md">DeepInfer doc/inference_deployment_qa.md</a>（2026-10-20 commit）, 抓取于 2026-10-26]。</p>
+<p><b>二手转述常见的两处偏差</b>：① 原文是“单个集群”，不是 DeepSeek 全部生产集群，很可能是利用率最好的那个；② $38 是把 token 按谷时价目表计价得出的理论收入，不是实际入账。原文没说是否包含免费的网页和 App 流量。2025 年的同类披露明确写了实际收入“substantially lower”，原因是网页和 App 免费、夜间有折扣 [已核实, <a href="https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md">open-infra-index 2025-02</a>]。原文也<b>没有给出</b> GPU 型号（框架同时支持英伟达和昇腾）、GPU 数量、输入输出比例、缓存命中率和成本。</p>
+<table class="tl">
+<thead><tr><th>假设的请求结构 [推断]</th><th>每百万 token 均价</th><th>每 GPU 小时处理 token</th><th>反推 GPU 数</th></tr></thead>
+<tbody>
+<tr><td>沿用 2025 年结构（输出 22%，输入中 56% 命中缓存）</td><td>$0.18</td><td>约 2.1 亿 token</td><td>约 3.1 万</td></tr>
+<tr><td>偏 agent（输出 10%，命中 80%）</td><td>$0.09</td><td>约 4.3 亿 token</td><td>约 1.5 万</td></tr>
+<tr><td>重度 agent（输出 5%，命中 90%）</td><td>$0.05</td><td>约 8.1 亿 token</td><td>约 0.8 万</td></tr>
+</tbody></table>
+<p class="src">谷时价：缓存命中输入每百万 token $0.003，缓存未命中 $0.15，输出 $0.6（峰时价为谷时的 2 倍）[已核实, <a href="https://api-docs.deepseek.com/quick_start/pricing">官方价格页</a>, 抓取于 2026-10-26]。请求结构不同，反推的 GPU 数可以差到约 4 倍，所以 $38 必须结合请求结构来读。<b>2025 年基线</b>（按原文数字复算）：226.75 个 H800 节点 × 8 卡，按 R1 峰时价算理论收入 $562,027/天，即 <b>$12.9/GPU 小时</b>，每 GPU 小时处理约 1,780 万 token；成本按租金 $2/GPU 小时假设。两次硬件可能不同，单卡对比只看量级。</p>
+<div class="note"><b>对本框架的含义</b><br>
+① <b>每 GPU 小时的价值主要留在模型和推理软件层。</b>模型方理论收入 $38（谷时价）；DeepSeek 2025 年自己假设的租金是 $2；CRWV 实收约 $1.2–1.7（21.2，[推断]）。中间差 20 倍以上，支持文章“效率红利未必落到算力出租方”的判断，也就是核心方程处标注的分子二矛盾。<br>
+② <b>推理框架开源的作用是双向的。</b>云厂商自托管开源模型、留住这段差价的门槛降低了，这对 <a href="#n2">§5</a> 的“CSP 留存”有利；但任何人都能照做，竞争会继续压低 token 价格，这又回到文章“效率转成降价”的逻辑。目前没有数据判断哪边占上风。<br>
+③ <b>印证了“token 量不宜当分子一”。</b>单个集群一个月约 4,650 万亿 token，已是 <a href="#n1">§4.1</a> 所引谷歌月度数字的 3 倍多，而缓存命中 token 的单价只有输出 token 的两百分之一。token 总量越来越被廉价的缓存输入撑大，和收入、算力需求的对应关系都在变弱。<br>
+④ <b>对出租方的需求有缓冲，对出租方的价格没有。</b>高效的模型运营方每 GPU 小时能挣几十美元，付 $2–3 的租金没有压力，推理需求不太会因租价而崩。但租价由出租方之间的竞争决定，不由买方愿意付多少决定，所以出租方被商品化的担忧仍然成立。</div>
+
+<p class="src">每季更新：CRWV Q3 10-Q（预计 11 月中）出来后重算 21.2 和 21.3，同时重跑变量 10 的 EDGAR 全文检索。</p>
+
+<h2 id="v7">22　Anthropic S-1：买算力的一方第一次有了完整的账 <span class="upd">2026-10-27 新增</span></h2>
+
+<p>Anthropic 10/26 向 SEC 提交了 S-1（CIK 2130357，accession 0001628280-26-067168），申请以 ANT 代码在纳斯达克上市。本节的数字都来自 S-1 原文，没有用转述。和《利息墙》报告<a href="AI_Capex_ROI_x_长端利率_2026-08-20.html#ch9">第九章</a>内容相同，这里按本框架的章节编号改写了引用。财务报表截至 2026-06-30：年度数经审计，季度和半年度数未经审计。截至 9/30 的承诺总额在 S-1 里还是空白，要等后续修订版补上。</p>
+
+<div class="note" style="border-left-color:var(--s2)"><b>利益冲突提醒：</b>本节写的是 Anthropic 自己的财务数据，而本文由 Anthropic 开发的模型生成。S-1 是发行人自己的法律文件，受证券法约束，但仍属<b>公司自报</b>，本节按此标注。凡是对 Anthropic 有利的读法，本节都给出了反方向的读法。</div>
+
+<div class="kpi">
+<div><b>$115.6 亿</b><small>Q2 收入；季度年化约 $462 亿</small></div>
+<div><b>+$9.7 亿</b><small>Q2 经营利润（利润率 8%）；上半年仍为 −$6.9 亿</small></div>
+<div><b>48%</b><small>Q2 算力与基础设施费用 / 收入（Q1 72%，2025 全年 160%）</small></div>
+<div><b>$1,317 亿</b><small>6/30 现金 + 短期投资；上半年融资流入 $1,108 亿</small></div>
+<div><b>$2,656 亿</b><small>6/30 固定或最低保证采购承诺，是 2025 年底 $546 亿的 4.9 倍</small></div>
+</div>
+
+<h3 id="v7-1">22.1 Q2 为什么能赚钱：收入跑赢了一个提前锁定的成本</h3>
+
+<div class="card">
+<h4>Anthropic 季度收入与算力费用</h4>
+<p class="cap">单位：亿美元。柱上数字为算力费用 / 收入。2025Q3 的经营亏损含 Bartz 和解金 $15 亿。悬停看经营利润。来源：S-1“Quarterly Results of Operations”</p>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>收入</span><span><i class="sw" style="background:var(--s2)"></i>算力与基础设施费用</span></div>
+<div id="c-ant"></div>
+</div>
+
+<table>
+<thead><tr><th>季度</th><th>收入</th><th>算力与基础设施</th><th>算力 / 收入</th><th>人员</th><th>销售、营销与合作</th><th>经营利润</th></tr></thead>
+<tbody>
+<tr><td>2025 Q1</td><td>$3.76 亿</td><td>$9.44 亿</td><td>251%</td><td>$2.18 亿</td><td>$0.24 亿</td><td class="neg">−$9.35 亿</td></tr>
+<tr><td>2025 Q2</td><td>$7.87 亿</td><td>$13.90 亿</td><td>177%</td><td>$3.20 亿</td><td>$0.96 亿</td><td class="neg">−$12.00 亿</td></tr>
+<tr><td>2025 Q3</td><td>$13.82 亿</td><td>$20.47 亿</td><td>148%</td><td>$4.89 亿</td><td>$2.02 亿</td><td class="neg">−$30.89 亿</td></tr>
+<tr><td>2025 Q4</td><td>$20.40 亿</td><td>$29.45 亿</td><td>144%</td><td>$8.12 亿</td><td>$2.46 亿</td><td class="neg">−$28.36 亿</td></tr>
+<tr><td>2026 Q1</td><td>$47.31 亿</td><td>$33.87 亿</td><td>72%</td><td>$12.95 亿</td><td>$10.33 亿</td><td class="neg">−$16.67 亿</td></tr>
+<tr><td>2026 Q2</td><td>$115.55 亿</td><td>$55.58 亿</td><td>48%</td><td>$18.57 亿</td><td>$21.35 亿</td><td class="pos">+$9.74 亿</td></tr>
+</tbody></table>
+<p class="src">单位：亿美元。人员费用含股权激励（2026 Q2 为 $12.6 亿）。公司自己的调整后经营利润率 Q2 为 19%（剔除股权激励等），本文不用。</p>
+
+<p><b>读法：</b></p>
+<ol>
+<li><b>Q2 赚钱靠的是增速，不是成本结构变了。</b>Q2 收入环比 ×2.44，算力费用只 ×1.64。S-1 MD&amp;A 的原话是，算力费用占比下降，是因为收入大幅增长，而算力基数“primarily committed in advance and did not fluctuate with in-period demand”（主要提前锁定，不随当期需求变化）。这是经营杠杆，<b>两个方向都成立</b>：收入增速一旦慢于已签合同的交付节奏，利润率会以同样的速度往回走。</li>
+<li><b>48% 不是毛利率。</b>公司已把费用改为按性质分类，“算力与基础设施”里包括训练、研究、内部使用和对外服务，毛利不再单独披露。所以“每多卖一份服务能留下多少”仍然不知道。48% 只能算服务成本率的<b>上限</b> [推断]。</li>
+<li><b>算力账单的大头还没到。</b>Q2 算力费用年化约 $222 亿。S-1 写明，SpaceXAI 的容量预计 2026 年 12 月全部交付，此后每月约 $31 亿，一年约 $372 亿；Microsoft 的承诺从 2026 年 11 月开始；Broadcom 的 TPU 租赁 2027 年起继续上线。单 SpaceXAI 一项，就超过 Q2 全部算力费用的年化值 [推断：按 S-1 的交付时间表算；“up to” 是上限]。Q2 的经营利润是算力大规模上线<b>之前</b>的一张截面。FT 10/15 转述的 Q3 数字（<a href="#x2-1">§9.1</a>，匿名信源）是“每 $1 算力对应 $1.70 收入”，即算力约占收入 59%，高于 S-1 的 Q2 48%；adjusted 经营利润率 11%，低于 S-1 Q2 的 19%（公司口径）。如果 FT 的数字属实，Q3 已经开始出现这个方向：增速从 +144% 降到 +46%，算力占比回升。[推断：FT 的“算力”和“adjusted”口径未说明，两组数不完全可比]</li>
+<li><b>两处收入要打折。</b>① S-1 估计，前 9 个月有 5–7% 的收入来自违反使用政策或商业条款的客户。8、9 月公司加强了清理，对收入增长的影响“uncertain”。② S-1 自己说，Fortune 500 客户付给 Anthropic 的钱，平均不到它们 Q3 总支出的 0.1%。这和 <a href="#n3">§6 Ramp 的人均支出</a> 是同一个结论：采用很广，变现很浅。</li>
+</ol>
+
+<div class="test"><b>经营现金流为什么是正的：</b>上半年经营现金流 +$39.3 亿，净亏损 −$807.5 亿。两者之间主要是两项非现金加回：可转债、衍生负债和 SAFE 的公允价值变动 $723.9 亿，其他金融工具 $87.2 亿。剩下的是营运资金合计 +$11.7 亿：应收 −$49.8 亿，预付 +$20.9 亿（年初预付的算力在上半年用掉），应付 +$26.8 亿，递延收入 +$13.8 亿。也就是说，现金流转正有一部分来自付款节奏：少付了预付款，多欠了应付。不能据此推断每个季度都会是正的。</div>
+
+<h3 id="v7-2">22.2 承诺清单：钱付给谁、能不能退</h3>
+
+<div class="card">
+<h4>Anthropic 按对手方的算力承诺 vs 它的现金和收入</h4>
+<p class="cap">单位：亿美元。颜色区分合同性质；竖线为 6/30 现金 + 短期投资（$1,317 亿）和 Q2 收入年化（$462 亿）。各项性质不同、有重叠的可能，S-1 没有给出加总，本图也不加总。来源：S-1 MD&amp;A “Contractual Obligations” 及第 171–172 页</p>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i>固定或最低承诺，不可撤销</span><span><i class="sw" style="background:var(--s1)"></i>上限或按交付计费</span><span><i class="sw" style="background:var(--tx3)"></i>未定额（S-1 给的估计）</span></div>
+<div id="c-antc"></div>
+</div>
+
+<table class="tl">
+<thead><tr><th>对手方</th><th>金额</th><th>期限与条款</th><th>和本文的关系</th></tr></thead>
+<tbody>
+<tr><td>Broadcom（TPU 设备融资租赁）</td><td>$1,612 亿租金（不含利息）</td><td>5 年 master equipment lease，不可撤销，由两个特殊目的子公司签约、Anthropic 担保、以设备抵押，含交叉违约。2026 Q2 Broadcom 已把其中一份租约的部分权利转给第三方。Anthropic 可向 Broadcom 或其指定的金融方发行最多 $420 亿可转债，用来付租金；已为 Broadcom 存入受限现金，最多可能再存 $100 亿</td><td><a href="AI_Capex_ROI_x_长端利率_2026-08-20.html#ch8-5">利息墙报告 8.5</a>：Broadcom CDS ×2.6</td></tr>
+<tr><td>Google</td><td>≥$1,145 亿</td><td>2026-04 至 2033-07，用量不足要补差价（true-up）。另有 2028–31 年向 Google 等 TPU 供应商追加采购，S-1 估计 $1,250–$1,500 亿，不在承诺表内</td><td>大厂 RPO</td></tr>
+<tr><td>SpaceXAI（NVIDIA GPU）</td><td>最多 $1,205 亿</td><td>到 2029 年；满产后每月约 $31 亿，预计 2026 年 12 月满产。初始不可撤销期 2027 年 1 月、3 月到期，之后任一方提前 90 天通知即可解约</td><td>利息墙报告 8.5：SpaceX CDS 265bp</td></tr>
+<tr><td>Amazon</td><td>≥$1,100 亿</td><td>2026-05 至 2036-04，用量不足要补差价</td><td>大厂 RPO</td></tr>
+<tr><td>Microsoft</td><td>≥$449 亿</td><td>2026-11 至 2033-05，不可撤销（未交付的批次除外）</td><td>大厂 RPO</td></tr>
+<tr><td>Nscale（NVIDIA GPU）</td><td>最多约 $446 亿</td><td>到 2033 年，按交付计费；前提是 Nscale 能为 GPU 和数据中心拿到融资</td><td>私募信贷链条</td></tr>
+<tr><td>Lambda（NVIDIA GPU）</td><td>约 $413 亿</td><td>到 2034 年，按交付计费；其中 $349 亿那份，若 Lambda 拿不到场地租约，双方都可终止</td><td>私募信贷链条</td></tr>
+<tr><td>AMD（Helios 机架）</td><td>&gt;$200 亿（未定额）</td><td>2027 年起，不可撤销。AMD 同时承诺按交付里程碑买入最多 $50 亿 Anthropic 股票</td><td>利息墙报告 8.5：AMD CDS ×2.5</td></tr>
+</tbody></table>
+<p class="src">$2,656 亿（6/30 的固定或最低承诺，期限 1–20 年）主要对应云厂商托管合同。Broadcom 租赁按融资租赁单独核算。两者的对应关系 S-1 没有逐项说明。</p>
+
+<h3 id="v7-3">22.3 对本框架的四个含义</h3>
+
+<ol>
+<li><b>分子（§8.3、§9）：确认收入比 run rate 小。</b>Q2 GAAP 收入 $115.55 亿，与 §9 的“$115 亿（preliminary）”一致。但季度年化只有 $462 亿，§9 用的是 SemiAnalysis 估算的 $740 亿。单看 Anthropic，按 Q2 确认收入年化只占 $1.42 万亿门槛的约 3.3%。§9 说的“重复计算”现在可以量化：Q2 收入里，48% 作为算力费用付给了云厂商和硬件方，另有 18% 是销售、营销与合作费用，主要是付给渠道伙伴的费用（S-1：上半年渠道费用增加 $27 亿；通过三家云厂商销售时，Anthropic 要向每家付费，渠道费里云厂商占多少没有披露）。这几块会第二次出现在云厂商的收入里。</li>
+<li><b>单位经济与分子二：第一次有了买方的数据，但还不能说明可持续。</b>模型层在 Q2 第一次用收入盖住了当季的算力费用。但见 22.1：算力是提前锁定的，大量新容量 2026 年底到 2027 年才上线。真正的检验是 2027 年上半年：算力费用跳升之后，收入还能不能跟上。对 §5 的“CSP 留存比例”是正向证据：云厂商从同一笔收入里拿两次钱，一次是算力费（Q2 占收入 48%），一次是通过云市场销售时的渠道费（计入销售、营销与合作，S-1 附注 F-21 写明这部分收入按总额确认）。</li>
+<li><b>大厂的积压订单（RPO），质量取决于 Anthropic 能不能持续融资。</b>Google、Amazon、Microsoft 三家从 Anthropic 拿到的最低承诺合计约 $2,694 亿，这会进入它们的 RPO，而 RPO 是“capex 有订单支撑”这一论点的主要证据。这也给 <a href="#fnl">七层漏斗</a> 里“云厂商积压订单要先剔除模型公司承诺”一句补上了 Anthropic 一方的数字：AWS 10-Q 写的“Anthropic 追加超过 $1000 亿（10 年）”对应 S-1 的 Amazon ≥$1,100 亿（2026-05 至 2036-04），两份文件对得上。Anthropic 上半年的资金主要来自发行 $1,104 亿可转换优先股。后续融资额度里，Google $200 亿、Amazon $150 亿、Broadcom $420 亿，合计 $770 亿，来自的正是它的算力供应商；AMD 另有 $50 亿股票认购。<b>供应商在为填满自己订单簿的客户提供资金。</b>6/30 现金 $1,317 亿，对应 $2,656 亿固定或最低承诺，还没算 Broadcom 租赁和那些没写最低金额的合同。</li>
+<li><b>利息墙（§2、§12）：在对手方身上，不在 Anthropic 身上。</b>Anthropic 自己只有 $62 亿 Amazon 可转债，不计息；Q2 利息收入有 $7.6 亿。需要付息的是对手方：Broadcom 把租约转给金融方，Nscale、Lambda 要先融资才能交付，SpaceX 要为扩建融资。利息墙报告 8.5 里 Broadcom、AMD、SpaceX 的 CDS 涨得比借钱的大厂还多。S-1 给出了对应的合同，这比 8.5 的“[推断]”更具体，但仍不能证明 CDS 涨幅就是由这些合同引起的（DTCC 数据分不出违约风险和对冲需求）。</li>
+</ol>
+
+<div class="note" style="border-left-color:var(--s3)"><b>和此前判断的对照：</b>§9 的判断是“ARR 翻倍对折旧墙框架不算好消息”，理由是门槛跟着 NVDA 收入一起涨。S-1 没有推翻这一点。它增加了一条更具体的风险：买方的成本是提前锁定的，收入大多按用量计、没有长期合同保障。S-1 风险因素原话：“our revenue is primarily consumption-based, and much of it is not subject to long-term contractual commitments, while our compute and infrastructure commitments generally extend over multiple years.”（我们的收入主要按用量计，很多没有长期合同保障，而算力承诺通常长达数年。）如果收入放缓，第一个违约风险落在 Anthropic 的合同对手方身上，其次才是向它们放贷的人，最后才轮到大厂的 RPO。<br><b>可以盯的信号：</b>① S-1 修订版里 9/30 的承诺总额；② 上市后第一份 10-Q 的算力费用 / 收入（看 2026 年 12 月 SpaceXAI 满产之后）；③ 违规收入清理对 Q3、Q4 增速的影响；④ SpaceXAI 2027 年 1 月和 3 月非撤销期到期后是否续约。这些只是监控项，不是触发条件。</div>
+
+<h2 id="ap">附录：来源 · 版本 · 声明</h2>
+
+<div class="note" style="border-left-color:var(--s2)"><b>利益冲突声明：</b>本文由 Anthropic 开发的模型生成，而文中大量内容涉及 Anthropic 自身商业数据。处理方式：Anthropic 与 OpenAI 的所有数字采用<b>同一套核实标准</b>；未能独立核实的一律标注，其中包含多条<b>对 Anthropic 有利</b>的说法（$0.01 亿+ 客户数、Fortune 10 渗透、API 占比、SemiAnalysis 利益冲突）。读者仍应把涉及 Anthropic 的部分视为有潜在偏向的来源并独立复核。<br>10-27 补：§22 及各处“S-1”数字来自 Anthropic 自己的招股书，受证券法约束，但仍属发行人自报，标作“公司自报”，不标“已核实”。</div>
+
+<h3>版本记录</h3>
+<table class="tl">
+<thead><tr><th>日期</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>2026-07-03</td><td>原始两份文件 <code>ai_bubble_analysis.md</code> / <code>ai_capex_roi_timeline_analysis.md</code></td></tr>
+<tr><td>2026-07-08</td><td>合并重组为"折旧墙 vs 分子"框架；新增 Anthropic $6 万亿报告核查、中国 AI Lab 独立样本</td></tr>
+<tr><td>2026-07-24</td><td>新增 Kimi K3 / DeepSeek 定价分化分析</td></tr>
+<tr><td>2026-08-11</td><td>补齐 §10（10.1–10.10 全部追踪维度）；新增 §11 Nvidia $5000 亿 MOU；1.1 节用 SEC 实际值校验</td></tr>
+<tr><td><b>2026-08-20</b></td><td><b>本合并版</b>：按主题重组（原按更新时间分层）；新增利息墙（§2）、Ramp 终端需求（§6）、ARR 核实（§9）、三情景加资本成本行、仪表盘内生/外生修正</td></tr>
+<tr><td><b>2026-08-27</b></td><td>并入 <b>NVIDIA Q2 FY2027 财报</b>（SEC 8-K，quarter ended 2026-07-26）：Sequoia 门槛 $12000 亿 → <b>$14200 亿</b>（§8.3 图 + §9 图 + 速览 KPI），$1050 亿 覆盖率 8.8% → 7.4%；§2 新增"NVDA 本季净发债 $249 亿"数据点；§12 第 10 项加最新读数；§13 MOU 标注"仍为 subject to definitive agreements"；数据缺口/China 相关：对华数据中心收入已 &lt;1%、Q3 指引假设为零</td></tr>
+<tr><td><b>2026-10-07</b></td><td>订正 §6：Ramp spend per employee 是<b>每员工每月</b>（PEPM），原文误作"年"，低估 12 倍；速览 KPI、§6 图表标题/提示与正文同步修正，加订正框；"试用过但没进核心工作流"结论弱化，集中度结论不变；新增 §6.1：用 Ramp top 10% 人均支出做规模估算（$30–$100 亿/年，所有厂商合计），说明无法反推 OpenAI / Anthropic 收入</td></tr>
+<tr><td><b>2026-10-15</b></td><td>新增 <b>§9.1 Anthropic Q3</b>（FT 原文 PDF 核对：$168 亿、环比 +46%、adjusted 经营利润率 11%、$1.70/算力 $1、蒸馏 5–7%、Meta/MSFT 自研）；速览 KPI 与 §9 图：run rate 合计 $1050 亿 → <b>$1240 亿</b>，覆盖率 7.4% → <b>8.7%</b>（较硬口径 8.2%）；§8.1 加更新框；<b>§12 第 1/3 项加 10-14 读数：第一次出现"内生"形态</b>（国债涨，AI 信用独自走弱）；§19 加 3 条二手/匿名信源缺口；10Y/30Y KPI 更新到 10-14</td></tr>
+<tr><td><b>2026-10-19</b></td><td>新增 <b>§20</b>：外部博主 10 月连跌分析逐条核对（CPI / PPI 公布日各错一天；CRWV “$160 亿融资租赁”实为经营租赁；博通“近千亿担保”与 10-Q 的约 $290 亿不符；CRWV 单券“操纵”说不被 CDS 数据支持）；对照“时间差”框架，补三项监控（积压订单转化质量、回收期 vs 资产寿命 vs 融资期限、云厂商分部剔除模型公司）；§19 新增两条缺口。同日再增：第三部分开头新增<b>七层漏斗对照</b>（每层对应本框架的数据与空缺），附微软 / 谷歌 / 亚马逊 SEC 一手的云收入、积压订单、利润率与模型公司承诺（AWS：OpenAI 追加 $1000 亿、Anthropic 追加超过 $1000 亿；谷歌云 Q2 起含 TPU 硬件销售）；注明 §5 的 20–50% 与该博主 7 月推文同源；§19 再增两条缺口</td></tr>
+<tr><td><b>2026-10-26</b></td><td>新增 <b>§21 算力商压力测试</b>（核对 agintender 10-25 钢铁类比文章）：11 个跟踪变量；CRWV 单位经济与两年联合压力测试（Q2 10-Q 0001769628-26-000366、8-K 2025-09-15 / 2026-09-22）；循环融资兜底结构在 AMD → Rackspace、Meta → Nebius 上也有；EDGAR 全文检索暂无大型减值。核心方程、§4.2 加矛盾标注；§20.3 ② 订正 $61.8 亿的口径；§10 加“减值 / 重组 / 换手”行；七层漏斗单位经济层补 §21.2；§19 加 3 条缺口。同日再增 §21.4 DeepSeek $38/GPU 小时核实（DeepInfer 官方文档 + 官方价格页 + 2025 年 open-infra-index 基线），计算脚本移入 <code>scripts/compute_provider_stress_test.py</code></td></tr>
+<tr><td><b>2026-10-27</b></td><td>并入 <b>Anthropic S-1</b>：新增 §22（两张新图）；订正 §8.1 Q2 经营利润 $5.59 亿 → $9.74 亿、§16 “Q2 EBIT 36%”改判 ❌；§16 gross/net 补 S-1 附注；§9.1 加 S-1 对照；§9 核实表、KPI、§12 第 7 项、§19、§21 变量、七层漏斗补注</td></tr>
+<tr><td><b>2026-10-22</b></td><td>并入 <b>Meta Q3 2026 财报</b>（SEC 8-K accession 0001628280-26-066700 Ex-99.1、IR slides 与两份电话会文字稿、PRE 14C 0001628280-26-066710；10-Q 未出）：§1.1 Meta 行改为前三季度 $858.2 亿，指引 1300–1450 → $1350–1450 亿，订正原 H1“$500.8 亿”（实为 2025 前三季度的数）为 $509.2 亿；图 c-capex Meta 2026E $1450 亿 → $1400 亿；新增 MRVL Investor Day 路径对照（Meta +1.2%，五家 Q2 +5.9%）；§1.2 资本开支占营收 54.6%、Q3 折旧摊销同比 +44.1%；§12 Meta Q3 读数（CapEx/OCF &gt;100%、FCF 转负、无新发债、表外合资敞口）；§13 / §15 / §20 加注；§16 / §19 “千亿级融资”由“规模被夸大”改判为“规模有一手出处、未落地”；§9.1 ④ 补电话会自研信息</td></tr>
+</tbody></table>
+
+<h3>主要来源</h3>
+<details class="long"><summary>完整来源表</summary>
+<table class="tl">
+<thead><tr><th>主题</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>JPMorgan $55000 亿 / $41000 亿 债务 / $9,000 亿 OCF</td><td>Fortune, 2026-06-25</td></tr>
+<tr><td>Burry 折旧测算 $1,760 亿</td><td>levelheadedinvesting.com</td></tr>
+<tr><td>Goldman token 量 24 倍</td><td>Goldman Sachs</td></tr>
+<tr><td>API 定价降 6% / 单位智能成本降 98%</td><td>YipitData</td></tr>
+<tr><td>Anthropic Q3 利润破 $10 亿</td><td>SemiAnalysis</td></tr>
+<tr><td>Anthropic 财务、承诺、收入确认（§22 等）</td><td>Anthropic, PBC S-1，SEC accession 0001628280-26-067168，2026-10-26（公司自报；年度经审计，季度未经审计）</td></tr>
+<tr><td>NVIDIA Q1 FY2027 数据中心 $752 亿</td><td>CNBC, 2026-05-20</td></tr>
+<tr><td><b>NVIDIA Q2 FY2027：总营收 $962 亿、数据中心 $890 亿（+117% Y/Y）、GAAP 毛利率 75.0%、GAAP 摊薄 EPS $2.46、Q3 指引 $1080 亿、对华数据中心出货 &lt;1% 且 Q3 假设为零、本季净发债 $249 亿、采购承诺 $1190 亿→$2790 亿、$260 亿 股东回报</b></td><td>SEC EDGAR 8-K accession 0001045810-26-000073（filed 2026-08-26）EX-99.1 新闻稿 + EX-99.2 CFO Commentary；<code>nvidianews.nvidia.com</code> 同步摘要</td></tr>
+<tr><td>智谱/MiniMax 港股 IPO</td><td>ChinaTalk / CNBC / 36kr</td></tr>
+<tr><td>Kimi K3 定价与基准</td><td>OpenRouter / the-decoder / Artificial Analysis</td></tr>
+<tr><td>DeepSeek $74 亿融资</td><td>Forbes / Seeking Alpha / TechFundingNews</td></tr>
+<tr><td>Nvidia $5000 亿 MOU / CDS 77bp</td><td>ainvest.com, 2026-08-10</td></tr>
+<tr><td>§3 电力、§12 仪表盘、§14 风险矩阵、§17–18 核查</td><td>原始两份文件（LBNL、UBS、Morgan Stanley、Brookings、BEA、BIS、Bain、Deloitte、PwC、McKinsey、IESE/Capital IQ）——<b>原文件采用"来源名称"而非可点击 URL，本版按原样保留，未为凑格式编造链接</b></td></tr>
+<tr><td><b>§2 利息墙</b></td><td>本项目 <code>全球长债_9个可证伪命题_2026-08-20.html</code> + JPMorgan $41000 亿</td></tr>
+<tr><td><b>§6 Ramp</b></td><td>Ramp AI Index 2026 年 8 月刊（7 月数据），经 EconLab 摘要</td></tr>
+<tr><td><b>§9 ARR</b></td><td>Axios / CNBC / Bloomberg / TechCrunch，2026-08-14 至 08-17</td></tr>
+<tr><td>§1.1 SEC 实际值</td><td>经 <code>ingest/sec_financials.py</code> + <code>ingest/edgar.py</code> 抓取</td></tr>
+<tr><td><b>Meta Q3 2026（10-22）</b></td><td>SEC 8-K <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm">Ex-99.1</a>（filed 2026-10-21）；<a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm">PRE 14C</a>；<a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm">Q2 10-Q</a>（表外合资/租赁基线）；IR <a href="https://s21.q4cdn.com/399680738/files/content_files/Earnings-Presentation-Q3-2026.pdf">slides</a>、<a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">电话会</a>与 <a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Follow-Up-Call-Transcript.pdf">follow-up call</a> 文字稿（call-only 信息单独标注）</td></tr>
+</tbody></table>
+</details>
+
+<p class="src" style="margin-top:22px"><b>原文件 <code>ai_capex_roi_timeline_2026_2030.md</code> 保留不动</b>，本版为其重组增补版。若两处冲突，以本版标注 <span class="upd">2026-08-20</span> 的内容为准。</p>
+<p class="src">本文为投研方法论材料，不构成投资建议。</p>
+<script>
+function moneyYi(t){return String(t).replace(/\$([0-9]+(?:\.[0-9]+)?)([BT])\b/g,(_,v,u)=>'$'+(Number(v)*(u==='B'?10:10000)).toLocaleString('en-US',{maximumFractionDigits:2})+' 亿');}
+
+const D={"capex": [{"c": "Alphabet", "y": [195, 290, 330], "up": "+13%"}, {"c": "Meta", "y": [140, 185, 210], "up": "+18%"}, {"c": "Amazon AWS", "y": [159, 230, 276], "up": "+17%"}], "threshold": [{"d": "2024-06", "v": 200, "n": "红杉初版"}, {"d": "2024-12", "v": 600, "n": "红杉更新"}, {"d": "2026-08", "v": 1424, "n": "Q2 FY27 数据中心 $89.0B 年化 ×4"}], "rate_sens": [{"bp": 100, "v": 41}, {"bp": 200, "v": 82}, {"bp": 300, "v": 123}], "ref": {"burry_annual": 59}, "ramp_vendor": [{"v": "Anthropic", "p": 43.8, "d": 0.25}, {"v": "OpenAI", "p": 40.6, "d": 1.12}, {"v": "xAI", "p": 4.1, "d": 0.6}, {"v": "DeepSeek", "p": 0.3, "d": 0.1}], "ramp_spend": [{"g": "Top 1% 企业", "v": 9567.53}, {"g": "Top 10% 企业", "v": 813.43}, {"g": "中位数企业", "v": 15.7}], "seq": {"threshold": 1424, "arr_sum": 46.22, "pct": 3.25}}, $=s=>document.querySelector(s);
+const C=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS='http://www.w3.org/2000/svg', tt=$('#tt');
+const el=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function showTT(ev,h){tt.innerHTML=moneyYi(h);tt.style.opacity=1;const r=tt.getBoundingClientRect();
+ let x=ev.clientX+14,y=ev.clientY-r.height-12;
+ if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14; if(y<8)y=ev.clientY+18;
+ tt.style.left=x+'px';tt.style.top=y+'px';}
+const hideTT=()=>tt.style.opacity=0;
+function frame(h,W,H,m){h.innerHTML='';const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});h.appendChild(s);
+ return {svg:s,iw:W-m.l-m.r,ih:H-m.t-m.b,m};}
+function lab(g,x,y,t,c,a,w){const e=el('text',{x,y,fill:c,'font-size':12,'font-weight':w||600,'text-anchor':a||'start'});e.textContent=moneyYi(t);g.svg.appendChild(e);}
+function hbar(g,x,y,w,h,col,tip){const r=el('rect',{x,y,width:Math.max(w,2),height:h,fill:col,rx:4,style:'cursor:pointer'});
+ r.addEventListener('mousemove',e=>showTT(e,tip));r.addEventListener('mouseleave',hideTT);g.svg.appendChild(r);
+ g.svg.appendChild(el('rect',{x,y,width:4,height:h,fill:col}));}
+
+function drawCapex(){const host=$('#c-capex'),W=860,H=330,m={l:100,r:100,t:15,b:45};const g=frame(host,W,H,m);
+ const d=[{"c": "MSFT", "capex": 393.66999999999996, "ocf": 580.0}, {"c": "GOOGL", "capex": 513.55, "ocf": 422.9}, {"c": "AMZN", "capex": 772.59, "ocf": 424.21999999999997}, {"c": "META", "capex": 339.42, "ocf": 327.84999999999997}, {"c": "ORCL", "capex": 284.99, "ocf": 231.03000000000003}],mx=900,xs=v=>m.l+v/mx*g.iw;
+ [0,200,400,600,800].forEach(v=>lab(g,xs(v),H-15,'$'+v+' 亿',C('--tx3'),'middle',400));
+ d.forEach((p,i)=>{const y=m.t+i*52;lab(g,m.l-10,y+23,p.c,C('--tx2'),'end',600);
+ [['capex','--s2'],['ocf','--s1']].forEach(([k,c],j)=>{hbar(g,m.l,y+j*20,xs(p[k])-m.l,16,C(c),`${p.c} ${k}: $${p[k].toFixed(2)} 亿`);lab(g,xs(p[k])+5,y+j*20+13,'$'+p[k].toFixed(1)+' 亿',C(c),'start',500);});});}
+
+function drawThresh(){const h=$('#c-thresh');if(!h)return;const W=860,H=250,m={l:110,r:120,t:20,b:44};
+ const g=frame(h,W,H,m),d=D.threshold,mx=1550;
+ const xs=v=>m.l+v/mx*g.iw;
+ [0,300,600,900,1200,1500].forEach(v=>{g.svg.appendChild(el('line',{x1:xs(v),x2:xs(v),y1:m.t,y2:m.t+g.ih,stroke:C('--grid'),'stroke-width':1}));
+  lab(g,xs(v),m.t+g.ih+20,'$'+v+'B',C('--tx3'),'middle',400);});
+ const bh=42,gp=(g.ih-3*bh)/4;
+ d.forEach((p,i)=>{const y=m.t+gp+i*(bh+gp);
+  hbar(g,m.l,y,xs(p.v)-m.l,bh,C(i===2?'--s2':'--s1'),`<b>${p.d}</b> ${p.n}<br>门槛 $${p.v}B`);
+  lab(g,m.l-12,y+bh/2+5,p.d,C('--tx2'),'end',600);
+  lab(g,xs(p.v)+10,y+bh/2+5,(p.v>=1000?'$'+(p.v/1000).toFixed(2)+' 万亿':'$'+p.v+'B'),C('--tx1'),'start',700);
+  lab(g,xs(p.v)+10,y+bh/2+20,p.n,C('--tx3'),'start',400);});}
+
+function drawRate(){const h=$('#c-rate');if(!h)return;const W=860,H=240,m={l:90,r:150,t:20,b:44};
+ const g=frame(h,W,H,m),d=D.rate_sens,mx=140,xs=v=>m.l+v/mx*g.iw;
+ [0,25,50,75,100,125].forEach(v=>{g.svg.appendChild(el('line',{x1:xs(v),x2:xs(v),y1:m.t,y2:m.t+g.ih,stroke:C('--grid'),'stroke-width':1}));
+  lab(g,xs(v),m.t+g.ih+20,'$'+v+'B',C('--tx3'),'middle',400);});
+ const bh=40,gp=(g.ih-3*bh)/4;
+ d.forEach((p,i)=>{const y=m.t+gp+i*(bh+gp);
+  hbar(g,m.l,y,xs(p.v)-m.l,bh,C('--s2'),`长端 +${p.bp}bp → 增量年利息 <b>$${p.v}B</b>`);
+  lab(g,m.l-12,y+bh/2+5,'+'+p.bp+'bp',C('--tx2'),'end',600);
+  lab(g,xs(p.v)+10,y+bh/2+5,'$'+p.v+'B / 年',C('--tx1'),'start',700);});
+ const bx=xs(D.ref.burry_annual);
+ g.svg.appendChild(el('line',{x1:bx,x2:bx,y1:m.t,y2:m.t+g.ih,stroke:C('--s1'),'stroke-width':2,'stroke-dasharray':'5 4'}));
+ lab(g,bx+8,m.t+13,'Burry：少提折旧',C('--s1'),'start',600);
+ lab(g,bx+8,m.t+28,'年均约 $59B',C('--s1'),'start',500);}
+
+function drawVendor(){const h=$('#c-vendor');if(!h)return;const W=860,H=250,m={l:150,r:130,t:16,b:36};
+ const g=frame(h,W,H,m),d=D.ramp_vendor,mx=50,xs=v=>m.l+v/mx*g.iw;
+ [0,10,20,30,40,50].forEach(v=>{g.svg.appendChild(el('line',{x1:xs(v),x2:xs(v),y1:m.t,y2:m.t+g.ih,stroke:C('--grid'),'stroke-width':1}));
+  lab(g,xs(v),m.t+g.ih+20,v+'%',C('--tx3'),'middle',400);});
+ const bh=34,gp=(g.ih-4*bh)/5;
+ d.forEach((p,i)=>{const y=m.t+gp+i*(bh+gp);
+  hbar(g,m.l,y,xs(p.p)-m.l,bh,C(i===0?'--s1':i===1?'--s2':'--s3'),`<b>${p.v}</b><br>采用率 ${p.p}%（环比 +${p.d}pp）`);
+  lab(g,m.l-12,y+bh/2+5,p.v,C('--tx2'),'end',600);
+  lab(g,xs(p.p)+10,y+bh/2+5,p.p+'%  (+'+p.d+'pp)',C('--tx1'),'start',700);});}
+
+function drawSpend(){const h=$('#c-spend');if(!h)return;const W=860,H=230,m={l:130,r:150,t:20,b:44};
+ const g=frame(h,W,H,m),d=D.ramp_spend,lg=Math.log10,lo=lg(10),hi=lg(10000);
+ const xs=v=>m.l+(lg(v)-lo)/(hi-lo)*g.iw;
+ [10,100,1000,10000].forEach(v=>{g.svg.appendChild(el('line',{x1:xs(v),x2:xs(v),y1:m.t,y2:m.t+g.ih,stroke:C('--grid'),'stroke-width':1}));
+  lab(g,xs(v),m.t+g.ih+20,'$'+v.toLocaleString(),C('--tx3'),'middle',400);});
+ const bh=40,gp=(g.ih-3*bh)/4;
+ d.forEach((p,i)=>{const y=m.t+gp+i*(bh+gp);
+  hbar(g,m.l,y,xs(p.v)-m.l,bh,C(i===0?'--s2':i===1?'--s1':'--s3'),`<b>${p.g}</b><br>人均月支出 <b>$${p.v.toLocaleString()}</b>`);
+  lab(g,m.l-12,y+bh/2+5,p.g,C('--tx2'),'end',600);
+  lab(g,xs(p.v)+10,y+bh/2+5,'$'+p.v.toLocaleString(),C('--tx1'),'start',700);});
+ lab(g,m.l,m.t+g.ih+38,'对数刻度 · Top 1% 组内中位数约为中位数企业的 609 倍',C('--tx3'),'start',500);}
+
+function drawSeq(){const host=$('#c-seq'),W=860,H=220,m={l:40,r:40,t:48,b:55};
+ const g=frame(host,W,H,m),s=D.seq,y=m.t,bh=48;
+ g.svg.appendChild(el('rect',{x:m.l,y,width:g.iw,height:bh,fill:C('--grid'),rx:4}));
+ hbar(g,m.l,y,g.iw*s.arr_sum/s.threshold,bh,C('--s2'),`Anthropic Q2 GAAP收入年化 $${(s.arr_sum*10).toFixed(1)} 亿`);
+ lab(g,m.l,y-15,'NVDA FY27 Q2启发式门槛：$14,240 亿 / 年',C('--tx2'),'start',600);
+ lab(g,m.l+40,y+bh+26,`Anthropic 已披露季度年化 $462.2 亿，约为门槛 ${s.pct}%`,C('--tx1'),'start',600);
+ lab(g,m.l,y+bh+48,'不是 ARR；不包含 OpenAI；不是行业回报率测算',C('--tx3'),'start',400);}
+
+
+/* 7. Anthropic 季度收入 vs 算力费用（2026-10-26 新增，S-1） */
+const ANT=[["2025Q1",3.76,9.44,-9.35],["2025Q2",7.87,13.90,-12.00],["2025Q3",13.82,20.47,-30.89],["2025Q4",20.40,29.45,-28.36],["2026Q1",47.31,33.87,-16.67],["2026Q2",115.55,55.58,9.74]];
+function drawAnt(){const host=$('#c-ant'),W=860,H=280,m={l:50,r:20,t:24,b:40};
+ const g=frame(host,W,H,m),n=ANT.length,mx=120,gw=g.iw/n,bw=Math.min(34,gw*0.3);
+ const ys=v=>m.t+g.ih-v/mx*g.ih;
+ [0,30,60,90,120].forEach(v=>{g.svg.appendChild(el('line',{x1:m.l,x2:m.l+g.iw,y1:ys(v),y2:ys(v),stroke:C('--grid'),'stroke-width':1}));
+  lab(g,m.l-8,ys(v)+4,'$'+v+' 亿',C('--tx3'),'end',400);});
+ ANT.forEach(([q,r,c,o],i)=>{const cx=m.l+gw*(i+.5);
+  const tip=`<b>${q}</b><br>收入 <b>$${r.toFixed(2)} 亿</b><br>算力与基础设施 <b>$${c.toFixed(2)} 亿</b>（${Math.round(c/r*100)}%）<br>经营利润 <b>${o<0?'−':'+'}$${Math.abs(o).toFixed(2)} 亿</b>`;
+  [[r,'--s1',cx-bw-2],[c,'--s2',cx+2]].forEach(([v,col,x])=>{const b=el('rect',{x,y:ys(v),width:bw,height:ys(0)-ys(v),fill:C(col),rx:3,style:'cursor:pointer'});
+   b.addEventListener('mousemove',e=>showTT(e,tip));b.addEventListener('mouseleave',hideTT);g.svg.appendChild(b);});
+  lab(g,cx,ys(Math.max(r,c))-8,Math.round(c/r*100)+'%',C(c>r?'--bad':'--good'),'middle',700);
+  lab(g,cx,m.t+g.ih+20,q,C('--tx3'),'middle',400);});
+ lab(g,m.l,m.t+g.ih+36,'单位：亿美元；柱上 % = 算力费用 / 收入',C('--tx3'),'start',400);}
+
+/* 8. Anthropic 按对手方的算力承诺（2026-10-26 新增，S-1） */
+const ANTC=[["Broadcom TPU 租赁",1612,'--s2','5 年融资租赁，不可撤销，交叉违约'],
+ ["SpaceXAI",1205,'--s1','上限；满产约 $31 亿/月；2027 年初后 90 天可解约'],
+ ["Google",1145,'--s2','≥，2026-04 至 2033-07，补差价'],
+ ["Google 等追加 TPU",1375,'--tx3','S-1 估计 $1,250–1,500 亿，2028–31 年，不在承诺表内（图取中值）'],
+ ["Amazon",1100,'--s2','≥，2026-05 至 2036-04，补差价'],
+ ["Microsoft",449,'--s2','≥，2026-11 至 2033-05'],
+ ["Nscale",446,'--s1','上限，按交付计费，须对方先融资'],
+ ["Lambda",413,'--s1','按交付计费，到 2034 年'],
+ ["AMD Helios",200,'--tx3','&gt;$200 亿，未定额，2027 年起']];
+function drawAntC(){const host=$('#c-antc'),W=860,H=40+ANTC.length*30+30,m={l:150,r:70,t:30,b:30};
+ const g=frame(host,W,H,m),mx=1700,xs=v=>m.l+v/mx*g.iw,bh=18;
+ ANTC.forEach(([k,v,col,note],i)=>{const y=m.t+i*30;
+  lab(g,m.l-10,y+bh/2+4,k,C('--tx2'),'end',600);
+  hbar(g,m.l,y,xs(v)-m.l,bh,C(col),`<b>${k}</b><br>${k.includes('追加')?'约 $1,250–1,500':(k.includes('AMD')?'&gt;$200':'$'+v.toLocaleString())} 亿<br>${note}`);
+  lab(g,xs(v)+6,y+bh/2+4,(k.includes('追加')?'$1,250–1,500 亿':(k.includes('AMD')?'>$200 亿':'$'+v.toLocaleString()+' 亿')),C('--tx1'),'start',600);});
+ const yb=m.t+ANTC.length*30;
+ [[1317,'现金 + 短投 $1,317 亿'],[462,'Q2 年化收入 $462 亿']].forEach(([v,t])=>{
+  g.svg.appendChild(el('line',{x1:xs(v),x2:xs(v),y1:m.t-12,y2:yb,stroke:C('--tx1'),'stroke-width':1.2,'stroke-dasharray':'4 3'}));
+  lab(g,xs(v),m.t-16,t,C('--tx1'),'middle',600);});
+ lab(g,m.l,yb+18,'单位：亿美元；悬停看条款',C('--tx3'),'start',400);}
+
+function draw(){drawCapex();drawThresh();drawRate();drawVendor();drawSpend();drawSeq();drawAnt();drawAntC();}
+draw();
+// TOC 高亮
+const links=[...document.querySelectorAll('nav.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}});},
+ {rootMargin:'-10% 0px -80% 0px'});
+secs.forEach(s=>io.observe(s));
+window.addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(draw,150);});
+</script>
+</body></html>
