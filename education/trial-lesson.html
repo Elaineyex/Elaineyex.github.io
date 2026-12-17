@@ -112,7 +112,6 @@ button { cursor: pointer; }
 .slide.on { display: block; animation: in .25s ease-out; }
 @keyframes in { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } * { transition: none !important; } }
-.slide > aside.notes { display: none; }
 .formhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 6px; }
 .formhead b { color: var(--ink-2); font-weight: 600; }
 h1, h2 { font-family: var(--f-display); font-weight: 900; text-wrap: balance; margin: 0 0 14px; line-height: 1.25; }
@@ -147,13 +146,10 @@ th { font-size: 13px; color: var(--ink-3); font-weight: 500; letter-spacing: .04
 .kbd { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 @media (max-width: 600px) { .kbd { display: none; } }
 
-/* ---------- notes & menu drawers ---------- */
+/* ---------- menu drawer ---------- */
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--sheet); border-left: 1px solid var(--rule); z-index: 15; overflow-y: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) 18px; box-shadow: -8px 0 24px rgba(0,0,0,.08); }
 .drawer h3 { font-family: var(--f-display); font-size: 20px; }
-.drawer ul { padding-left: 20px; margin: 0 0 10px; }
 .drawer li { margin-bottom: 6px; }
-.drawer a { color: var(--rec); word-break: break-word; }
-.drawer ul.links li { font-size: 14px; }
 .drawer .close { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
 .menu ol { padding: 0; margin: 0; list-style: none; }
 .menu li button { width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 4px; display: flex; gap: 10px; }
@@ -352,7 +348,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     <div class="tools">
       <button class="btn" id="timerBtn" title="开始 / 暂停计时（T）"><span class="clock" id="clock">00:00</span> <span id="timerState">开始计时</span></button>
       <button class="btn" id="resetBtn" title="计时清零">清零</button>
-      <button class="btn" id="notesBtn" aria-pressed="false" title="讲师备注（N）">讲师备注</button>
       <button class="btn" id="menuBtn" title="目录（O）">目录</button>
       <button class="btn" id="fitBtn" aria-pressed="true" title="放大到适配屏幕（F）">适配屏幕</button>
     </div>
@@ -373,21 +368,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     <div style="border-color: var(--dec)"><div class="n">工序三 · 要点三</div><div class="w">被用来做决定</div><div class="d">一个看似合理的计算规则被自动执行，错误由谁承担？</div></div>
     <div style="border-color: var(--ok)"><div class="n">工序四</div><div class="w">被看见</div><div class="d">我们在平台看到的内容，代表了谁的声音？</div></div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>开场：</b>“今天我们从一个人的日常出发，看看数据如何被记录、分类、用于决定，又如何影响谁被看见。”<br><b>引下页：</b>“先从最基本的问题开始：什么东西会变成数据？”</p>
-    <h3>0–1 分钟 · 今天的问题</h3>
-    <ul>
-      <li>一句话开场："今天我们只问一个问题：<b>一个人是怎样变成一个数字的？这个数字又会怎样回过头来决定这个人的处境？</b>"</li>
-      <li>指着四栏：被记录 → 没被记录 → 被用来做决定 → 被看见。第四栏提出待研究的问题：我们看到的内容代表了谁的声音？</li>
-      <li>不讲引子和课程框架。点"开始计时"后翻页。</li>
-    </ul>
-    <h3>快捷键</h3>
-    <ul><li>← → 或空格翻页；N 备注；T 计时；O 目录</li><li>屏幕共享时共享这个浏览器"窗口"，备注抽屉可在另一屏打开同一链接查看。</li></ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/trial-lesson.md" target="_blank" rel="noopener">课程试讲教案 trial-lesson.md（本仓库 workshop-2027/）</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 1 ============================================================ -->
@@ -407,19 +387,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </table>
   </div>
   <p class="cite" style="margin-top:12px">Gitelman, <i>"Raw Data" Is an Oxymoron</i>：没有"原始"的数据，记录什么、怎么切分时间，都是设计出来的。Cheney-Lippold, <i>We Are Data</i>：平台给你的"可测量类型"不等于你是谁。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“数据不只存在于表格里，文字、行为和时间也可能成为记录。”<br><b>引下页：</b>“下面让我们看看，小周刷了十五分钟视频，可能留下哪些线索。”</p>
-    <h3>1–3 分钟 · 数据的类型</h3>
-    <ul>
-      <li>快速过表，重点停在"文本"和"元数据"两行：学员最容易忽略的是元数据。</li>
-      <li>引出 Gitelman 一句：没有"原始"数据。下一页用一个虚构用户把这张表变具体。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://mitpress.mit.edu/9780262518284/raw-data-is-an-oxymoron/" target="_blank" rel="noopener">Gitelman (ed.) 2013, "Raw Data" Is an Oxymoron, MIT Press</a></li>
-      <li><a href="https://nyupress.org/9781479857593/we-are-data/" target="_blank" rel="noopener">Cheney-Lippold 2017, We Are Data, NYU Press</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 2 ============================================================ -->
@@ -431,9 +398,9 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   </div>
   <div class="row" style="margin-bottom:10px">
     <button class="btn" data-copy="storyCopy">复制题目到聊天区</button>
-    <span class="muted">先请学员猜；按讲师备注中的编号点击卡片，逐项揭晓并放进三栏。</span>
+    <span class="muted">先猜一猜，再点击编号卡片，看看每项信息属于哪一栏。</span>
   </div>
-  <p class="muted" style="margin-bottom:5px">答案卡片已隐藏 · 编号对照表在“讲师备注” · “待核”表示政策未证实该具体字段或标签</p>
+  <p class="muted" style="margin-bottom:5px">“待核”表示政策未证实该具体字段或标签</p>
   <div class="pool" id="pool" aria-label="待揭晓答案卡片"></div>
   <div class="bins">
     <div class="bin" data-k="you"><h3>你提供的 <span class="c" data-count="you">0</span></h3><div class="chips"></div></div>
@@ -447,25 +414,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   </div>
   <pre id="storyCopy" hidden>【小周的 15 分钟】晚上 11:40，小周躺在宿舍床上打开抖音，刷了 15 分钟：划过 20 条视频，看完其中 6 条，给 2 条点赞，在 1 条下面评论了一句，搜索了一次"周末 乐队演出"。
 请在聊天区列出：系统可能记下了什么？越多越好。</pre>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“我们把小周的线索分成了提供、观察和可能的推断。”<br><b>引下页：</b>“换一种服务，同样的问题还能怎么问？先看 AI 服务，再回来看抖音的政策。”</p>
-    <h3>3–6 分钟 · 小周（聊天区活动）</h3>
-    <ul>
-      <li>读出小周的 15 分钟，复制题目进聊天区，给 2 分钟。<b>不让学员打开自己的账号。</b></li>
-      <li>边读聊天区，按下列编号逐项揭晓并归类；学员没提到的内容可最后点“全部揭晓”。点“重新隐藏”可再进行一次。</li>
-      <li><b>答案卡片编号：</b>① 评论文字；② 搜索词；③ 点赞视频；④ IP 地址；⑤ 设备型号与系统；⑥ 网络类型；⑦ 打开时间；⑧ 播放及划走时间；⑨ 看完视频占比（题设计算）；⑩ 使用时长；⑪ 深夜使用频率；⑫ 喜欢现场音乐；⑬ 所在城市；⑭ 作息不规律；⑮ 周末有空、愿意花钱。</li>
-      <li>这些是讨论可能的数据类别与推断，不等于证明抖音实际记录了每一项或生成了这些标签。尤其“作息不规律”“愿意花钱”等标签需平台运行证据才能作为事实。</li>
-      <li>⑧ 具体播放／划走时间戳、⑩ 打开与结束时间的记录精度：政策只描述浏览、日志等类别，未确认具体字段，列为待核。⑨ “6/20”仅是题设中看完的视频数除以划过的视频数，并不证明平台这样定义或使用完播率；⑪ 深夜使用频率需要多次使用记录，一次 15 分钟不够计算。</li>
-      <li>追问：“这三栏里，哪一栏你能要求平台给你一份副本？”政策列有个人信息查阅路径，但本课尚未核验实际返回字段，不能断言标签通常拿不到。</li>
-      <li><b>对照抖音 2026-09-18 生效版政策：</b>①评论、③点赞：§1.2 明示登录后记录相关互动；②搜索：§1.2、§1.5.1 提及搜索信息；④IP、⑤硬件型号和系统版本、⑥网络接入类型：§1.5.1、§1.7 分别列出相关类别。政策声明不等于实际采集日志，也不证明每个字段每次都进入推荐。⑦题目中的 23:40 是虚构情景，政策提到操作／服务日志，未确认本事件时间字段。</li>
-      <li>⑫–⑮ 是课堂提出的可能推断，不是抖音已使用的真实标签。§1.5.1 描述可能利用设备、位置、行为和资料预测偏好；§1.2 提及网络信息如 IP 对应的地区可用于内容展示，但不支持断言特定个人的所在地、作息、消费能力或逐项标签已被准确推断。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://www.douyin.com/draft/douyin_agreement/douyin_agreement_privacy.html?id=6773901168964798477" target="_blank" rel="noopener">抖音隐私政策 §1.2、§1.5.1、§1.7（2026-09-18 生效；本次核读）</a></li>
-      <li><a href="https://nyupress.org/9781479857593/we-are-data/" target="_blank" rel="noopener">Cheney-Lippold 2017, We Are Data</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 2b ============================================================ -->
@@ -514,41 +462,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </tbody></table>
     <p class="cite" style="margin-top:8px">这是平台的公开政策说明，不是客户端采集日志或推荐源码；不能由此断言小周的某个字段一定被收集，也不能还原排序逻辑。</p>
   </details>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“无论是刷视频还是使用 AI，我们都可以问：服务方可能看到什么？”<br><b>引下页：</b>“接下来把这些线索放在一起：组合之后能缩小多少范围，而我们又如何理解授权条款？”</p>
-    <h3>抖音政策对照（点页面内的折叠区展开）</h3><p>用户提供的条款摘录可以作为检索线索；本页以本次核读的 2026-09-18 生效版<a href="https://www.douyin.com/draft/douyin_agreement/douyin_agreement_privacy.html?id=6773901168964798477">抖音隐私政策</a>为准，避免将不同版本或适用场景混同。1.2 列出浏览互动；1.5.1 描述推荐可能使用的类别与偏好预测；1.7 列出设备、IP、网络类型与日志；3.1.2 列有系统权限管理。截图、政策、采集日志和模型实现是不同证据层次。</p>
-    <h3>6–8 分钟 · 佐证展开</h3>
-    <ul>
-      <li>逐行讲表格，重点停在"对话内容本身"（高亮行）：技术手段藏住了，自己说出来了。接回小周：他的评论和搜索词，也是"自己说出来的"。</li>
-      <li>"另一个例子"讲情境完整性：同一份数据，用于安全审查和用于训练、广告是不同的情境。</li>
-      <li><b>使用时要注意</b>
-        <ul>
-          <li>语境：报告讲的是追查恶意使用者，不是说公司在逐个监看普通用户。说"能被看到什么"，不说"一定被看了什么"。</li>
-          <li>立场：案例来自 Anthropic 的调查和归因；涉及竞争对手的指控尤其可能有利益冲突。被点名实体的回应和独立证据需另行核查。说“Anthropic 的报告称”，不把其归因当作已独立证实的事实。</li>
-          <li>与本课的关系：报告点名的公司里包括 DeepSeek，而正式上课用的是 DeepSeek API。这正说明课程规则为什么写着"大模型实验不输入任何真实个人信息"（course-plan 6.5 节）。<b>是否在课上点名具体公司，需先与组委确认</b>；未确认前只说"一些模型公司"。</li>
-          <li>下方具体案例供讲师理解报告语境；是否展开国家背景可按课程需要选择，保持归因和证据边界。</li>
-        </ul>
-      </li>
-      <li>引文已对照原文（✅）：https://www.anthropic.com/threat-intelligence-report-september-2026</li>
-      <li>时间来源：小周活动压到 3 分钟、分母切换器 2 分钟、数字体检表 2 分钟。超时就只讲表格的高亮行和"回到小周"。</li>
-    </ul>
-    <h3>报告中的具体实体、用途与识别线索</h3>
-    <p>以下均为 <a href="https://www.anthropic.com/threat-intelligence-report-september-2026" target="_blank" rel="noopener">Anthropic 2026 年 9 月报告</a>的个案叙述（一手报告已核读；有关行为和身份归因尚未独立核验）。GTG 编号是 Anthropic 给行为者或活动使用的内部代号，并非司法认定的真实身份。报告选择的是值得注意的案例，不代表一般用户的使用情况。</p>
-    <ul>
-      <li><b>GTG-34001 · 影响力行动：</b>Anthropic 将三个账号分别关联到伊朗的伊斯兰文化与传播组织（ICCO）等机构；据称使用 Claude 制作宣传活动计划、虚拟身份和目标资料。报告说操作人员虽使用 VPN 和外国手机号，仍在对话中提到地点、机构和角色；公司又结合文件页脚及公开信息作归因。<b>对应页面：</b>对话内容本身可能成为识别线索。</li>
-      <li><b>GTG-14022 · 舆情监测：</b>Anthropic 称一个位于中国的行为者用 Claude 汇总文章、按政治敏感性分类并生成政府简报。它对“为政府客户工作的承包商”是<b>中等置信度</b>判断；对两组账号属于同一行为者是<b>高置信度</b>判断。其列出的线索包括简体中文、zh-CN、活动时间以及共享基础设施。<b>对应页面：</b>多种信号组合有助于归因，但任何单一线索都不能证明身份。</li>
-      <li><b>GTG-15001 · 交友应用：</b>Anthropic 称一家应用工作室使用 Claude 开发交友应用网络，并驱动假扮真人的聊天角色，诱导用户付费互动；报告还称它封禁了相关账号。<b>对应页面：</b>观察对话和系统使用方式可能帮助识别滥用，但报告也说欺骗及付费模式并非在每次对话内部都可见。</li>
-      <li><b>GTG-16002 / GTG-16001 · 对话转发与模型训练：</b>Anthropic 分别指称 Moonshot AI 和 DeepSeek 将部分用户请求转发给 Claude，并利用部分交互收集模型训练数据。报告明确说，对 Moonshot 是否通知用户并不知情；对 DeepSeek，报告判断相关用户<b>很可能</b>不知情。<b>对应页面：</b>用户输入的信息可能流向原先没有意识到的另一家公司；这些是 Anthropic 的指控，不等于已独立证实所有相关请求均被转发或用户均未同意。</li>
-      <li><b>GTG-16006 · 使用量：</b>Anthropic 将一项模型训练数据处理活动归因于智谱（Zhipu / Z.ai），称 2026 年 6 月的十天内记录了 770,609 次通过相关处理流程的交互。这个数字是<b>特定流程与时间窗口</b>下的计数，不代表所有用户都受到同样监测。</li>
-    </ul>
-    <p><b>课堂串联：</b>“这些是 Anthropic 声称发现的具体活动。留意它如何把账号、时间、设备和对话内容组合成线索；同时，报告能支持的是公司的观察与判断，不等于我们独立核验了被指控者的身份或行为。”</p>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://www.anthropic.com/threat-intelligence-report-september-2026" target="_blank" rel="noopener">Anthropic《威胁情报报告》2026 年 9 月（本页全部引文）</a></li>
-      <li><a href="https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/" target="_blank" rel="noopener">Nissenbaum 2004, Privacy as Contextual Integrity, Washington Law Review 79(1)</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/course-plan.md" target="_blank" rel="noopener">课程规则 course-plan.md 6.5 节</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 2c ============================================================ -->
@@ -602,86 +515,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p class="cite">McDonald &amp; Cranor 2008：中位数条款 2,514 词，按 250 词 / 分钟约 10 分钟一份；美国网民一年访问约 1,462 个不同网站；逐字读完约 244 小时 / 年，相当于每天 40 分钟。论文结论取"读"和"略读"的综合，约 201 小时 / 年。滑块按原始字数算出约 245 小时，论文把每份取整为 10 分钟，得 244 小时。</p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“单个线索看似普通，多个属性组合却可能缩小识别范围。”<br><b>引下页：</b>“数据被收集之后还要经过计算；接下来看看，同一个比例会怎样随分母改变。”</p>
-    <h3>8–10 分钟 · 再识别与"读不完的同意"</h3>
-    <ul>
-      <li>左边：先在"年龄"模式下勾 邮编、出生日期、性别，再让学员猜"加哪一项最快把人认出来"，现场勾选验证（职业、出门上班时间效果最明显）。再点"Weld 的例子"讲论文。</li>
-      <li><b>三项就够</b>：Golle 2006 用美国 1990、2000 年普查数据估计，凭邮编 + 性别 + 出生日期，约 61%、63% 的美国人能被唯一识别。课上的说法："只要三项，大约六成美国人就是独一无二的。"Rocher 的 99.98% 是<b>生成模型估计</b>，不是实际攻击的统计；作者据此质疑"脱敏后发布即可"。</li>
-      <li>接回小周和 AI 那一页：时区、语言、作息、所在城市，每一项单独看都不敏感，合在一起就是你。<b>最容易被认出来的，往往是本来就少数的人</b>（k 匿名的直觉，接 Data Justice）。</li>
-      <li>右边：先停在论文的设定（244 小时 / 年 ≈ 每天 40 分钟），再点"只算手机上的 60 个 App"。60 是讲师假设的数字，可以现场问学员手机上有多少个 App 再拖滑块。</li>
-      <li>论文单位是英文词。中文条款可以课前数一下抖音隐私政策的字数，按中文阅读速度换算后再拖滑块；未核对前不要说出"抖音条款要读 X 分钟"。</li>
-      <li>一句话：<b>"同意"在设计上就是读不完的。</b>这是 Day 2 知情同意讨论的入口。</li>
-      <li>超时：只讲左边，右边一句话带过"244 小时 / 年"。</li>
-    </ul>
-    <h3>六项组合：具体复算过程（2026-10-31）</h3>
-    <ol>
-      <li><b>原始数据：</b>Claude 的历史记录显示，数据下载自美国普查局 2023 年 ACS 1-year PUMS 马萨诸塞州个人文件；本次找回原始 CSV 并逐行读取，共 <b>73,126 条个人样本记录</b>。<a href="https://www2.census.gov/programs-surveys/acs/data/pums/2023/1-Year/csv_pma.zip">人口普查局原始下载</a>；<a href="data/acs-2023-pums-verification.md">本次复核记录及脚本</a>。文件与本地原 ZIP 的散列一致；本次未从官网重新下载比对散列。</li>
-      <li><b>取六项：</b>地区 <code>PUMA</code>、年龄 <code>AGEP</code>、性别 <code>SEX</code>、婚姻状况 <code>MAR</code>、公民身份 <code>CIT</code>、职业 <code>OCCP</code>；保留每条记录的原始字段值，空值按单独类别处理。地区是 PUMA，不是邮编；年龄不是完整出生日期。</li>
-      <li><b>一步一步数实际组合：</b>从同一批 73,126 条记录出发，依次加入下列字段；每一步都对已经选中的字段组合去重，而不是把每列类别数直接相乘。
-        <table><thead><tr><th>加入的字段</th><th>该字段在样本中的取值数</th><th>至此实际不同组合数</th></tr></thead><tbody>
-          <tr><td>PUMA 地区</td><td>54</td><td>54 组</td></tr>
-          <tr><td>＋ AGEP 年龄</td><td>92</td><td>4,938 组</td></tr>
-          <tr><td>＋ SEX 性别</td><td>2</td><td>9,677 组</td></tr>
-          <tr><td>＋ MAR 婚姻状况</td><td>5</td><td>19,792 组</td></tr>
-          <tr><td>＋ CIT 公民身份</td><td>5</td><td>28,139 组</td></tr>
-          <tr><td>＋ OCCP 职业</td><td>517（含一类空值）</td><td><b>57,020 组</b></td></tr>
-        </tbody></table>
-        <p>公式：实际组数 = 不同的 <code>(PUMA, AGEP, SEX, MAR, CIT, OCCP)</code> 六元组的数量。比如地区×年龄的理论组合上限是 54 × 92 = 4,968，但样本里实际只出现 4,938 种。把六列类别数相乘得到 54 × 92 × 2 × 5 × 5 × 517 = 128,422,800，只是所有取值的理论笛卡尔组合，不是实际组数；很多组合未出现，也不能假设属性独立或均匀。</p>
-      </li>
-      <li><b>按完全相同的六字段值分组：</b>73,126 条记录形成 <b>57,020 组</b>，其中 <b>50,635 组仅有一条记录</b>。每个单人组对应一个样本内没有相同六项组合的人。</li>
-      <li><b>计算：</b>50,635 ÷ 73,126 × 100% = <b>69.2435%（约 69.24%）</b>；平均同组人数（含自己）按 Σ(组人数²) ÷ 73,126 得 <b>2.30077（约 2.30）</b>。前者是样本内唯一比例；后者等于随机抽取一条样本记录后，其所在组的人数平均值。</li>
-      <li><b>与页面核对：</b>原 Claude 脚本对 15 个属性组合预计算并嵌入页面；本次用六项的原始字段元组重新分组，独立复核结果与预计算的 69.24% 和 2.30 一致。其他组合未逐一复核。</li>
-      <li><b>职业的具体取值：</b>当前样本有 <b>516 个非空 OCCP 代码</b>，另有 <b>25,955 条空值</b>。原脚本把空值当作一类，合计 517 种取值；空值不等于全部都是失业者。<a href="https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2023.pdf">2023 PUMS 数据字典</a></li>
-      <li><b>边界：</b>上述为未使用 PWGTP 权重的样本内统计；样本内唯一不等于全州唯一，也不等于真实再识别成功。另一个“完整出生日期”模式把随机日序号加在年龄后，是模拟而非真实生日，不可与本次年龄模式的复算混为一谈。</li>
-    </ol>
-    <h3>左边的数字是怎么算的</h3>
-    <ul>
-      <li><b>数据</b>：美国普查局 2023 年 ACS 1 年期公开微观样本（PUMS），马萨诸塞州个人文件与住户文件（按 SERIALNO 合并），共 73,126 人，约占全州人口 1%。</li>
-      <li><b>15 项属性是什么意思</b>（论文原文 → 我们用的 PUMS 变量 → 白话）：
-        <ul>
-          <li>邮编 → PUMA → 住在哪一区。公开数据把邮编粗化成约 10 万人一区，全州 54 个。</li>
-          <li>出生日期 → AGEP → 年龄（公开数据只给年龄，见下方“完整出生日期”模式）。</li>
-          <li>性别 → SEX。</li>
-          <li>子女数 → NOC → 同住的亲生子女有几个。</li>
-          <li>婚姻状况 → MAR → 已婚 / 丧偶 / 离婚 / 分居 / 从未结婚。</li>
-          <li>公民身份 → CIT → 美国本土出生 / 美属地区出生 / 父母是美国人但生在海外 / 入籍 / 不是公民。</li>
-          <li>雇佣类别 → COW → 给谁打工：私营公司、非营利机构、地方 / 州 / 联邦政府、自雇（注册或未注册公司）、家庭帮工无薪、失业。</li>
-          <li>职业 → OCCP → 516 个非空职业代码加一类空值，共 517 种取值。</li>
-          <li>房贷 → TEN → 住房是怎么来的：买房还在还贷 / 买房已还清 / 租房 / 不付租金住。</li>
-          <li>工作所在州 → POWSP → 在哪个州（或国外）上班，可以和住的州不同。</li>
-          <li>种族 → RAC1P → 8 类。</li>
-          <li>通勤同车人数（vehicle occupancy）→ JWRIP → 开车上班时车里一共几个人：独自开车算 1，和同事拼车算 2、3……</li>
-          <li>出门上班时间 → JWDP → 几点离开家去上班，按 5–30 分钟分段，约 150 段。</li>
-          <li>是否在学 → SCH → 过去 3 个月有没有上学：没有 / 公立学校或大学 / 私立学校、大学或在家上学。</li>
-          <li>家庭车辆数 → VEH → 家里有几辆车，0–6 辆以上。</li>
-        </ul>
-        不适用或没回答的（如不上班的人没有通勤信息，约一半人）算作单独一类，所以“不上班”本身也是一条线索。页面上把鼠标停在每个选项上也能看到对应变量。</li>
-      <li><b>能被唯一确定的人</b> = 按所选属性把 73,126 人分组，组里只有自己一个人的人数 ÷ 73,126。组合预计算后嵌入页面；本次仅对上述六项组合直接复算，其他组合尚未逐一复核。</li>
-      <li><b>平均每人有几个一模一样的人</b> = Σ(每组人数²) ÷ 73,126：随便挑一个人，和他所选属性全部相同的人数（含自己）的平均。</li>
-      <li><b>"完整出生日期"模式</b>：公开数据只有年龄。Rocher 等人的做法是"由年龄推得、月和日随机"，这里照做（固定随机种子，每人随机一个出生日）。所以这个模式下的出生日期是<b>模拟的</b>，不是真实生日。</li>
-      <li><b>几组参考数</b>（年龄模式）：地区 + 年龄 + 性别 0.5%；再加子女数 12.3%；再加职业 58.0%（地区 + 年龄 + 性别 + 职业）；15 项全选 91.5%。完整出生日期模式：地区 + 出生日期 + 性别 97.4%；15 项 99.96%。</li>
-      <li><b>要讲清的两点</b>：（1）普查局把邮编粗化成地区、生日粗化成年龄，正是为了降低再识别风险；切换两个模式就能看到"粒度"有多大作用。（2）这是<b>样本里</b>的唯一：7 万人的样本里唯一，不等于全州 700 万人里唯一，样本越小越容易"唯一"。Rocher 论文的贡献就是从样本推断全人口的唯一性，所以引用时用论文的 99.98%，页面上的数字只用来演示。</li>
-      <li><b>Weld 的例子</b>：按钮选中邮编、出生日期、性别、子女数，并切到完整出生日期模式，同时显示论文里关于 Weld 的四个数（77%、99.8%、79.4%、99.98%）。Weld 是公众人物，案例在论文里公开讨论；课上只讲方法，不讲病历内容。</li>
-      <li>补充（论文图 3c）：有 3 辆车或没有车的人，比有 2 辆车的人更难认出；住在小镇的人更容易被认出。<b>和多数人不一样，本身就更容易被认出来。</b></li>
-    </ul>
-    <h3>动态公式怎么讲</h3>
-    <p><b>先解释分组：</b>“按你勾选的属性，所有已选属性都相同的人放进同一组。多勾一项，原来的组就可能继续拆小。”</p>
-    <p><b>‘仅含 1 人的组数’是什么意思？</b>“就是只有一个人的组有多少个。每个这样的组都对应一个在样本里独一无二的人，所以单人组的组数，等于单人组里的人数。”因此，独一无二的比例＝单人组的人数 ÷ 总人数 × 100%。如果当前显示 66.9%，意思是在这 73,126 条样本记录中，约 66.9% 的人，其所选属性组合找不到第二个完全相同的人。这个比例随勾选变化，只描述样本内的组合唯一性，不等于识别出了真实姓名，也不能直接推断全州人口。</p>
-    <p><b>平均相似人数为什么要平方？</b>“因为我们是对每个人取平均，不是对每个组取平均。一组有 n 人，这 n 人每人的相似人数都是 n（含自己），这一组对总和的贡献就是 n × n＝n²。把各组贡献加起来，再除以总人数，就得到 Σ(每组人数²) ÷ 总人数。”平方来自逐人计数，不是在假设属性独立，也不是把概率相乘。</p>
-    <p><b>结果怎么读？</b>“若当前显示 1.53，从样本中等可能随机抽一个人，与他所选属性全部相同的人平均有 1.53 个，包含他自己；减去自己，平均还有 0.53 个同属性的人。”这是平均值，不表示某个人所在的组真的有小数个人。</p>
-    <p><b>最后提醒：</b>两个指标描述的是样本内的唯一与相似情况，不直接等于真实世界的识别成功率，也不同于广东页的 1/候选人数。78.0% 和 1.53 是用户当时界面的读数，讲课时以当前勾选结果为准；不从四舍五入后的百分比反推精确人数。</p>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6650473" target="_blank" rel="noopener">Rocher, Hendrickx &amp; de Montjoye 2019, Estimating the success of re-identifications in incomplete datasets using generative models, Nature Communications</a></li>
-      <li><a href="https://www.census.gov/programs-surveys/acs/microdata/access.html" target="_blank" rel="noopener">美国普查局 ACS PUMS 下载页（2023 年 1 年期，马萨诸塞州 csv_pma.zip / csv_hma.zip）</a></li>
-      <li><a href="https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2023.pdf" target="_blank" rel="noopener">2023 PUMS 数据字典（变量含义）</a></li>
-      <li><a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-019-10933-3/MediaObjects/41467_2019_10933_MOESM1_ESM.pdf" target="_blank" rel="noopener">Rocher et al. 2019 补充材料 (PDF)：15 个属性的完整列表（第 2 页）</a></li>
-      <li><a href="https://crypto.stanford.edu/~pgolle/papers/census.pdf" target="_blank" rel="noopener">Golle 2006, Revisiting the Uniqueness of Simple Demographics in the US Population</a></li>
-      <li><a href="https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf" target="_blank" rel="noopener">McDonald &amp; Cranor 2008, The Cost of Reading Privacy Policies, I/S: A Journal of Law and Policy（作者预印本，已核对 2,514 词、1,462 个网站、244 / 201 小时）</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/teasers.md" target="_blank" rel="noopener">teasers.md：k 匿名与准标识符的讲法</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 3 ============================================================ -->
@@ -709,31 +542,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </div>
   </div>
   <p class="cite" style="margin-top:10px">数据：广东省统计局 2022、2025 年统计公报；广东省人社厅 2022 年度统计公报；广东省人民政府网、深圳新闻网（2025 年高考）。完整演示见 <a href="https://claude.ai/artifact/MJVYvUeCdZ5Rr3wMyLrB2L" target="_blank" rel="noopener">广东升学流向图</a>。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“分子和分母的选择，会改变我们看到的比例。”<br><b>引下页：</b>“再把视线沿着升学数据往后移：本科普通批投档结果又可以怎样拆分？”</p>
-    <h3>10–12 分钟 · 分母切换器</h3>
-    <ul>
-      <li>问："2025 年广东上本科线的比例是多少？"依次点：高考考生（50.3%）→ 普高毕业生（50.0%）→ 这一届初中毕业生（27.6%）。<b>每个数字都对，只是分母不同。</b></li>
-      <li>为什么前两个几乎一样：巧合。高考普通类考生里有往届生，但不含艺术、体育类和春季高考，一进一出差不多抵消。可以顺口提："分母里有谁、没谁，要看口径说明。"</li>
-      <li>为什么用"同一届"：2022 年入学的普高生正常 2025 年毕业、参加高考。所以左图是 2022 年的数字，右边的比例是 2025 年的数字，指的是同一批人（考生里的往届生除外）。</li>
-      <li>左图：普高 56.3%、中职 26.2%，灰色斜线 17.5% 是<b>教育统计里看不到</b>的人。点"把技工院校加进来"（22.28 万），斜线几乎消失，只剩约 1%。<b>一个人有没有"被看见"，取决于他进了哪个部门的统计表。</b>这是给要点二留的钩子。技工院校也招往届生和高中毕业生，所以"只剩约 1%"是粗估。</li>
-      <li>理论 1 句：D'Ignazio &amp; Klein, <i>Data Feminism</i> 第 6 章 "The Numbers Don't Speak for Themselves"；Gebru et al., Datasheets for Datasets：每个数据集都应写清楚是谁、为什么、怎样收集的。</li>
-      <li>超时：跳过左图，口头给两个分母的数字（50% 和 28%）。</li>
-      <li>数字：初中毕业生 133.17 万、普高招生 74.91 万、中职招生 34.91 万（2022 年广东统计公报表 19，中职不含技工学校）；技工院校招生 22.28 万（广东人社厅 2022 年度公报）；2025 年普高毕业生 73.58 万（2025 年广东统计公报表 16）；2025 年高考普通类考生 732,408 人，本科线以上 368,240 人（物理 436 分 / 历史 464 分）。全部口径见 demos/gd-sankey.html 的数据表。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://stats.gd.gov.cn/tjgb/content/post_4146083.html" target="_blank" rel="noopener">广东省统计局《2022 年广东国民经济和社会发展统计公报》（表 19）</a></li>
-      <li><a href="https://hrss.gd.gov.cn/attachment/0/532/532081/4258071.pdf" target="_blank" rel="noopener">广东省人社厅《2022 年度人力资源和社会保障事业发展统计公报》（技工院校招生 22.28 万）</a></li>
-      <li><a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202307/t20230705_1067278.html" target="_blank" rel="noopener">教育部《2022 年全国教育事业发展统计公报》（中职"不包括……技工学校"的注释）</a></li>
-      <li><a href="https://stats.gd.gov.cn/tjgb/content/post_4876564.html" target="_blank" rel="noopener">广东省统计局《2025 年广东省国民经济和社会发展统计公报》（表 16，普高毕业生）</a></li>
-      <li><a href="https://www.gd.gov.cn/gdywdt/bmdt/content/post_4734513.html" target="_blank" rel="noopener">广东省人民政府网：2025 年本科线以上人数</a></li>
-      <li><a href="https://www.sznews.com/news/content/2025-06/27/content_31612392.htm" target="_blank" rel="noopener">深圳新闻网：2025 年高考普通类考生人数</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/demos/gd-sankey.html" target="_blank" rel="noopener">全部数字与口径：demos/gd-sankey.html</a></li>
-      <li><a href="https://data-feminism.mitpress.mit.edu/" target="_blank" rel="noopener">D'Ignazio & Klein 2020, Data Feminism 第 6 章（开放全文）</a></li>
-      <li><a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener">Gebru et al., Datasheets for Datasets</a></li>
-    </ul>
-  </aside>
 </section>
 
 <section class="slide gutter" data-part="1" data-t="+" data-title="升学图延伸：本科投档到院校类型">
@@ -747,8 +555,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   <div class="scroll-x"><svg id="eduExtension" viewBox="0 0 1120 550" role="img" aria-label="广东2025物理与历史普通本科批投档流向"></svg></div>
   <p class="muted">所有节点占比均以 <b>74.91 万人</b>为分母。虚线连接跨年汇总，实线展开本轮投档；不是同一批学生的逐人追踪。</p>
   <p class="cite">来源：<a href="https://eea.gd.gov.cn/attachment/0/585/585886/4746786.pdf" target="_blank" rel="noopener">物理类</a> · <a href="https://eea.gd.gov.cn/attachment/0/585/585885/4746781.pdf" target="_blank" rel="noopener">历史类</a> · <a href="https://www.gd.gov.cn/gdywdt/bmdt/content/post_4734513.html">省政府转载南方日报</a> · <a href="https://fzgh.upc.edu.cn/2018/0227/c7540a131858/page.psp">211</a> · <a href="https://zhshw.nwsuaf.edu.cn/zszn/bkzn/347950_mobile.htm">985</a></p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“刚才看到不同阶段的汇总数据，不能把它们直接当作同一群人的完整轨迹。”<br><b>引下页：</b>“接下来换一个问题：如果逐步增加身份线索，候选范围会怎样变化？”</p><h3>原升学Sankey继续往右走：物理＋历史</h3><p>默认两类合计：普通类考生732408，本科线上368240，本轮本科普通批投档284037。物理440208/276586/218024；历史292200/91654/66013。这三个数分属考生成绩分布和当轮投档统计，不作为个体去向的完整追踪。</p><p>原“未在本表投档226187”=292200−66013，混合了未达线、可能提前批等通道已录取、当轮未投档等情况，已从图中撤去。不能说这些人没上大学。考生与上线数在上方显示，Sankey以2022普高招生749100为固定基数，2022→2025只用虚线连接跨年汇总，不绘制749100−投档人数的残差去向。节点占比=对应节点人数÷749100×100%，不是队列升学概率。</p><p>院校类型：物理985为10485，211非985为11717，其他195822；历史1760/3302/60951。合计12245/15019/256773，三项总和284037；211含985为27264。物理3503行、历史1637行逐行分类CSV可下载。原表一手已核验，名单采用高校转载、二手已核验，分类人数为推导。</p><p>包括原表地方专项、中外合作及校区；独立学院不继承母校类别。不是全年最终录取，不是一本人数。2022到2025的虚箭头只对齐阶段，高考中含往届生，不是完整个体追踪。广东报考维度与下一页广东上网人口维度分开。</p><p>详见data/gd-identity-estimation.md及两科classified.csv。</p><h3>来源、口径与核验记录（讲师）</h3><p class="cite">“其他本科”按专业组投档最低分拆分：物理特控线 <b>534 分</b>、历史 <b>557 分</b>。人数为对应组的投档人数合计；低门槛组也可能招到高分考生，不代表学生个人分数或一本／二本身份。<a href="https://szeb.sz.gov.cn/szzkw/qt/tzgg/content/post_12245774.html" target="_blank" rel="noopener">省招生委员会分数线通知（深圳招考办刊载）</a> · <a href="data/gd-2025-placement-thresholds.csv">逐组最低分与拆分明细</a></p><p class="cite">一手原表：考试院 <a href="https://eea.gd.gov.cn/attachment/0/585/585886/4746786.pdf" target="_blank" rel="noopener">物理类</a>、<a href="https://eea.gd.gov.cn/attachment/0/585/585885/4746781.pdf" target="_blank" rel="noopener">历史类</a>。考生与上线数二手已核验：<a href="https://www.gd.gov.cn/gdywdt/bmdt/content/post_4734513.html">省政府转载南方日报</a>。名单二手已核验：<a href="https://fzgh.upc.edu.cn/2018/0227/c7540a131858/page.psp">211</a>、<a href="https://zhshw.nwsuaf.edu.cn/zszn/bkzn/347950_mobile.htm">985</a>；分类数为派生加总。逐行数据：<a href="data/gd-2025-physics-placement-classified.csv">物理 CSV</a>、<a href="data/gd-2025-history-placement-classified.csv">历史 CSV</a>。</p></aside>
 </section>
 
 <section class="slide gutter" data-part="1" data-t="+" data-title="身份线索：固定广东人口分母">
@@ -776,8 +582,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p class="cite">人口／普及率：二手已核验，<a href="https://gdca.miit.gov.cn/xwdt/gzdt/art/2025/art_6c6a9942a5d148ad9fcb6069860ea377.html" target="_blank" rel="noopener">广东通信管理局</a> · <a href="https://www.miit.gov.cn/xwfb/mtbd/wzbd/art/2025/art_662f674e6c37473686ec84eb8923abce.html" target="_blank" rel="noopener">工信部转载 CNNIC</a>。211 身份与在粤校区：<a href="https://www.scnu.edu.cn/a/20161025/1.html?menu_id=10988" target="_blank" rel="noopener">学校简介，一手已核验</a>。</p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“线索能帮助收窄范围，但不同数据之间的对应关系也需要证据。”<br><b>引下页：</b>“遇到一个数字，我们可以用一张体检表，系统检查它从哪里来、能说明什么。”</p><h3>固定分母下的线索占比，不是识别成功率</h3><p>本页按用户要求统一以广东人口127800000为分母。广东IP阶段：127800000×上网普及率代理；学校阶段：8007；性别阶段：女性4458或男性3549。后一阶段已经额外限定2025级本科新生，不能称为所有华师本科在读生。性别直接用供图人数，不把比例乘31000，不假设性别与IP独立。</p><p>第一步使用省内网民作为IP规模代理；后两步以这届新生全员为在粤常住、日常上网的人群作近似。这些是情景估算条件，未由IP交叉表验证。若不接受这些条件，就只能保留学校和性别人数，实际IP联合比例留空。跨年比较也不能视作同一时点的随机抽样概率。</p><p>供图合计14838=8007+6831；本科4458+3549=8007；研究生4166+2665=6831。页面只使用本科口径。供图正文已核读，原发布方及日期待核验；本次找到2025-09-23第三方转载用于定位2025级，未取得官方原发布，不将其升级为官方核验。<a href="https://app.gaokaozhitongche.com/newsguide/h/lGQpVoVg">转载定位材料</a>。详见data/gd-identity-estimation.md本轮更新。</p></aside>
 </section>
 
 <!-- 4 ============================================================ -->
@@ -802,23 +606,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p class="muted">下一页以“外卖平台越来越压榨骑手”为例，展开六个步骤。</p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“从分母到比较条件，我们已经看到读懂数字要问的不止一个问题。”<br><b>引下页：</b>“接下来试着把这些问题用起来：怎样把一个观点变成可以检验的研究问题？”</p>
-    <h3>12–13 分钟 · 数字体检表八问</h3>
-    <ul>
-      <li>八问：来源、定义、分母、范围、方法、不确定性、可比性、解释。时间紧时可先选分母、范围与解释展开讨论。</li>
-      <li>右侧预告下一页的研究方法六步；骑手例子是研究问题的写法，并非对现实情况的实证结论。</li>
-      <li>时间够可以让学员在聊天区改写一句："女性看病时更容易被忽视。"（下一页的 VIRGO 就是研究者的写法。）时间不够直接翻页。</li>
-      <li>过渡：“接下来我们会看到，数据不仅有记录，也有缺席。”</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://www.gd.gov.cn/gdywdt/bmdt/content/post_4734513.html" target="_blank" rel="noopener">广东省人民政府网：2025 年本科线以上人数（物理 276,586 / 历史 91,654）</a></li>
-      <li><a href="https://www.sznews.com/news/content/2025-06/27/content_31612392.htm" target="_blank" rel="noopener">深圳新闻网：考生人数（物理 440,208 / 历史 292,200）</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/demos/gd-sankey.html" target="_blank" rel="noopener">本科批投档 28.40 万等口径：demos/gd-sankey.html</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/methods-five-steps.md" target="_blank" rel="noopener">研究五步法 methods-five-steps.md</a></li>
-    </ul>
-  </aside>
 </section>
 
 
@@ -840,8 +627,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </div>
   </div>
   <p class="cite" style="margin-top:12px">这是研究设计的例子，尚未给出数据或研究结论；观察到差异本身不能直接证明促销导致了差异。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“定义、比较和数据来源，会决定一个研究问题能回答什么。”<br><b>引下页：</b>“还有更基本的一问：如果一些人或经历没有被记录，我们又能看到什么？”</p><h3>从观点到可检验的预测</h3><p>“压榨”涉及价值判断，净收入只是可能的经验指标之一，不能把它等同于概念的全部。先界定收入、成本和工作时间，再确定比较对象与记录获取方式；促销日与非促销日可能在需求、天气和骑手构成等方面不同，这些是需要研究的潜在混淆因素，并非已确认的本案例事实。</p><p>H₀ 和 H₁ 是关于所定义总体平均值的待检验命题。统计结果不能单独证明原始价值判断；对等单时间、支出、缺失和样本选择的定义会影响结论。可与上一页八问一起使用。</p><p class="cite">项目背景：<a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/methods-five-steps.md">研究方法材料</a>；本页六步根据课堂需求组织。</p></aside>
 </section>
 
 <!-- 5 ============================================================ -->
@@ -864,27 +649,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       </ul>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“数据中的缺席有不同原因，也可能是为了保护当事人。”<br><b>引下页：</b>“下面用几个例子辨认：一个人是在什么环节变得看不见的？”</p>
-    <h3>13–15 分钟 · 理论</h3>
-    <ul>
-      <li>开头一句接上页：记录会留下线索；同时，有些人或经历可能没有被纳入数据。</li>
-      <li><b>资源不足：</b>缺少经费、人手、技术或持续收集的能力。</li>
-      <li><b>没有纳入统计范围：</b>调查没有覆盖某些群体，或者分类不够细，无法单独呈现他们的情况。</li>
-      <li><b>缺少制度支持与协调：</b>相关议题没有明确的统计职责，或数据分散在不同部门，难以整合和使用。</li>
-      <li><b>收集可能带来风险：</b>有些人担心被识别、监视或歧视，可能不愿提供信息；在某些情境下，不收集也是一种保护。</li>
-      <li>以上四项为课堂归纳，不是联合国原文的统一分类；具体缺失原因需要个案核查。下一页用分类小测把“看不见”拆成三种。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://data-feminism.mitpress.mit.edu/" target="_blank" rel="noopener">D'Ignazio & Klein 2020, Data Feminism 第 4 章 "What Gets Counted Counts"</a></li>
-      <li><a href="https://mitpress.mit.edu/9780262522953/sorting-things-out/" target="_blank" rel="noopener">Bowker & Star 1999, Sorting Things Out, MIT Press</a></li>
-      <li><a href="https://unstats.un.org/UNSDWebsite/statcom/session_55/documents/BG-3k-Results_of_the_Global_Survey_on_Gender_Statistics_2022_FINAL-E.pdf" target="_blank" rel="noopener">联合国统计司：2022 年全球性别统计调查报告，第 17 页（资源、制度与协调）</a>；一手报告已核读，汇总 107 国统计机构答卷。</li>
-      <li><a href="https://unstats.un.org/UNSDWebsite/statcom/session_55/documents/BG-3j-FoC-WS1-E.pdf" target="_blank" rel="noopener">联合国统计委员会社会统计工作文件，第 14 页（覆盖范围与资源）</a>；一手工作文件已核读。</li>
-      <li><a href="https://id4d.worldbank.org/guide/assess-risks" target="_blank" rel="noopener">世界银行：身份系统中的排除和隐私风险</a>；一手指南已核读，适用身份系统。</li>
-      <li><a href="https://github.com/MimiOnuoha/missing-datasets" target="_blank" rel="noopener">Onuoha, The Library of Missing Datasets</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 6 ============================================================ -->
@@ -898,29 +662,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   </div>
   <div class="qcards" id="quiz"></div>
   <p style="margin-top:14px"><b>三种情况的研究方法不同。</b>被误读可以用现有数据做比较；没被计数、被计错类别时，<mark>表格里没有的类别，插补也插不出来</mark>。要先做质性研究，弄清楚该问谁、问什么（探索性序列设计）。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“看不见既可能来自没有纳入，也可能来自分类方式。”<br><b>引下页：</b>“下面聚焦后一种：当一条标准线用于分类，它是为谁画的？”</p>
-    <h3>15–19 分钟 · 分类小测</h3>
-    <ul>
-      <li>请学员在聊天区打 A/B/C，讲师再点。每张卡 30 秒；再次点击已选选项可撤销，也可以直接改选其他选项。</li>
-      <li>DHS：只访问 15–49 岁女性，因为最初为计划生育设计（HelpAge 政策简报，课前核对）。</li>
-      <li>VIRGO（已对照摘要）：Lichtman et al., <i>Circulation</i>, 2018，美国 103 家医院 18–55 岁心梗住院患者（女 2,009、男 976）。胸痛是两性的主要症状（女 87.0%、男 89.5%）。入院前曾因类似症状就医的（女 29.5%、男 22.1%）中，53% 的女性、37% 的男性说医生认为"不是心脏问题"。注意分母是"之前就过医的人"。</li>
-      <li>广东约 23 万人的卡片回扣"三个分母"那页的灰色斜线；技工院校由人社部门统计，不在教育统计里。</li>
-      <li>被删除的帖子：非随机缺失，缺的恰恰是平台认为最"有问题"的那部分（附加页有研究方法）。</li>
-      <li>最后读底部的方法论一句。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://www.helpage.org/news/lack-of-data-renders-older-women-invisible-in-the-face-of-violence-and-discrimination-says-helpage-international/" target="_blank" rel="noopener">DHS 只访问 15–49 岁女性：HelpAge 新闻稿</a></li>
-      <li><a href="https://www.helpage.org/silo/files/violence-against-older-women.pdf" target="_blank" rel="noopener">HelpAge 政策简报 Violence against older women (PDF)</a></li>
-      <li><a href="https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/questionnaires-and-instructions/questionnaires/2020-informational-questionnaire-english_DI-Q1.pdf" target="_blank" rel="noopener">美国 2020 年人口普查问卷样本 (PDF)</a></li>
-      <li><a href="https://doi.org/10.1161/CIRCULATIONAHA.117.031650" target="_blank" rel="noopener">VIRGO：Lichtman et al. 2018, Circulation 137:781（53% / 37% 在摘要结果部分）</a></li>
-      <li><a href="https://resolve.cambridge.org/core/journals/law-and-social-inquiry/article/opening-the-gender-box-legibility-dilemmas-and-gender-data-collection-on-us-state-government-forms/2B7CDE44851054E01F94CD6BFF5C713D" target="_blank" rel="noopener">B 类延伸阅读：Waldman, Opening the Gender Box（美国州政府表格的性别类别）</a></li>
-      <li><a href="https://stats.gd.gov.cn/tjgb/content/post_4146083.html" target="_blank" rel="noopener">广东 2022 年统计公报表 19（约 23 万差额的计算口径）</a></li>
-      <li><a href="https://firstmonday.org/ojs/index.php/fm/article/view/3943" target="_blank" rel="noopener">被删除帖子：Bamman, O'Connor & Smith 2012, First Monday</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/missing-data-detective-samples.md" target="_blank" rel="noopener">缺失数据侦探样本 missing-data-detective-samples.md</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 7 ============================================================ -->
@@ -952,43 +693,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p><b>2. 问题不只在测量误差，还在于数字被如何使用。</b></p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“一条 BMI 界限可能把不同的身体归进同一类。”<br><b>引下页：</b>“如果一个数字进一步被用于作出决定，后果会是什么？我们看 Robo-debt。”</p>
-    <h3>标准与分类 · BMI</h3>
-    <p><b>BMI 适用年龄与判读：</b>本页展示的 WHO 25 / 30 和中国 24 / 28 是<b>成人分类线</b>，不直接套用于儿童。儿童与青少年也可计算 BMI（体重 kg ÷ 身高 m²），但仍在生长，须按年龄和性别对应的生长参考曲线解释。WHO 对 5–19 岁使用 BMI-for-age：超过参考中位数 1 个标准差为超重，超过 2 个标准差为肥胖；对 5 岁以下儿童，WHO 的超重、肥胖定义使用身高别体重。不同机构的年龄衔接并不完全相同：美国 CDC 的儿童青少年 BMI 计算器用于 2–19 岁，成人计算器用于 20 岁及以上。BMI 是评估的一部分，个人健康判断还需结合其他信息。<a href="https://www.who.int/en/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO 肥胖与超重定义</a>；<a href="https://www.who.int/toolkits/growth-reference-data-for-5to19-years/indicators/bmi-for-age" target="_blank" rel="noopener">WHO 5–19 岁 BMI 生长参考</a>；<a href="https://www.cdc.gov/bmi/child-teen-calculator/" target="_blank" rel="noopener">CDC 儿童青少年计算器</a>；<a href="https://wsbz.nhc.gov.cn/wsbzw/upload/news/0c786e8e45394fdb9e471f02bf48cbcc.pdf" target="_blank" rel="noopener">中国《成人体重判定》</a>。以上一手资料已核读；不同标准的年龄范围和用途应分别解释。</p>
-    <ul>
-      <li><b>BMI（约 1 分钟）</b>：拖身高、体重，停在 170 cm、70 kg（BMI 24.2）：按世卫国际标准"正常"，按中国标准"超重"，按世卫亚洲行动点"风险升高"。<b>同一个人，换一条线就换一个类别。</b>再讲左边的来历：一个描述人群的统计量，用男性数据命名，后来变成给每个人下诊断的线，之后才陆续加了分人群的线和腰围。</li>
-      <li>BMI 的说法边界：凯特勒的本意是描述人群（Eknoyan 2008）；基斯 1972 年的数据只有男性（论文摘要）。网上常说"基斯明确说 BMI 不适合个人诊断"，这句我没能在原文里核实到，课上不要这样引用。世卫 2004 年的专家组<b>没有</b>改国际标准，只是加了供各国参考的行动点（23、27.5、32.5、37.5）。</li>
-      <li><b>Keys 1972 的样本：不是只有欧洲男性。</b>原文包含 12 个男性样本组，来自<b>美国、芬兰、意大利、日本和南非</b>；包括日本农民和渔民、芬兰及意大利地区居民、美国铁路职工，以及南非开普敦的男性职工。原文强调南非样本不具代表性；所有样本均为男性，不能视为五国全民的代表样本。<a href="https://eurekamag.com/research/000/115/000115160.pdf" target="_blank" rel="noopener">Keys 等 1972 原文，第 334–335 页及摘要</a>。<b>人数核验：</b>论文摘要写 7,424 人，正文表格前写 7,426 人；原文内部数字不一致，所以页面采用“约 7,400 人”，不把任何一个数字当作已确定总数。此研究比较身高体重指标，并非 WHO 25 / 30 界限的单一制定样本。</li>
-      <li><b>WHO 25 / 30 的依据：</b>WHO 2000 年报告第 8–9 页写明，分类与 WHO 1995 年方案一致，主要依据 BMI 与死亡率的关联；统一分界也便于比较人群。它是基于既有证据的专家分类，并非一项有单一样本量的原始实验。25 / 30 是成人分类线，不应套用于所有年龄，也不意味着跨过界限健康风险突然跳变。<a href="https://iris.who.int/bitstream/handle/10665/42330/WHO_TRS_894.pdf?sequence=1#page=20" target="_blank" rel="noopener">WHO 2000 原报告，第 8–9 页</a></li>
-      <li><b>WHO 是怎么得出分类的？</b>这是一份专家咨询报告，综合既有流行病学证据，不是新招募一批人做实验、用一个公式算出 25 和 30。报告沿用 1995 年 WHO 成人分类，以 BMI 与死亡率的关联为主要依据；统一分界也有利于不同人群和不同时期作比较。2000 年版本另外细分 35–39.9，理由是 BMI 高于 35 时管理方案有所不同。报告没有提供能从单一数据集精确重现 25 / 30 的计算式或统一样本量。<a href="https://iris.who.int/bitstream/handle/10665/42330/WHO_TRS_894.pdf?sequence=1#page=20" target="_blank" rel="noopener">WHO 2000，§2.3，第 8–9 页（一手已核读）</a></li>
-      <li><b>报告使用的研究例子，不是“制定标准的唯一研究”：</b>WHO 第 44–45 页引用 Manson 等 1995 年护士健康研究的 BMI 与死亡率关系图。该前瞻性队列分析纳入 115,195 名美国注册护士，1976 年提供身高、体重和吸烟等问卷数据，跟踪死亡至 1992 年；研究比较不同 BMI 组的死亡率，并考察吸烟和既有疾病等因素。原论文基于一个 249 人子样本估计，队列约 98% 为白人；WHO 也提示中年职业女性不能代表所有人群。这项观察研究支持讨论群体关联，不能单独证明个人因果关系，也不是 25 / 30 的全部来源。<a href="https://www.nejm.org/doi/full/10.1056/NEJM199509143331101" target="_blank" rel="noopener">Manson 等 1995 原论文（方法）</a>；<a href="https://iris.who.int/bitstream/handle/10665/42330/WHO_TRS_894.pdf?sequence=1#page=57" target="_blank" rel="noopener">WHO 2000，图 4.2</a></li>
-      <li><b>更早的界限怎么挑选？</b>历史研究转引 WHO 1995 年报告称，专家当时主要目测 BMI 与死亡率关系，认为 30 位于曲线弯折附近；本次尚未直接核读 1995 年报告第 313 页的相关段落，因此这一方法属于<b>二手已核读、一手待核验</b>，也不能据此还原一个被验证的最优界限。<a href="https://www.research.ed.ac.uk/files/14658708/FLETCHER_Defining_an_Epidemic.pdf" target="_blank" rel="noopener">Fletcher 2014 历史研究</a>；<a href="https://iris.who.int/bitstream/handle/10665/37003/WHO_TRS_854.pdf?sequence=1" target="_blank" rel="noopener">WHO 1995 原报告</a>。</li>
-      <li><b>谁把 BMI 用于肥胖分类？</b>不宜断言某个人是历史上绝对的“第一个”。<b>1972，Keys 等</b>比较身高体重指标与体脂测量，将体重除以身高平方命名为 BMI；他们认为 BMI 可作为相对肥胖的指标，但并未在这项研究中定出今天的 25 / 30 国际界限。<a href="https://eurekamag.com/research/000/115/000115160.pdf" target="_blank" rel="noopener">Keys 等 1972 原文，第 339–340 页（一手已核读）</a>。</li>
-      <li><b>1978，George Bray：</b>后来的学术综述将他列为早期使用 BMI 分界进行肥胖分类的研究者之一，称其提出 BMI &gt; 30 为肥胖。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11611441/" target="_blank" rel="noopener">Heymsfield 等历史综述（二手已核读）</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/711370/" target="_blank" rel="noopener">Bray 1978 论文摘要（一手摘要已核读）</a>未列出该界限，论文内原始图表尚待核验。</li>
-      <li><b>1981，John Garrow：</b>历史资料称他提出了以 25、30、40 等 BMI 值划分肥胖程度的方案；1981 年原书尚未核读。<a href="https://www.bmj.com/content/bmj/291/6496/655.full.pdf" target="_blank" rel="noopener">Truswell，BMJ 1985，第 657 页（一手已核读）</a>已将 BMI 30 作为肥胖起点，并注明其表格部分依据 Garrow 1981 年著作及英国皇家医学院报告。随后 WHO 在 1995—2000 年通过专家报告推进成人分类的国际统一，见上一条。</li>
-      <li>过渡到要点三："这一页里，一条线决定了谁算病人。接下来看：一个数字被直接拿来做决定时，会发生什么？"</li>
-    </ul>
-    <h3>BMI、肥胖诊断与减肥：研究发现和英文原文</h3>
-    <p><b>讲述切入：</b>值得追问的不是“想减肥的人用 BMI 是不是错的”，而是：当一个原本用于分类和风险筛查的数字，被当作判断个人是否患病、是否健康、或减肥是否安全的唯一答案时，我们漏掉了什么？以下是已核读的一手研究或研究者本人发表的系统综述；原文为简短摘录，链接可查看论文。</p>
-    <ul>
-      <li><b>诊断建议：不能仅凭一条线判断临床疾病。</b>Rubino 等，2025，<i>The Lancet Diabetes &amp; Endocrinology</i>，专家委员会共识：BMI 不能区分脂肪和肌肉，也不能直接显示器官功能；委员会建议大多数情况下用腰围等人体测量或直接体脂测量，确认脂肪过多，再结合器官功能或日常活动受限情况评估“临床肥胖”。BMI 大于 40 时，委员会认为实践中可以假定脂肪过多，无需额外确认，但仍需临床评估，不能自动等同于临床肥胖。<b>这是委员会提出的诊断框架，并非所有机构已经统一采用的标准。</b><br>英文原文：“Current BMI-based measures of obesity can both underestimate and overestimate adiposity …”（基于 BMI 的肥胖测量既可能低估，也可能高估脂肪过多。）<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11870235/" target="_blank" rel="noopener">论文全文</a></li>
-      <li><b>漏掉的人：BMI 达不到门槛，不等于体脂一定不高。</b>Okorodudu 等，2010，<i>International Journal of Obesity</i>，系统综述与荟萃分析：纳入 25 篇研究、32 个样本，共 31,968 人，以身体成分测量的体脂百分比作为参照。常用 BMI 门槛识别高体脂的合并敏感度为 50%（95% 置信区间 43%–57%），特异度为 90%（86%–94%）。各研究差异很大；这是在研究所用体脂参照标准下的汇总结果，<b>不是说所有肥胖诊断都错了一半</b>，高体脂也不自动等于临床疾病。<br>英文原文：“high specificity, but low sensitivity to identify adiposity”（特异度高，但识别脂肪过多的敏感度低）。<a href="https://pubmed.ncbi.nlm.nih.gov/20125098/" target="_blank" rel="noopener">论文摘要及期刊链接</a></li>
-      <li><b>被一概而论的人：BMI 类别不等于完整健康状况。</b>Tomiyama 等，2016，<i>International Journal of Obesity</i>：分析美国 NHANES 2005–2012 年的 40,420 名成年人，按研究中的多项心代谢指标定义，约 29% 的 BMI 肥胖组处于心代谢健康状态，而 BMI 正常组中超过 30% 处于心代谢不健康状态。这是一次横断面研究，对应特定指标与时间点，不能说明这些人将来没有风险，也不能否定 BMI 与群体健康风险之间的关联。<br>英文原文：“over 30% of normal weight individuals were cardiometabolically unhealthy.”（正常体重组中超过 30% 的人心代谢指标不健康。）<a href="https://pubmed.ncbi.nlm.nih.gov/26841729/" target="_blank" rel="noopener">论文及全文链接</a></li>
-      <li><b>减肥时容易忽略的风险：BMI 正常不代表快速减重一定安全。</b>Garber 等，2019，<i>Pediatrics</i>：研究 116 名因限制性饮食障碍住院的 12–24 岁患者；在入院数据中，不论入院体重如何，较快的体重下降与较低心率有关。临床评估因此也应关注体重变化史和营养状况。这是特定住院患者的观察性分析，<b>不能推广为所有减肥者的风险比例，也不能据此断言 BMI 导致饮食障碍</b>。<br>英文原文：“Weight history was independently associated with markers of malnutrition”（体重变化史与营养不良指标独立相关）。<a href="https://pubmed.ncbi.nlm.nih.gov/31694978/" target="_blank" rel="noopener">论文及全文链接</a></li>
-    </ul>
-    <p><b>讲师提醒：</b>腰围属于间接的人体测量，并非直接测量体脂。应按上面的框架讲清 BMI &gt; 40 的例外，以及脂肪过多与临床肥胖的区别。</p>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://doi.org/10.1093/ndt/gfm517" target="_blank" rel="noopener">Eknoyan 2008, Adolphe Quetelet (1796–1874): the average man and indices of obesity, Nephrol Dial Transplant 23:47（BMI 的人口统计本意）</a></li>
-      <li><a href="https://doi.org/10.1093/ije/dyu058" target="_blank" rel="noopener">Keys et al. 1972, Indices of relative weight and obesity（IJE 2014 重刊；约 7,400 名男性、5 国，原文总数有出入）</a></li>
-      <li><a href="https://doi.org/10.1016/S0140-6736(03)15268-3" target="_blank" rel="noopener">WHO Expert Consultation 2004, Appropriate body-mass index for Asian populations, Lancet 363:157（23 / 27.5）</a></li>
-      <li><a href="https://wsbz.nhc.gov.cn/wsbzw/upload/news/0c786e8e45394fdb9e471f02bf48cbcc.pdf" target="_blank" rel="noopener">WS/T 428-2013《成人体重判定》（24 / 28）</a></li>
-      <li><a href="https://doi.org/10.1016/S2213-8587(24)00316-4" target="_blank" rel="noopener">Rubino et al. 2025, Lancet Diabetes & Endocrinology Commission on clinical obesity</a></li>
-      <li><a href="https://doi.org/10.1056/NEJM199107253250408" target="_blank" rel="noopener">Healy 1991, The Yentl syndrome, NEJM 325:274</a></li>
-      <li><a href="https://www.womenshealth.gov/node/994" target="_blank" rel="noopener">womenshealth.gov：女性与临床研究的历史（延伸）</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 9 ============================================================ -->
@@ -1006,24 +710,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   </div>
   <div class="robo-detail" id="roboDetail" aria-live="polite"><h3>2015 · 政府想省钱</h3><p>政府想追回多发的福利，并用自动化减少人工审核。方案开始试点；相关预算预计一揽子措施五年节省 17 亿澳元，这是预测，不是实际节省。</p></div>
   <p class="cite" style="margin-top:10px">点击年份查看事件 · <a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf#page=29" target="_blank" rel="noopener">皇家调查委员会报告：方案与时间线</a> · <a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case" target="_blank" rel="noopener">Victoria Legal Aid：Amato 案通俗说明</a> · <a href="https://www.bbc.com/news/world-australia-66130105" target="_blank" rel="noopener">BBC：调查结果与当事人经历</a></p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“从分类走到决定，关键是看机构怎样使用数据、谁承担解释的责任。”<br><b>引下页：</b>“接下来用一道手算题，体验收入平均法会怎样影响计算。”</p><h3>从预算到个人：Robo-debt</h3>
-    <h3>Robo-debt 之前：福利怎么发、怎么核查？</h3>
-    <ol>
-      <li><b>发放：</b>对于 Newstart、Austudy、Youth Allowance 等涉及收入审查的福利，领取者须申报每两周的收入；Centrelink 据此计算相应期间的福利金额。不是所有福利都使用完全相同的申报与核算规则。<a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case" target="_blank" rel="noopener">Victoria Legal Aid：Robo-debt 案件说明</a>。</li>
-      <li><b>事后发现差异：</b>Centrelink 在方案之前已经将申报记录与澳大利亚税务局（ATO）取得的雇主 PAYG 收入数据进行比对，筛选需要核查的差异；<b>有差异只是核查线索，并不自动等于欠款</b>。例如同一雇主的商号与公司名不同，也可能造成表面上的不匹配。<a href="https://www.monash.edu/__data/assets/pdf_file/0007/3365503/report_of-the-royal-commission-into-the-robodebt-scheme.pdf" target="_blank" rel="noopener">皇家调查委员会报告第 474 页，2.1 节</a>。</li>
-      <li><b>工作人员调查：</b>方案之前，合规工作人员先人工查看记录，能解释的差异就更新记录；不能解释时联系领取者，请其说明或提供材料。如果领取者没有回应，报告记载工作人员会联系已列出的雇主索取包括工资单在内的信息；Victoria Legal Aid 说明也可能联系银行，以取得各个两周期间收入的证据。<a href="https://www.monash.edu/__data/assets/pdf_file/0007/3365503/report_of-the-royal-commission-into-the-robodebt-scheme.pdf" target="_blank" rel="noopener">皇家调查报告第 474–475 页</a>；<a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case" target="_blank" rel="noopener">Victoria Legal Aid 案件说明</a>。</li>
-      <li><b>计算及例外：</b>工作人员人工计算是否多发及欠款。皇家调查报告记录的旧流程中，收入平均数据只在尝试各种方式取得实际收入信息之后才可能使用；调查委员会另认定，并不存在已建立的做法：仅因领取者未回应，就单靠平均值举债。因此不要说“以前从来不用平均”，也不要把流程描述为每案绝不出错。<a href="https://www.monash.edu/__data/assets/pdf_file/0007/3365503/report_of-the-royal-commission-into-the-robodebt-scheme.pdf" target="_blank" rel="noopener">皇家调查报告第 475 页及对既有做法的认定</a>。</li>
-    </ol>
-    <p><b>和 Robo-debt 的区别：</b>数据比对和两周申报不是新发明。方案先在 2015 年试点，后来经历不同阶段；在线合规（OCI）阶段减少了事前人工调查，特定情况下在领取者未回应或未提供充分信息时使用平均收入自动计算并发出债务通知。并非每个阶段、每个案件都完全没有工作人员参与。<a href="https://www.monash.edu/__data/assets/pdf_file/0007/3365503/report_of-the-royal-commission-into-the-robodebt-scheme.pdf" target="_blank" rel="noopener">皇家调查报告第 474–476 页</a>。</p>
-    <p><b>可直接讲：</b>“原来政府也会用税务数据找出可能有差异的个案，但工作人员还要核查记录，必要时找当事人和雇主拿证据。Robo-debt 把更多步骤推向自动化，在一些人没有回应时，用平均值作为举债依据。”</p>
-    <p><b>谁的数据、怎么算？</b>Centrelink 取得税务局保存的、雇主就某位领取者在相关期间申报的 PAYG 就业收入，与领取者此前向福利机构申报的收入比对。出现差异后要求解释；在特定情形下，将一段时期的收入平均分配到该期间每个两周，再估算福利和债务。雇主申报期不总是完整一年，不能一律说除以 26，也不能假设所有人都如实申报或所有差异都说明欠款。<a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf#page=30">皇家调查报告概述 PDF 第 30 页</a>。</p>
-    <p><b>谁举证？</b>政府需要充分依据认定债务；实践中，系统要求领取者解释差异，未回应或缺少足够信息时可能用平均值举债。找旧工资单、联系雇主和申请复核的负担往往落在个人身上。不是一有差异就必然立刻发债务通知。<a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case">法律援助机构的 Amato 案</a>；<a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf#page=32">报告概述 PDF 第 32 页</a>。</p>
-    <p><b>2015：</b>预算一揽子措施预计五年节省 17 亿澳元，大部分来自就业收入比对；这是当年预计节省，不能称为实际节省或仅为人力成本。2015 年曾试点。<a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf#page=29">报告 PDF 第 29 页</a>。</p>
-    <p><b>2016–2019：</b>2016 年 9 月线上全面推出；2017 年出现持续质疑和行政复核。2019 年 11 月政府宣布不再仅依据平均数据举债；27 日 Amato 案由联邦法院按双方同意命令作出声明，平均收入数据不足以支持该案债务。注意不是说所有合规核查均当日停止。<a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case">Victoria Legal Aid 原始案例说明</a>。</p>
-    <p><b>2020–2023：</b>2020 年政府宣布对相关债务退款或归零，集体诉讼于 11 月和解；2023 年委员会报告称约 38.1 万人获退 7.46 亿澳元。经济章节表述预期冲销债务总额 17.51 亿澳元，<b>包括</b> 7.46 亿退款，不可将两数相加。<a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf#page=446">报告经济章节 PDF 第 446 页</a>。</p>
-    <p><b>易读背景：</b><a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case">Victoria Legal Aid 的 Deanna Amato 案详解</a>由代理案件的法律援助机构撰写，通俗解释收入平均和案件经过，是一手法律案例说明而非新闻报道。<a href="https://www.bbc.com/news/world-australia-66130105">BBC News：Robodebt: Illegal Australian welfare hunt drove people to despair</a>（Frances Mao，2023 年 7 月 7 日）是已核读的二手报道，结合皇家调查结果与当事人经历；精确时间线和退款口径以调查报告及案件材料为准。另可参考 <a href="https://www.abc.net.au/news/2022-08-26/robodebt-royal-commission-explained/101374912">ABC News 2022 年案件梳理</a>和 <a href="https://www.theguardian.com/australia-news/2023/jul/07/robodebt-royal-commission-final-report-what-did-it-find-and-what-will-happen-next">The Guardian 2023 年调查报告解读</a>；两篇均为已核读的二手报道。<a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case">Victoria Legal Aid 案件说明</a>核对了 2019 年的法律挑战与停止收入平均法（一手材料，已核读）。</p>
-  </aside>
 </section>
 
 <!-- 10 ============================================================ -->
@@ -1046,19 +732,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     <p>每两周 <b class="num">1,000</b> 元；系统认为她在领福利的 13 个两周里每次少报 1,000 元，共少报 <b class="num">13,000</b> 元。<b>而她一分钱都没有少报。</b></p>
     <p>平均值本身没有算错。错的是<mark>用平均值去代替一个本来就不平均的生活</mark>。</p>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“我们刚才亲手算了一次，也看到了计算方法的重要性。”<br><b>引下页：</b>“如果你是被通知欠款的人，你需要知道什么，才能检查这个决定？”</p>
-    <h3>30–32 分钟 · 手算</h3>
-    <ul>
-      <li>复制题目进聊天区，等学员发答案；也可以请一位学员报数，讲师填进输入框点"核对"。</li>
-      <li>一句话："收入越不稳定的人，越容易被冤枉：临时工、零工、照护者、单亲家长。"回扣要点一：这是一个"定义"问题。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://www.legalaid.vic.gov.au/depth-look-our-robo-debt-test-case" target="_blank" rel="noopener">Victoria Legal Aid：收入平均法如何产生错误债务</a></li>
-      <li><a href="https://www.acoss.org.au/wp-content/uploads/2019/10/Community-Affairs-Robodebt-and-compliance.pdf" target="_blank" rel="noopener">ACOSS 2019 参议院提交材料 (PDF)</a></li>
-    </ul>
-  </aside>
 </section>
 
 <!-- 11 ============================================================ -->
@@ -1104,34 +777,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </form>
     <div class="audit" id="audit"></div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“审计一个决定，要能追问数据、规则、责任和申诉方式。”<br><b>引下页：</b>“接着换一种决定：平台的信息流如何选择内容，让我们从推荐流程开始。”</p>
-    <h3>39–42 分钟 · 主持讨论</h3>
-    <ul>
-      <li>每个问题先等 10 秒，没人说话就点名，不自己抢答。</li>
-      <li>问题 1 期待：用了我的哪些数据、怎么算的、阈值是什么、错误率多少、向谁申诉（Day 4 的"审计权清单"）。学员说一项，讲师输入一项。"补上常见项"只在最后用。</li>
-      <li>问题 2 对照：德国 PRECOBS 事先安排了独立评估；Robo-debt 有试点，但没有影响评估，也没有核查合法性。</li>
-      <li><b>问题 2 讨论完再点"它当年是怎么被批准的"</b>（以下均已对照皇家调查委员会报告第 1 卷原文）：
-        <ul>
-          <li>背景：2014 年联盟党政府把预算控制和减债列为第二优先；2014 年 7 月社会服务部长提议成立追讨政府债权的跨部门委员会（含数据比对、线上自助、外包催收）。2015 年 1 月新任社会服务部长莫里森自称"街头上强硬的福利警察"。报告说，Robo-debt 正是"在这种氛围下"被构想出来的。</li>
-          <li>点子来自人类服务部（DHS，管 Centrelink 发放）。数据比对不是新做法：过去每年约 2 万个差异最大的案子由工作人员人工核查、向雇主调工资记录。新方案的变化：把税务年收入当事实、平均摊到每两周、举证责任转给当事人、全程线上尽量不要人工、追溯多年。这一项是整个省钱方案的主要来源（内部文件估计 12 亿澳元）。</li>
-          <li>2014 年 12 月，社会服务部（DSS，管福利政策）内部律师和政策意见：福利按"每两周实际收入"计算，平均法与法律框架不符，算出的债务可能是错的。要合法只能修法，而且是追溯性地修法，报告说"肯定会遇到议会和公众的反对"。</li>
-          <li>2015 年 2 月，DHS 给两位部长的 Executive Minute 写明"DSS 已经告知，实施这项措施需要修改法律"。莫里森签字同意推进（报告中有 2 月 12 日和 2 月 20 日两个日期）。</li>
-          <li>到 2015 年 3 月 3 日，提交内阁支出审查委员会的新政策提案（NPP）里已经没有法律风险，写着不需要立法；前一版草稿里提到平均法的内容被删掉，最终版写着"不会改变收入评估或多付款计算的方式"。报告认为这句话是<b>不实的</b>，而且"任何密切参与的人都不可能相信"方案已经不涉及平均法。内阁"以惊人的速度"批准。</li>
-          <li>2015 年 5 月写进 2015–16 年度预算的"加强福利支付完整性"措施，预计五年节省 17 亿澳元，大部分来自这一项。2015 年开始试点，2016 年 9 月在线系统上线，之后的预算更新把追溯范围扩展到 2017–18 财年。</li>
-          <li>课上只讲结构，不评价人物和政党："该有的证据存在，审批流程也走了，但关键信息在送到决策者之前被删掉了。所以问'谁批准'还不够，还要问'批准的人看到了什么'。"</li>
-        </ul></li>
-      <li>学员下结论时追问："这是材料直接说明的，还是我们推测的？"</li>
-      <li>超时：只用问题 1。清单保存在这台电脑的浏览器里，刷新不丢。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://carnegieuk.org/wp-content/uploads/2024/10/Automating-Public-Services-Learning-from-Cancelled-Systems-Final-Full-Report-2.pdf" target="_blank" rel="noopener">PRECOBS 与 12 个被叫停系统：Redden et al. 2022, Automating Public Services: Learning from Cancelled Systems (PDF)</a></li>
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/cancelled-systems-cases.md" target="_blank" rel="noopener">整理笔记 cancelled-systems-cases.md 第 5 节</a></li>
-      <li><a href="https://www.croakey.org/wp-content/uploads/2023/07/report_of-the-royal-commission-into-the-robodebt-scheme.pdf" target="_blank" rel="noopener">皇家调查委员会报告第 1 卷（PDF 镜像）：概述 xxiii–xxv 页（PDF 第 29–31 页：起源、法律意见、提交内阁的方案），第 2 章"Overview of the origins of Robodebt"</a></li>
-      <li><a href="https://robodebt.royalcommission.gov.au" target="_blank" rel="noopener">Royal Commission 报告（试点与合法性审查）</a></li>
-    </ul>
-  </aside>
 </section>
 
 
@@ -1172,16 +817,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   <p class="muted" style="margin:7px 0">点击图中任一环节，查看解释与固定版本源码；也可用 Tab 和 Enter 操作。</p>
   <div class="x-map-detail" id="xMapDetail" hidden aria-live="polite"></div>
   <p class="cite" style="margin-top:9px">图示改编自 <a href="https://cneuralnetwork.github.io/x-algorithm-explained/#top" target="_blank" rel="noopener">cneuralnetwork, “What actually decides your For You feed?”</a>；机制依据 <a href="https://github.com/xai-org/x-algorithm/blob/5ed796374ea48ee26058aab66ab10c266bea2bef/README.md#system-architecture" target="_blank" rel="noopener">X 固定提交源码</a>。简化示意；线上配置待核验。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“从政府决策转到平台推荐：谁能看到什么，同样取决于一连串选择。”<br><b>引下页：</b>“接下来打开其中一层：公开代码定义了哪些行为结构，又记录了什么分发历史？”</p><h3>For You 希望帮助平台实现什么？产品目标与业务指标</h3>
-<p><b>产品层面的公开表述（一手已核读）：</b>X 的 <a href="https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations" target="_blank" rel="noopener">For You 官方说明</a>说，它希望从大量帖子中找到近期、相关的内容，并利用用户互动信号提供积极体验。这里是产品目标的表述；“相关”与“积极体验”并没有在该页面被定义成一个可核验的单一 KPI。</p>
-<ul>
-<li><b>日活与回访：</b>Twitter 2021 年向美国证券交易委员会提交的<a href="https://www.sec.gov/Archives/edgar/data/1418091/000141809122000029/twtr-20211231.htm" target="_blank" rel="noopener">年度报告，Key Metrics</a>将可变现日活（mDAU）及其增长列为衡量公司目标、受众规模和活跃情况的关键指标。mDAU 指在当日通过可展示广告的渠道或付费产品登录、使用的账号；可变现不等于每个账号当天一定看到广告或付费。这是<b>2021 年 Twitter 公司层面的历史披露</b>，不是已经核验的 2026 年 For You 团队考核指标。</li>
-<li><b>广告互动与商业收入：</b>同一份 2021 年年报把广告互动变化和每次广告互动成本等列为业务指标，并说明推广广告可出现在时间线中，按广告主目标优化。<a href="https://help.x.com/en/resources/recommender-systems/for-you-home-timeline-recommendations" target="_blank" rel="noopener">X 目前的产品说明</a>也说 For You 可能展示推广帖子。由此可提出商业逻辑：一个让人愿意回来、使用的平台，可以为广告展示和互动创造机会；<b>这是基于业务模式的推论</b>，不证明有机帖子排序直接最大化广告收入或任何特定转化率。</li>
-<li><b>使用时长、留存是否是 For You 的核心 KPI？</b>公开代码确有帖子层面的停留相关预测值；但那不等于已经证实平台把总使用时长、次日留存或人均广告收入作为 For You 团队的首要指标。课上可以把这些列为<b>需要寻找指标定义、团队目标及实验结果才能验证的研究问题</b>，不能说“源码证明 X 的唯一目标是让你刷得越久越好”。</li>
-</ul>
-<p><b>建议讲法：</b>“从用户角度看，For You 试图让信息流相关、有吸引力；从平台经营角度，日活、广告互动与收入是有历史披露的业务指标。产品是否提高留存、时长或收入，得看具体实验和指标，不能只凭排序代码断言。”</p>
-<h3>讲述：一次请求，六种决策</h3><ol><li><b>候选：</b>Home Mixer 获取用户上下文与行为历史。Thunder 返回关注账号的近期帖子；Phoenix retrieval 与 SimClusters 寻找其他候选，也有热门帖来源。之后补充特征并初步过滤，包括去重与屏蔽、静音等规则。</li><li><b>预测：</b>Phoenix 排序模型结合用户历史与候选帖，预测点赞、回复、转发、阅读、举报等行为。预测值不是实际行为，也不是满意度。</li><li><b>价值：</b>评分代码将行为预测值与配置权重结合。部分输出为连续值，并不都是概率；权重不是实际互动次数的兑换比例。</li><li><b>排列：</b>评分还可能经过重复作者等修正；VMRanker 可以利用内容表示进行多样性重排。作者衰减与 VMRanker 是不同机制，具体线上是否启用待核验。</li><li><b>可见性：</b>规则依据内容标签、用户关系及其他条件判定允许、提示、遮罩或移除。可见性过滤也用于其他路径，此图突出选择后的步骤。</li><li><b>混排：</b>已排序帖子与广告、关注推荐等产品内容被组合，形成最终信息流。可见结果无法单独说明帖子是未被召回、排序靠后还是被过滤。</li></ol><h3>证据与边界</h3><p>一手已核验：xai-org/x-algorithm 固定提交 <code>5ed796374ea48ee26058aab66ab10c266bea2bef</code> 的 <a href="https://github.com/xai-org/x-algorithm/blob/5ed796374ea48ee26058aab66ab10c266bea2bef/README.md#system-architecture">README 请求路径与组件</a>、<a href="https://github.com/xai-org/x-algorithm/blob/5ed796374ea48ee26058aab66ab10c266bea2bef/home-mixer/scorers/value_model.rs#L8-L84">value_model.rs L8–84</a>、<a href="https://github.com/xai-org/x-algorithm/blob/5ed796374ea48ee26058aab66ab10c266bea2bef/xai-value-model/scoring.rs#L57-L139">scoring.rs L57–139</a>。代码说明该版本的实现，不能证明每次线上请求的开关、效果或生产数据。六个问题的组织方式参考第三方 <a href="https://cneuralnetwork.github.io/x-algorithm-explained/#top">X algorithm field map</a>；其审计所用提交与本课不同。</p></aside>
 </section>
 
 <!-- 15 ============================================================ -->
@@ -1214,8 +849,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </div>
   </div>
   <p class="cite x-version" style="margin-top:12px"></p>
-<aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“数据结构告诉我们代码允许表达什么，不能单独证明每个字段都被采集。”<br><b>引下页：</b>“再看行为历史如何进入预测，以及哪些分发记录可能回到后续请求。”</p><h3>从实际数据结构开始</h3><p>这页替换了之前虚构的JSON日志。所有字段名、结构和写入调用都来自固定commit。存储证据只对应分发历史，不把它冒充所有行为事件的存储实现。触发受is_prod和EnableUrtMigrationComponents约束。</p><p>完整台账：data/trial-evidence-2026-10-29.md。</p><h3>来源、口径与核验记录（讲师）</h3><p class="cite">源码原文节选与字段：<a data-x-path="phoenix/crates/serving/xai-recsys-proto/proto/recsys.proto" data-x-line="1519" data-x-end="1544">recsys.proto L1519–1544</a>；<a data-x-path="phoenix/crates/serving/xai-recsys-proto/proto/recsys.proto" data-x-line="443" data-x-end="474">动作枚举 L443–474</a>。</p><p class="cite"><a data-x-path="phoenix/crates/serving/xai-recsys-proto/proto/recsys.proto" data-x-line="1374" data-x-end="1400">UserActionMeta L1374–1400</a>。这是数据结构定义，不能推出所有字段每次都采集、填充或保存。</p><p class="cite"><a data-x-path="home-mixer/side_effects/update_served_history_side_effect.rs" data-x-line="31" data-x-end="77">触发条件与写入调用 L31–77</a>；<a data-x-path="home-mixer/side_effects/update_served_history_side_effect.rs" data-x-line="145" data-x-end="180">条目构造 L145–180</a>。</p><p class="cite"><a data-x-path="home-mixer/clients/served_history_client.rs" data-x-line="154" data-x-end="170">存储实现 L154–170</a>；<a data-x-path="home-mixer/clients/served_history_client.rs" data-x-line="37" data-x-end="44">用户 / 平台键 L37–44</a>。</p><h3>版本与适用范围（讲师）</h3><p>一手已核验；核验日期2026-10-29。xai-org/x-algorithm固定commit 5ed796374ea48ee26058aab66ab10c266bea2bef。这里只能确认该版本实现，线上开关、字段覆盖率与实际留存尚未核实。</p></aside>
 </section>
 
 <section class="slide gutter" data-part="4" data-t="+" data-title="X：从行为序列到推荐反馈">
@@ -1228,8 +861,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     <div><h3>模型预测的是什么？</h3><p>代码包含点赞、回复、停留和负面反馈等预测头。预测是对可能行为的估计，不是已经发生的行为，也不是对满意度的直接测量。</p></div>
   </div>
   <p class="cite x-version" style="margin-top:12px"></p>
-<aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“我们看到的是代码中可追踪的历史与预测路径，不是每一次线上行为的全貌。”<br><b>引下页：</b>“下面把评分环节单独拿出来：不同预测结果怎样被赋予不同权重？”</p><h3>闭环的证据与边界</h3><p>历史序列通过聚合服务读取；动作编码由multi_hot_to_embeddings实现；候选与序列装入预测请求；预测头传入value_model；分发历史由side effect写入，下次请求回读为served_ids。每一步的精确链接在页内交互中。</p><p>不能从这条链直接断言每次互动立即重训、用户被心理奖励强化，或争议内容一定放大。可以把这些说法改写为待实验检验的研究问题。</p><h3>来源、口径与核验记录（讲师）</h3><p class="cite">评分示例以固定版本公开默认权重为依据；开源仓库不提供本页用户的真实预测输出，也不能证明线上配置。</p><h3>版本与适用范围（讲师）</h3><p>一手已核验；核验日期2026-10-29。xai-org/x-algorithm固定commit 5ed796374ea48ee26058aab66ab10c266bea2bef。这里只能确认该版本实现，线上开关、字段覆盖率与实际留存尚未核实。</p><h3>各环节证据边界（讲师）</h3><ul><li><b>读取行为序列：</b>能确认服务端读取接口；客户端如何采集每个动作、保留多久，尚缺完整证据。</li><li><b>把动作编码成模型特征：</b>特征由代码处理得到；“喜欢争吵”不是这里直接记录的字段。</li><li><b>预测动作概率与连续值：</b>仓库里的结构不是某个用户的真实预测输出；本页不生成行为概率。</li><li><b>按目标加权，再选择内容：</b>加权只是评分的一部分，完整系统还有重排、过滤和混排。</li><li><b>分发历史回到下一次请求：</b>这证明信息反馈路径，不证明某次点击会即时重训，也不证明特定心理或社会后果。</li></ul></aside>
 </section>
 
 <section class="slide gutter" data-part="4" data-t="+" data-title="X：行为预测如何转成分数">
@@ -1238,27 +869,18 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   <div class="grid2"><div class="sheet"><h3>一个评分环节的核心形式</h3><p style="font-size:1.6em" class="num">加权分数 = Σ（权重 × 预测值）</p><p>预测值可以是行为概率或连续数值；权重由配置提供。各项单位不同，不能把每个预测值都当作概率。</p><p>这是评分环节的概括；代码还包含条件权重、分数变换和其他修正。</p></div><div class="sheet"><h3>课堂互动：点开讨论</h3><details><summary>提高回复的权重会发生什么？</summary><p>在其他输入固定时，回复预测值的贡献随权重变化。最终名次还取决于其他候选、修正和过滤；没有真实预测输出不能计算实际排名。</p></details><details><summary>一次举报能抵消多少次点赞？</summary><p>不能从权重直接这样换算：这里相乘的是对特定用户和帖子的预测值，而不是实际互动次数。</p></details><details><summary>为什么没有预填滑块数值？</summary><p>目前没有可核验的真实用户预测输出；因此不编造概率或演示排名。</p></details></div></div>
   <p class="cite">一手已核验：<a data-x-path="home-mixer/params/param.rs" data-x-line="396" data-x-end="508">权重参数 L396–508</a>；<a data-x-path="xai-value-model/scoring.rs" data-x-line="57" data-x-end="139">加权评分 L57–139</a>；<a data-x-path="home-mixer/scorers/value_model.rs" data-x-line="8" data-x-end="84">评分调用 L8–84</a>。固定提交的代码不证明实际线上权重。</p>
 
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“行为预测进入评分后，不同权重会影响候选内容的分数。”<br><b>引下页：</b>“但一个行为更容易被预测或获得更高分，是否就代表用户得到更多价值？”</p>
-  </aside>
 </section>
 <section class="slide gutter" data-part="4" data-t="+" data-title="优化目标与用户福祉">
   <div class="formhead"><b>工序四 · 被看见</b><span>代理指标 · 平台推荐 4 / 5</span></div>
   <h2>可预测的行为，就是用户得到的价值吗？</h2>
   <div class="grid2"><div class="sheet"><h3>代码可以告诉我们</h3><p>模型预测多种行为，评分代码把预测值与权重结合。行为可被定义和计算，但它们不直接等同于满意度或信息价值。</p><p class="cite"><a data-x-path="home-mixer/scorers/phoenix_scorer.rs" data-x-line="104" data-x-end="144">预测结果 L104–144</a> · <a data-x-path="xai-value-model/scoring.rs" data-x-line="57" data-x-end="139">加权计算 L57–139</a> · 一手代码已核验</p></div><div class="sheet"><h3>还需要独立证据</h3><p>长时间阅读可能对应不同体验；回复也可能有不同动机。仅凭代码无法判断用户是否受益，也无法确认商业目标的具体优先级。</p><div class="weld"><b>区分三个层次：</b>模型预测任务 → 排序使用的目标 → 平台商业目标。它们有关联，但不能直接画等号。</div></div></div>
 
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“平台可以为可观测行为设定目标，用户福祉则需要另外定义和测量。”<br><b>引下页：</b>“接下来把这个疑问写成一个可研究的问题，而不急着预设结论。”</p>
-  </aside>
 </section>
 <section class="slide gutter" data-part="4" data-t="+" data-title="从推荐机制到研究问题">
   <div class="formhead"><b>工序四 · 被看见</b><span>提出可检验的问题 · 平台推荐 5 / 5</span></div>
   <h2>互动越多，用户获得的价值越高吗？</h2>
   <div class="grid2"><div class="sheet"><h3>研究命题</h3><p class="lede">预测互动价值更高的推荐，是否也得到更高的用户满意度与信息价值评价？</p><p>这是待检验的问题，不是源码已经证明的结论。</p></div><div class="sheet"><h3>如何设计观察？</h3><ol><li>明确“价值”：让参与者评价满意度与信息帮助，而不是只统计点击。</li><li>记录推荐及评价，说明样本、时间、账户和观察条件。</li><li>比较行为与评价；要判断推荐策略的因果影响，需设计可执行的对照并考虑混杂因素。</li></ol><p>外部观察通常看不到预测分数、未召回候选或线上配置，要保留这些证据缺口。</p></div></div>
 
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“要回答互动与价值的关系，需要先定义指标、比较对象和观察方法。”<br><b>引下页：</b>“再往前一步：平台上是谁在发帖？发帖多是否就意味着被看见得多？”</p>
-  </aside>
 </section>
 
 <section class="slide gutter" data-part="4" data-t="+" data-title="工序四：谁发声，谁被看见？">
@@ -1291,7 +913,7 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
           <div class="pew-study-foot"><span>调查：1,002 个有效活跃账号；全观察期 639 个公开发帖账号</span><b>其余约 2%*</b></div>
         </div>
       </div>
-      <p class="pew-chart-foot">* 其余用户的比例按 100% 减报告中四舍五入的百分比推算。2019 账号汇总含公开与私密账号；2020、2021、2023 发帖分析使用公开账号。2021、2023 包含原创、转推、引用和回复；样本、时间与分组不同，不应直接比较为时间趋势。<a href="https://www.pewresearch.org/internet/2021/11/15/methodology-186-2/" target="_blank" rel="noopener">2021 年方法</a>；各年细节见讲师备注。</p>
+      <p class="pew-chart-foot">* 其余用户的比例按 100% 减报告中四舍五入的百分比推算。2019 账号汇总含公开与私密账号；2020、2021、2023 发帖分析使用公开账号。2021、2023 包含原创、转推、引用和回复；样本、时间与分组不同，不应直接比较为时间趋势。<a href="https://www.pewresearch.org/internet/2021/11/15/methodology-186-2/" target="_blank" rel="noopener">2021 年方法</a>。</p>
     </div>
     <div class="sheet">
       <h3>从发声到看见，有几层？</h3>
@@ -1300,24 +922,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p class="muted" style="margin-top:10px">需要什么证据？曝光日志、信息流观察或合适的研究设计。下一页看推荐系统的哪些环节可能影响内容被看见。</p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“推荐影响哪些内容被看到，但发帖本身也可能集中在少数人手中。”<br><b>引下页：</b>“理解谁在发声与谁被看见的区别后，我们再回到自己的平台选择。”</p><h3>这些是抽样调查吗？</h3><p>是：四项研究都从调查样本中选取愿意提供 Twitter 账号的美国成年人，再把问卷与账号行为数据相连；部分分析使用公开账号的实际推文。账号行为不是只靠受访者回忆，但研究对象仍是经过筛选的样本，并非美国或全球 Twitter 账号的普查。2019 和 2023 报告明确介绍了加权；不要把样本中的推文总量当作全平台总量。</p><h3>讲述顺序</h3><p>先问“看到很多帖子，能否推断大多数人都这样想？”再展示各项研究，区分谁在平台上、谁发帖、内容如何分发、谁实际看到。Pew 的结果回答发帖生产的集中程度，不提供这些帖子的曝光份额或观点代表性。</p><h3>2019：样本与收集方法（一手已核验）</h3>
-<p><b>样本：</b>2018 年 11 月 21 日至 12 月 17 日，Ipsos 从美国成年人的 KnowledgePanel 在线调查样本中筛选 Twitter 用户；4,829 人回应，3,649 人确认使用 Twitter，3,293 人同意提供账号并完成问卷。剔除无效或不属于目标个人用户的账号后，最终有 <b>2,791 人</b>。这是经过筛选与加权的调查样本，不是全球 Twitter 用户普查。<a href="https://www.pewresearch.org/internet/2019/04/24/sizing-up-twitter-users-methodology/">Pew 2019 方法</a></p>
-<p><b>收集：</b>参与者同意研究者访问其账号，并将问卷回答与 Twitter 账号行为信息相连；Twitter API 提供公开和私密账号的汇总统计。研究者将样本加权，使其与 Pew 2018 年 11 月的美国 Twitter 用户调查基准相匹配。<a href="https://www.pewresearch.org/internet/2019/04/24/sizing-up-twitter-users/">Pew 2019 报告：调查与账号匹配</a></p>
-<p><b>报告结果：</b>最活跃 10% 用户产生约 80% 的美国成年用户推文；总体用户的每月发帖中位数为 2 条，前 10% 用户内部的中位数为每月 138 条。</p>
-<h3>2020：样本与收集方法（一手已核验）</h3>
-<p><b>样本：</b>Pew 使用两项美国成年人调查，让受访者自愿提供 Twitter 账号；去除无效账号和私密账号后，得到 <b>3,518 名</b>拥有有效公开账号、可将 Twitter 活动与问卷回答匹配的美国成年人。<a href="https://www.pewresearch.org/politics/2020/10/15/differences-in-how-democrats-and-republicans-behave-on-twitter/">Pew 2020 报告：How we did this</a></p>
-<p><b>收集：</b>研究将公开账号的 Twitter 活动与受访者调查资料相连，研究期约 10 个月；报告另用美国成年人的独立调查作总体比较。方法附页本次访问超时，因此不在此补写未直接核验的取数接口或更细筛选步骤。<a href="https://www.pewresearch.org/politics/2020/10/15/methodology-232/">Pew 2020 方法附页（本次未能打开）</a></p>
-<p><b>报告结果：</b>估计研究期内最活跃 10% 产生 92% 的美国成年用户推文，用户每月发帖中位数为 1 条。</p>
-<h3>2021：样本与收集方法（一手已核验）</h3>
-<p><b>样本与收集：</b>2021 年 5 月 17–31 日的调查有 2,548 名美国成年 Twitter 用户完成；其中 1,026 名提供有效 Twitter 账号，研究者通过 Twitter API 获取行为信息；其中 <b>917 个公开账号</b>可供观察 2021 年 6 月 12 日至 9 月 12 日的推文内容和互动。公开账号这段观察期内，按发帖量排序前 25% 的用户产生 97% 的推文，包含原创、回复、引用和转推。<a href="https://www.pewresearch.org/internet/2021/11/15/2-comparing-highly-active-and-less-active-tweeters/">Pew 2021，Comparing highly active and less active tweeters</a></p>
-<p><b>推算：</b>在相同用户及推文总体内，其余 75% 的推文占比 = 100% − 97% ≈ 3%；由于 97% 是报告呈现的整数，3% 是近似补数。该报告这一段没有报告“前 10% 产生 80%”；课件中的 10% / 80% 对应上面的 2019 研究，不能归给 2021。</p>
-<h3>2023：样本与收集方法（一手已核验）</h3>
-<p><b>样本：</b>Pew 在 2022 年 12 月 12–18 日的 American Trends Panel 第 119 轮中，选取自称使用 Twitter 且同意提供账号的美国成年受访者；排除停用、无效及机构、产品或国际实体账号，得到 <b>1,002 个有效活跃账号</b>，并据调查中的美国 Twitter 用户进行加权。此数字是调查账号样本，不等于公开发帖样本。<a href="https://www.pewresearch.org/short-reads/2023/05/17/how-us-adults-on-twitter-use-the-site-in-the-elon-musk-era/">Pew 2023 报告：How we did this</a></p>
-<p><b>收集：</b>发帖分析使用研究期间设置为公开的账号，以 Twitter API 收集 2022 年 1 月 1 日至 2023 年 4 月 10 日的推文，包括原创、回复、引用和转推；在整个收集窗口内，共有 <b>639 个至少发过一次帖的公开账号</b>，收集到 <b>620,116 条</b>。这两个数覆盖整个窗口，不能误称仅是收购后的样本与推文数。</p>
-<p><b>报告结果：</b>收购后，最活跃的 20% 美国成年用户产生该群体约 98% 的推文。</p>
-<h3>SpaceX 月活口径（一手公司披露已核验）</h3><p><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm">SpaceX S-1 申报文件</a>称，截至 2026 年 3 月 31 日，Grok 和 X 合并约 5.5 亿月活跃用户。MAU 定义为截至统计日的 30 天内，通过网页或移动应用至少一次与 Grok 或 X 互动的注册用户；公司按登录流量尝试对跨平台用户去重，并说明可能无法消除全部重复，因此是估算值。这是公司在 SEC 文件中的运营指标披露，本页未核实它是否经独立审计。全球合并 MAU 和 Pew 的美国成年 Twitter 用户研究属于不同总体与时间，不能相除或套用比例。</p>
-<h3>研究边界</h3><p>四份是一手研究报告，不是全球普查。它们的分组、样本及测量方式不同；20%/98% 与 10%/80% 不能直接比较成集中度变化。发帖量不等于获得的曝光，也不自动代表其他人的态度。</p></aside>
 </section>
 
 <section class="slide gutter" data-part="0" data-t="+" data-title="我们的群在哪里长期交流">
@@ -1346,18 +950,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p class="cite">便利与稳定取决于群成员、所在地区和具体服务，页面是讨论时的判断，不是实测排名。</p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“从推荐机制到发声分布，我们看到了平台中不同层次的选择；现在来明确我们自己的目标。”<br><b>引下页：</b>“带着这些取舍，回到今天的四道工序，做最后的出门卡。”</p>
-    <h3>用自己的取舍重画决策树</h3>
-    <p><b>每个人的取舍不同，决策树里的节点也可以不同。</b>金钱和时间是讲师日常会考虑的权衡；也可以从关系、隐私、便利、价值观或其他关心的因素出发。请学员自己定义“便利”“稳定”和需要比较的节点。</p>
-    <p>这是讨论用的选项树，不是含可靠机会概率的完整期望值模型。A、B 的零元指存在免费方案，不代表没有隐性成本，也不代表所有服务免费。假如熟人都在大平台，可以认为便利较高；小平台便利中等及大平台稳定性较高仅是讨论判断，缺少同口径数据，不能作为事实结论。B 的稳定性需要按运营者核查；C 依赖托管商，也依赖管理员、网络和备份。</p>
-    <h3>自建成本：有来源的具体参照</h3>
-    <p>采用 DigitalOcean 公开的 Matrix（Synapse backend）一键部署文档：示例为 SFO2 地区一台 4 GiB、2 vCPU 机器，文档建议至少 2 GiB 内存，列出 Synapse、Element Web、PostgreSQL 和 Caddy，并要求域名与 DNS 管理。<a href="https://docs.digitalocean.com/products/marketplace/catalog/matrix-synapse-backend/">部署说明</a>（托管商平台刊载的第三方应用文档，一手已核读）。按该平台 <a href="https://www.digitalocean.com/pricing/droplets">Basic Regular 价格表</a>，4 GiB、2 vCPU、80 GiB SSD、包含 4,000 GiB 传输的报价为 24 美元／月（2026-10-30 核读）。全年持续开机、按标价、不超套餐时，服务器费 24×1＝24 美元／月。是否足够满足具体群规模和使用量未测试；域名、备份、超额流量、税费及其他服务费另算，维护时间无可靠估计，因此完整月成本不能从该报价确定。报价美元，人民币数受实际汇率与支付费用影响，不凭空换算。</p>
-    <h3>讲师追问</h3>
-    <p><b>“你愿意为隐私每月付多少钱、每周花多少时间？”</b></p>
-    <p>接着问：<b>“如果你没有钱或时间，是不是就意味着你不重视隐私？”</b> 不把付费能力或空闲时间当成道德态度的测量。</p>
-    <p><b>“如果一个服务符合我们的价值观，但只能依靠少数人持续无偿劳动，它能长期维持吗？我们愿不愿意为它建立一套可持续的分担方式？”</b></p>
-  </aside>
 </section>
 
 <section class="slide gutter" data-part="0" data-t="42-45" data-title="收尾">
@@ -1372,19 +964,7 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
   <div class="matcard" id="exitCard" style="margin-top:28px">
     <p style="font-size:22px; font-family:var(--f-display); font-weight:600; margin:0">以后看到一个关于"某类人"的数字，我会先问 ________。</p>
   </div>
-  <div class="row" style="margin-top:10px"><button class="btn" data-copy="exitCard">复制出门卡到聊天区</button><span class="muted">聊天区每人一句，讲师读两条，结束。</span></div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“从选择平台回看今天的四道工序：记录、缺失、决定和看见彼此相连。”<br><b>引下页：</b>“如果还有时间，可以用附加页继续讨论被删除的内容和系统背后的人。”</p>
-    <h3>42–45 分钟 · 收尾</h3>
-    <ul>
-      <li>四道工序各一句，然后出门卡。读两条，结束。</li>
-      <li>提前结束：追问"如果让你重新设计 Robo-debt，你会在哪一步加回人工？你需要什么数据来评估它的错误率？"，或进入附加页。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://github.com/ibukiaya1003/random_stats/blob/claude/fervent-bohr-6pvnyl/workshop-2027/trial-lesson.md" target="_blank" rel="noopener">试讲教案 trial-lesson.md</a></li>
-    </ul>
-  </aside>
+  <div class="row" style="margin-top:10px"><button class="btn" data-copy="exitCard">复制出门卡到聊天区</button><span class="muted">请在聊天区用一句话分享你的想法。</span></div>
 </section>
 
 <!-- 16 ============================================================ -->
@@ -1404,25 +984,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     </table>
   </div>
   <p class="cite" style="margin-top:10px">Gillespie (2018), <i>Custodians of the Internet</i>：审核就是平台在做的事。Zhu et al. (2013)：原创帖的删除近 30% 发生在发帖后 5–30 分钟内，近 90% 在 24 小时内。</p>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“四道工序之外，我们还可以继续追问：已经存在、后来被删除的内容，会留下什么数据缺口？”<br><b>引下页：</b>“最后再看另一面：这些数据与系统由哪些岗位和人共同塑造？”</p>
-    <h3>附加页 · 删除</h3>
-    <ul>
-      <li>接要点二：被删内容是<b>非随机缺失</b>。</li>
-      <li>更多研究（King, Pan &amp; Roberts 2013/2014；Bamman et al. 2012；Gorwa et al. 2020）见 trial-lesson-options.md 第二节。标 🔎 的发现引用前查正文。</li>
-    </ul>
-    <h3>证据链接</h3>
-    <ul class="links">
-      <li><a href="https://yalebooks.yale.edu/book/9780300261431/custodians-of-the-internet/" target="_blank" rel="noopener">Gillespie 2018, Custodians of the Internet</a></li>
-      <li><a href="https://arxiv.org/abs/1303.0597" target="_blank" rel="noopener">Zhu et al. 2013, The Velocity of Censorship (arXiv)</a></li>
-      <li><a href="https://doi.org/10.1017/S0003055413000014" target="_blank" rel="noopener">King, Pan & Roberts 2013, APSR</a></li>
-      <li><a href="https://doi.org/10.1126/science.1251722" target="_blank" rel="noopener">King, Pan & Roberts 2014, Science</a></li>
-      <li><a href="https://firstmonday.org/ojs/index.php/fm/article/view/3943" target="_blank" rel="noopener">Bamman, O'Connor & Smith 2012, First Monday</a></li>
-      <li><a href="https://doi.org/10.1177/2053951719897945" target="_blank" rel="noopener">Gorwa, Binns & Katzenbach 2020, Big Data & Society</a></li>
-      <li><a href="https://ijoc.org/index.php/ijoc/article/download/20974/4322" target="_blank" rel="noopener">He & Tian 2023, IJoC（抖音审核规则）</a></li>
-      <li><a href="https://deepblue.lib.umich.edu/handle/2027.42/196552" target="_blank" rel="noopener">Shen & Haimson, CHI 2025, The Virtual Jail</a></li>
-    </ul>
-  </aside>
 </section>
 
 
@@ -1471,17 +1032,6 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
       <p>不是背诵「算法会监控人」，而是能把一个系统拆开问：<b>谁定义？记录什么？怎样推断？优化什么？谁获利、谁付成本？如何退出和申诉？</b></p>
     </div>
   </div>
-  <aside class="notes">
-    <p class="slide-transition"><b>接上页：</b>“内容的保留与消失涉及选择，这些选择也由具体的人和组织落实。”<br><b>收束：</b>“回到四道工序：无论身处哪个岗位，都可以追问数据、决定与责任。”</p>
-    <h3>附加页 · 岗位与实践</h3>
-    <ul><li>让学员任选一行，说出这个岗位可以在哪里改变结果、又受什么指标约束。「螺丝钉」不是没有责任，而是责任被切分在交付物和审批链上。</li><li>个人数据下载适合课后做；课堂只展示讲师提前清洗过的目录截图或合成样例。</li></ul>
-    <h3>招聘例（课前检查是否仍在线）</h3>
-    <ul class="links">
-      <li><a href="https://jobs.lever.co/SimbeRobotics/f988244c-5dba-47b9-8bb0-6d6edb6ca65b" target="_blank" rel="noopener">Simbe Robotics · Data Engine &amp; Annotation Systems Engineer</a></li>
-      <li><a href="https://jobs.lever.co/weloglobal/a46fae09-3c94-45ed-8956-91bba19aa8c2" target="_blank" rel="noopener">Welo Data · Data Quality Analyst (Human-in-the-Loop AI)</a></li>
-      <li><a href="https://jobs.lever.co/weloglobal/b26aa765-1a9d-46f7-a899-0354c3ee428d" target="_blank" rel="noopener">Welo Data · Data Labeling Analyst</a></li>
-    </ul>
-  <h3>来源、口径与核验记录（讲师）</h3><p class="cite" style="margin-top:8px">真实招聘例：标注系统工程师会写标注指南、数据质检、错误挖掘与版本管理；数据质检岗位会审核标注员输出并解释指南。岗位会下线，链接用于课前更新。</p></aside>
 </section>
 
 </main>
@@ -1491,12 +1041,11 @@ pre.code { background: var(--field); border-radius: 6px; padding: 12px 14px; fon
     <button class="btn" id="prev" aria-label="上一页">←</button>
     <span class="num muted" id="counter">1 / 20</span>
     <span class="title" id="curTitle"></span>
-    <span class="kbd">← → 翻页 · N 备注 · T 计时 · O 目录 · F 适配屏幕</span>
+    <span class="kbd">← → 翻页 · T 计时 · O 目录 · F 适配屏幕</span>
     <button class="btn primary" id="next" aria-label="下一页">→</button>
   </div>
 </footer>
 
-<div class="drawer" id="notesDrawer" hidden><button class="btn close" data-close="notesDrawer">关闭</button><div id="notesBody"></div></div>
 <div class="drawer menu" id="menuDrawer" hidden><button class="btn close" data-close="menuDrawer">关闭</button><h3>目录</h3><ol id="menuList"></ol></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1537,7 +1086,6 @@ function go(i, push = true) {
     sp.classList.toggle("on", active);
     if (active) sp.setAttribute("aria-current", "step"); else sp.removeAttribute("aria-current");
   });
-  $("#notesBody").innerHTML = s.querySelector("aside.notes")?.innerHTML || "<p>本页没有备注。</p>";
   $$("#menuList button").forEach((b, k) => b.setAttribute("aria-current", k === cur));
   const plan = $("#ruler .plan");
   if (t) { plan.hidden = false; plan.style.left = `${t[0] / TOTAL * 100}%`; plan.style.width = `${(t[1] - t[0]) / TOTAL * 100}%`; } else plan.hidden = true;
@@ -1572,17 +1120,13 @@ slides.forEach((s, k) => {
   const li = document.createElement("li");
   const b = document.createElement("button");
   b.innerHTML = `<span class="t">${s.dataset.t === "+" ? "附加" : s.dataset.t + "′"}</span><span>${s.dataset.title}</span>`;
-  b.onclick = () => { go(k); $("#menuDrawer").hidden = true; };
+  b.onclick = () => { $("#menuDrawer").hidden = true; go(k); };
   li.appendChild(b); $("#menuList").appendChild(li);
 });
 const toggleDrawer = id => {
   const d = $("#" + id); d.hidden = !d.hidden;
-  if (id === "notesDrawer") $("#notesBtn").setAttribute("aria-pressed", !d.hidden);
-  if (id === "menuDrawer" && !d.hidden) $("#notesDrawer").hidden = true, $("#notesBtn").setAttribute("aria-pressed", false);
-  if (id === "notesDrawer" && !d.hidden) $("#menuDrawer").hidden = true;
   fit();
 };
-$("#notesBtn").onclick = () => toggleDrawer("notesDrawer");
 $("#menuBtn").onclick = () => toggleDrawer("menuDrawer");
 $$("[data-close]").forEach(b => b.onclick = () => toggleDrawer(b.dataset.close));
 
@@ -1592,7 +1136,8 @@ function fit() {
   const s = slides[cur], st = $("#stage");
   s.style.zoom = s.style.maxWidth = "";
   $("#fitBtn").setAttribute("aria-pressed", fitOn);
-  const dw = innerWidth < 900 || $("#notesDrawer").hidden && $("#menuDrawer").hidden ? 0 : $("#notesDrawer").offsetWidth || $("#menuDrawer").offsetWidth;
+  const menu = $("#menuDrawer");
+  const dw = innerWidth < 900 || menu.hidden ? 0 : menu.offsetWidth;
   st.style.paddingRight = dw ? dw + "px" : "";
   if (!fitOn || innerWidth < 900) return;
   const W = st.clientWidth - dw, H = st.clientHeight;
@@ -1640,11 +1185,10 @@ addEventListener("keydown", e => {
   const k = e.key;
   if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
   else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
-  else if (k === "n" || k === "N") toggleDrawer("notesDrawer");
   else if (k === "o" || k === "O") toggleDrawer("menuDrawer");
   else if (k === "t" || k === "T") $("#timerBtn").click();
   else if (k === "f" || k === "F") $("#fitBtn").click();
-  else if (k === "Escape") { $("#notesDrawer").hidden = true; $("#menuDrawer").hidden = true; $("#notesBtn").setAttribute("aria-pressed", false); fit(); }
+  else if (k === "Escape") { $("#menuDrawer").hidden = true; fit(); }
 });
 
 /* ---------------- copy & reveal ---------------- */
